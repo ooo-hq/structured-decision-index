@@ -75,11 +75,29 @@
   padding-top: 12px;
 }
 
+.trackGroups {
+  display: flex;
+  flex-direction: column;
+}
+
 .tracks {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 24px);
+  flex-wrap: wrap;
+  gap: 0 clamp(12px, 2vw, 24px);
   border-bottom: 1px solid var(--rule);
+}
+
+.trackGroupLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 124px;
+  padding: 12px 0;
+  flex-shrink: 0;
 }
 
 .tracks button {
@@ -619,11 +637,21 @@
 }
 
 @media (max-width: 720px) {
+  .trackGroups {
+    gap: 10px;
+  }
   .tracks {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
     border: 1px solid var(--ink);
+  }
+  .trackGroupLabel {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 8px 12px;
+    background: var(--ledger);
+    border-bottom: 1px solid var(--rule);
   }
   .tracks button {
     justify-content: flex-start;

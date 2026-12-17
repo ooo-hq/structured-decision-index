@@ -6,15 +6,18 @@ Measures how well models **choose, locate, connect, and update** structured stat
 
 ## Tracks
 
-- **Choice** — calibrated multi-class decisions (`Banking77`, `ABCD`, six-task paired study)
-- **Span** — exact text localization (`Evidence sentences`, `Contact details`)
-- **Box** — spatial localization (`VisA defects`, `Synthetic shapes`, `Everyday objects`)
-- **Match** — constrained field-to-column & MCP argument binding
-- **Supersession** — write-time belief revision (`WikiFactDiff`, `500 SGD raw corrections`, `LongMemEval raw chat`, plus `LongMemEval-S` frontier-reader boundary)
+**Agent primitives**
 - **Commit** — write-time memory gating (`StateMemBench` leave-one-domain-out session & exchange Commit vs. RAG and recency)
+- **Supersession** — write-time belief revision (`WikiFactDiff`, `500 SGD raw corrections`, `LongMemEval raw chat`, plus `LongMemEval-S` frontier-reader boundary)
 - **Clarify** — act-vs-ask safety gating (`323` frozen SGD natural, controlled & adversarial wording traps)
 - **First Error** — single-pass multi-step trace fault localization (`Who&When` 184 failed multi-agent trajectories, `d3-mini` vs. `gpt-6.3-astra`)
 - **Keep** — selective tool-output & context retention
+
+**Core decisions**
+- **Choice** — calibrated multi-class decisions (`Banking77`, `ABCD`, six-task paired study)
+- **Match** — constrained field-to-column & MCP argument binding
+- **Span** — exact text localization (`Evidence sentences`, `Contact details`)
+- **Box** — spatial localization (`VisA defects`, `Synthetic shapes`, `Everyday objects`)
 
 ## Submitting a model or track via PR
 

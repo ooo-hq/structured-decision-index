@@ -1,22 +1,33 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BookmarkCheck, Check, ChevronDown, Columns2, Crosshair, GitCompareArrows, ListChecks, ListFilter, ListOrdered, Replace, Scan, ShieldAlert, TextSelect } from 'lucide-react';
+import { Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BookmarkCheck, Check, ChevronDown, Columns2, Crosshair, GitCompareArrows, ListChecks, ListFilter, Replace, Scan, ShieldAlert, TextSelect } from 'lucide-react';
 import data from '@/public/structured-decisions.json';
 import s from './benchmark.module.css';
 
-const tracks = [
-  { label: 'Choice', icon: ListChecks },
-  { label: 'Span', icon: TextSelect },
-  { label: 'Box', icon: Scan },
-  { label: 'Match', icon: GitCompareArrows },
-  { label: 'Supersession', icon: Replace },
-  { label: 'Commit', icon: BookmarkCheck },
-  { label: 'Clarify', icon: ShieldAlert },
-  { label: 'First Error', icon: Crosshair },
-  { label: 'Order', icon: ListOrdered, goal: 'Put shuffled items back into the correct sequence. The proposed test measures pairwise agreement with a reference order.' },
-  { label: 'Keep', icon: ListFilter },
+const trackGroups = [
+  {
+    heading: 'Agent primitives',
+    tracks: [
+      { label: 'Commit', icon: BookmarkCheck },
+      { label: 'Supersession', icon: Replace },
+      { label: 'Clarify', icon: ShieldAlert },
+      { label: 'First Error', icon: Crosshair },
+      { label: 'Keep', icon: ListFilter },
+    ],
+  },
+  {
+    heading: 'Core decisions',
+    tracks: [
+      { label: 'Choice', icon: ListChecks },
+      { label: 'Match', icon: GitCompareArrows },
+      { label: 'Span', icon: TextSelect },
+      { label: 'Box', icon: Scan },
+    ],
+  },
 ];
+
+const defaultTrack = trackGroups[0].tracks[0];
 
 type Metric = 'score' | 'secondary';
 type Dataset = typeof data[number];
@@ -152,25 +163,31 @@ function Table({ dataset }: { dataset: Dataset }) {
 }
 
 export function Results() {
-  const [track, setTrack] = useState(tracks[0]);
-  const [name, setName] = useState(data[0].name);
+  const [track, setTrack] = useState(defaultTrack);
+  const [name, setName] = useState('');
   const sets = data.filter(d => d.track === track.label);
   const selected = sets.find(d => d.name === name) ?? sets[0];
   return (
     <section className={s.results} aria-label="Results by task">
-      <div className={s.tracks}>
-        {tracks.map(t => (
-          <button key={t.label} type="button" aria-pressed={t === track} onClick={() => { setTrack(t); setName(''); }}>
-            <t.icon size={16} aria-hidden="true" />{t.label}
-            {t.goal && <small>Planned</small>}
-          </button>
+      <div className={s.trackGroups}>
+        {trackGroups.map((group, gi) => (
+          <div key={group.heading} className={s.tracks} role="group" aria-label={group.heading}>
+            <span className={s.trackGroupLabel}>{group.heading}</span>
+            {group.tracks.map(t => (
+              <button key={t.label} type="button" aria-pressed={t.label === track.label} onClick={() => { setTrack(t); setName(''); }}>
+                <t.icon size={16} aria-hidden="true" />{t.label}
+              </button>
+            ))}
+            {gi === 0 && (
+              <div className={s.stressLink}>
+                <a href="/comparison"><Columns2 size={15} aria-hidden="true" /> Compare</a>
+                <a href="/stress"><Activity size={15} aria-hidden="true" /> Stress test</a>
+              </div>
+            )}
+          </div>
         ))}
-        <div className={s.stressLink}>
-          <a href="/comparison"><Columns2 size={15} aria-hidden="true" /> Compare</a>
-          <a href="/stress"><Activity size={15} aria-hidden="true" /> Stress test</a>
-        </div>
       </div>
-      {selected ? (
+      {selected && (
         <>
           <div className={s.controls}>
             <div>
@@ -195,11 +212,6 @@ export function Results() {
             <p className={s.sourceNote}>{selected.source}</p>
           </div>
         </>
-      ) : (
-        <div className={s.planned}>
-          <h2>{track.label} has no published results yet.</h2>
-          <p>{track.goal}</p>
-        </div>
       )}
     </section>
   );
