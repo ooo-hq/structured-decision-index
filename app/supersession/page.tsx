@@ -13,7 +13,7 @@ export default function SupersessionPage() {
   return (
     <BenchmarkFrame download="/supersession-examples.json">
       <div className={s.wrap}>
-        <a className={s.back} href="/"><ArrowLeft size={16} /> Structured Decision Index</a>
+        <a className={s.back} href="/"><ArrowLeft size={15} aria-hidden="true" /> Structured Decision Index</a>
         <div className={s.head}>
           <div>
             <h1>Supersession playground</h1>
@@ -22,7 +22,7 @@ export default function SupersessionPage() {
               without hard-deleting history or clobbering neighboring attributes.
             </p>
           </div>
-          <a className={s.back} href="/comparison#supersession">See Supersession benchmarks →</a>
+          <a className={s.benchLink} href="/comparison#supersession">See Supersession benchmarks →</a>
         </div>
         <SupersessionLab />
         <section id="methods" className={s.sdk}>

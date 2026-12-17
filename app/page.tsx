@@ -16,12 +16,15 @@ function Surface() {
       const peak = Math.exp(-((i - 10) ** 2 / 11 + (j - 4) ** 2 / 10));
       const ridge = Math.exp(-((i - 3) ** 2 / 9 + (j - 8) ** 2 / 7));
       const h = 4 + Math.round(peak * 12 + ridge * 6) * 8;
-      const color = h > 62 ? '#ff9564' : h > 32 ? '#b5a0fc' : '#8481ec';
+      const topFill = h > 62 ? '#4338ca' : h > 32 ? '#0a0a0c' : '#d4d4d8';
+      const leftFill = h > 62 ? '#3730a3' : h > 32 ? '#27272a' : '#e4e4e7';
+      const rightFill = h > 62 ? '#6366f1' : h > 32 ? '#52525b' : '#f5f5f3';
+      const stroke = h > 62 ? '#312e81' : h > 32 ? '#0a0a0c' : '#a1a1aa';
       faces.push(
-        <g key={i * 12 + j} transform={`translate(${151 + (i-j)*13} ${96 + (i+j)*5.4 - h})`} fill={color}>
-          <path d={`M-12 0 0 5v${h}l-12 -5Z`} fillOpacity=".6" />
-          <path d={`M12 0 0 5v${h}l12 -5Z`} fillOpacity=".34" />
-          <path d="M-12 0 0 -5 12 0 0 5Z"/>
+        <g key={i * 12 + j} transform={`translate(${151 + (i - j) * 13} ${96 + (i + j) * 5.4 - h})`}>
+          <path d={`M-12 0 0 5v${h}l-12 -5Z`} fill={leftFill} stroke={stroke} strokeWidth="0.45" />
+          <path d={`M12 0 0 5v${h}l12 -5Z`} fill={rightFill} stroke={stroke} strokeWidth="0.45" />
+          <path d="M-12 0 0 -5 12 0 0 5Z" fill={topFill} stroke={stroke} strokeWidth="0.45" />
         </g>
       );
     }
@@ -33,17 +36,31 @@ export default function BenchmarkPage() {
   return (
     <BenchmarkFrame download="/structured-decisions.json">
       <section className={s.hero}>
-        <div>
+        <div className={s.heroCopy}>
           <h1>Structured Decision Index</h1>
-          <p>How well do models choose, locate and connect information? <br />Compare results on the same task, one dataset at a time.</p>
+          <p className={s.heroLead}>
+            How well do models choose, locate, connect, and update structured state? Compare measured runs on the same task, one dataset at a time.
+          </p>
+          <div className={s.anchorBar}>
+            <a className={s.anchorLink} href="/comparison">Paired comparisons</a>
+            <a className={s.anchorLink} href="/stress">Stress test</a>
+            <a className={s.anchorLink} href="/supersession">Supersession playground</a>
+            <a className={s.anchorLink} href="#methods">Methodology</a>
+          </div>
         </div>
-        <Surface />
+        <div className={s.heroVisual}>
+          <Surface />
+        </div>
       </section>
       <Results />
       <section className={s.methods} id="methods">
-        <h2>Methodology</h2>
-        <div>
-          <p>Each table compares runs on one dataset. Results come from separate Zils studies with different model configurations. No overall score combines these tasks.</p>
+        <div className={s.methodsHead}>
+          <h2>Methodology</h2>
+          <p>
+            Each table compares runs on one dataset. Results come from separate Zils studies with different model configurations. No overall score combines these tasks.
+          </p>
+        </div>
+        <div className={s.methodsList}>
           <details><summary>Choice · comparing classifiers</summary>
             <p>Accuracy counts correct choices, using the most probable option when a model returns only probabilities. Macro F1 averages the F1 score of each class equally. Brier loss sums squared probability errors over the options, then averages over cases. A lower loss is better. Use the column headings to change the sort order. Rankings use the displayed precision and ties share a rank.</p>
             <p>The December 2026 study covers six public tasks. It excludes one private task and the smaller training budgets. Adapters, encoders and logistic regression used task labels. The base used no examples and Opus received 20. Results average runs over the same test cases, without counting repeated seeds as new cases. A higher point estimate alone does not establish a statistically reliable difference.</p>

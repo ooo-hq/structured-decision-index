@@ -64,7 +64,7 @@ export default function Comparison() {
             columns={['Accuracy', ...levels]}
             rows={stress.rows.map(r => [r.name, ...r.levels.map(l => pct(l.correct,stress.cases))])} />
           <p>Local d3-mini went from 70 correct to 66 as the input grew noisier. With the closed ticket and repeated receipt present, word TF-IDF got eight right and character TF-IDF got one. The classifiers had no training on separating tickets.</p>
-          <p className={s.note}>Same {stress.cases} messages per level, selected by case ID from the December 1,500-case split. The local quantized d3-mini is a separate model from the hosted Zils adapters above. See the <a href="/benchmark/stress">stress protocol</a>.</p>
+          <p className={s.note}>Same {stress.cases} messages per level, selected by case ID from the December 1,500-case split. The local quantized d3-mini is a separate model from the hosted Zils adapters above. See the <a href="/stress">stress protocol</a>.</p>
         </section>
 
         <section id="span">

@@ -69,7 +69,7 @@ function DatasetPicker({
         onClick={() => setOpen(v => !v)}
       >
         <span>{value}</span>
-        <ChevronDown size={20} aria-hidden="true" className={open ? s.chevronOpen : undefined} />
+        <ChevronDown size={18} aria-hidden="true" className={open ? s.chevronOpen : undefined} />
       </button>
       {open && (
         <ul className={s.selectMenu} role="listbox" aria-label="Dataset options">
@@ -109,8 +109,8 @@ function Table({ dataset }: { dataset: Dataset }) {
     const Icon = !active ? ArrowUpDown : sort.ascending ? ArrowUp : ArrowDown;
     return (
       <th scope="col" aria-sort={active ? sort.ascending ? 'ascending' : 'descending' : 'none'}>
-        <button onClick={() => setSort({ key, ascending: active ? !sort.ascending : lowerIsBetter(name) })}>
-          {name} <Icon size={14} aria-hidden="true" />
+        <button type="button" onClick={() => setSort({ key, ascending: active ? !sort.ascending : lowerIsBetter(name) })}>
+          {name} <Icon size={13} aria-hidden="true" />
         </button>
       </th>
     );
@@ -125,15 +125,18 @@ function Table({ dataset }: { dataset: Dataset }) {
       </tr></thead>
       <tbody>{rows.map(row => {
         const rank = ranked.findIndex(other => other[sort.key] === row[sort.key]) + 1;
+        const isTop = rank === 1;
         return (
           <tr key={row.model + row.method}>
-            <td>{rank}</td>
+            <td className={isTop ? s.rankTop : undefined}>{rank}</td>
             <th scope="row">{row.model}<span>{row.method}</span></th>
             <td>{row.method}</td>
             <td>
               <div className={s.score}>
-                <div aria-hidden="true"><i style={{ width: row.score * 100 + '%' }} /></div>
-                <b>{format(dataset.metric, row.score)}</b>
+                <div aria-hidden="true">
+                  <i className={isTop ? s.barTop : undefined} style={{ width: row.score * 100 + '%' }} />
+                </div>
+                <b className={isTop ? s.valTop : undefined}>{format(dataset.metric, row.score)}</b>
               </div>
             </td>
             <td>{format(dataset.secondary, row.secondary)}</td>
@@ -151,17 +154,17 @@ export function Results() {
   const sets = data.filter(d => d.track === track.label);
   const selected = sets.find(d => d.name === name) ?? sets[0];
   return (
-    <section aria-label="Results by task">
+    <section className={s.results} aria-label="Results by task">
       <div className={s.tracks}>
         {tracks.map(t => (
-          <button key={t.label} aria-pressed={t === track} onClick={() => { setTrack(t); setName(''); }}>
-            <t.icon size={19} aria-hidden="true" />{t.label}
+          <button key={t.label} type="button" aria-pressed={t === track} onClick={() => { setTrack(t); setName(''); }}>
+            <t.icon size={16} aria-hidden="true" />{t.label}
             {t.goal && <small>Planned</small>}
           </button>
         ))}
         <div className={s.stressLink}>
-          <a href="/comparison"><Columns2 size={17} /> Compare</a>
-          <a href="/stress"><Activity size={18} /> Stress test</a>
+          <a href="/comparison"><Columns2 size={15} aria-hidden="true" /> Compare</a>
+          <a href="/stress"><Activity size={15} aria-hidden="true" /> Stress test</a>
         </div>
       </div>
       {selected ? (
@@ -178,13 +181,15 @@ export function Results() {
                 </a>
               )}
             </div>
-            <span>{selected.cases.toLocaleString('en-US')} cases · {new Date(selected.date).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' })}</span>
+            <span className={s.metaLine}>
+              {selected.cases.toLocaleString('en-US')} cases · {new Date(selected.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}
+            </span>
           </div>
           <p className={s.desc} aria-live="polite">{selected.description}</p>
           <Table key={selected.name} dataset={selected} />
           <div className={s.notes}>
             <p>{selected.notes} {selected.secondary === 'Brier loss' && 'Higher accuracy and lower Brier loss are better.'}</p>
-            <p>{selected.source}</p>
+            <p className={s.sourceNote}>{selected.source}</p>
           </div>
         </>
       ) : (
