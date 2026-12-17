@@ -13,16 +13,22 @@ export default function StressPage() {
   return (
     <BenchmarkFrame download="/decision-stress.json">
       <section className={styles.intro}>
-        <a href="/"><ArrowLeft size={16} /> Structured Decision Index</a>
+        <a href="/"><ArrowLeft size={15} aria-hidden="true" /> Structured Decision Index</a>
         <h1>Stress test</h1>
         <p>Keep the answer fixed. Change the input and see which decisions break.</p>
       </section>
       <StressTest />
       <section className={s.methods} id="methods">
-        <h2>Methodology</h2>
-        <div>
-          <p>Each step builds on the last. We scored the same cases at all four levels. The chart shows measured scores at each step. The lines connect those measurements. Change is in percentage points from the original.</p>
-          <p>Lost counts cases that were correct on the original and wrong at the selected step. Recovered counts the reverse. A span case passes only if the entire set of labels and boundaries matches.</p>
+        <div className={s.methodsHead}>
+          <h2>Methodology</h2>
+          <p>
+            Each step builds on the last. We scored the same cases at all four levels. Change is measured in percentage points from the original.
+          </p>
+        </div>
+        <div className={s.methodsList}>
+          <details open><summary>Scoring and recovery</summary>
+            <p>The chart shows measured scores at each step, with lines connecting those measurements. Lost counts cases that were correct on the original and wrong at the selected step. Recovered counts the reverse. A span case passes only if the entire set of labels and boundaries matches.</p>
+          </details>
           <details><summary>Banking77 · local classifiers</summary>
             <p>Two logistic regressions used the same 3,000 training messages and all 1,500 test messages. Both used C = 1,000. One used words and word pairs, the other used groups of three to five characters within word boundaries. The word model reproduced all archived baseline decisions.</p>
             <p>Accuracy counts correct intents. Macro F1 weights all 77 intents equally. The closed ticket comes from another test case. Its intent differs from the current request. Neither classifier was trained to separate tickets. The strongest stress level repeats boilerplate deliberately.</p>

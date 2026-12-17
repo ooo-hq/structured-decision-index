@@ -1,0 +1,361 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 8px 14px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.skip:focus {
+  left: 12px;
+}
+
+/* Sticky 72px header matching zils.ai RedesignShell */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.headerInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  min-width: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brandMark {
+  font-size: 32px;
+  color: var(--zils);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navLink {
+  color: var(--slate);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.navLink:hover {
+  color: var(--ink);
+}
+
+.navLinkActive {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--zils);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.dataLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--slate);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 6px 2px;
+  transition: color 140ms ease;
+}
+
+.dataLink:hover {
+  color: var(--ink);
+}
+
+.dataTag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.headerCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 140ms ease;
+}
+
+.headerCta:hover {
+  background: var(--zils);
+}
+
+/* Mobile menu disclosure */
+.mobileWrap {
+  display: none;
+}
+
+.menuBtn {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.menuBtn:hover {
+  border-color: var(--ink);
+  background: var(--ledger);
+}
+
+.menuPanel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  padding: 10px clamp(20px, 4vw, 48px) 14px;
+  display: grid;
+  z-index: 50;
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--slate);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  padding-left: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.menuLink:last-child {
+  border-bottom: 0;
+}
+
+.menuLink:hover {
+  color: var(--ink);
+  background: var(--ledger);
+}
+
+.menuLinkActive {
+  color: var(--ink);
+  font-weight: 600;
+  border-left-color: var(--zils);
+}
+
+/* Main container */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+/* Footer matching zils.ai RedesignShell */
+.footer {
+  border-top: 2px solid var(--ink);
+  background: var(--ledger);
+  margin-top: 56px;
+}
+
+.footerTop {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px clamp(20px, 4vw, 48px) 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 48px;
+}
+
+.footerLogoLink {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.footerMark {
+  font-size: 64px;
+  color: var(--zils);
+}
+
+.footerBrand p {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  color: var(--slate);
+  max-width: 28ch;
+}
+
+.footerCols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.footerCols h2 {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.footerCols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.footerCols a {
+  font-size: 14px;
+  color: var(--slate);
+  text-decoration: none;
+}
+
+.footerCols a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footerBottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px clamp(20px, 4vw, 48px) 28px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--slate);
+}
+
+.footerBottomRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footerInlineLink {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footerInlineLink:hover {
+  color: var(--zils);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1080px) {
+  .footerTop {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .nav,
+  .dataLink {
+    display: none;
+  }
+  .mobileWrap {
+    display: block;
+  }
+}
+
+@media (max-width: 780px) {
+  .headerInner {
+    height: 64px;
+    gap: 12px;
+  }
+  .brandMark {
+    font-size: 28px;
+  }
+  .headerRight {
+    gap: 10px;
+  }
+  .headerCta {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .footerCols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .footerCols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .dataLink,
+  .headerCta {
+    transition: none;
+  }
+}
