@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.private/
+.DS_Store
+*.log
+*.tsbuildinfo
+next-env.d.ts

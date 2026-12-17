@@ -1,0 +1,33 @@
+# Structured Decision Index
+
+Open, reproducible benchmarks for structured AI decisions — live at **[benchmark.zils.ai](https://benchmark.zils.ai)**.
+
+Measures how well models **choose, locate, connect, and update** structured state that software can act on directly, reporting accuracy alongside calibration, false-action rates, latency, and estimated inference cost.
+
+## Tracks
+
+- **Choice** — calibrated multi-class decisions (`Banking77`, `ABCD`, six-task paired study)
+- **Span** — exact text localization (`Evidence sentences`, `Contact details`)
+- **Box** — spatial localization (`VisA defects`, `Synthetic shapes`, `Everyday objects`)
+- **Match** — constrained field-to-column & MCP argument binding
+- **Supersession** — write-time belief revision (`WikiFactDiff`, `500 SGD raw corrections`, `LongMemEval raw chat`, plus `LongMemEval-S` & `StateMemBench` frontier-reader boundaries)
+- **Keep** — selective tool-output & context retention
+
+## Submitting a model or track via PR
+
+External submissions are welcome. Every PR is validated automatically in CI (`npm test`, `npm run types:check`, `npm run build`).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [submissions/README.md](submissions/README.md) for the schema, disclosure rules (exact denominators, excluded items, cost/latency methodology), and verification checklist.
+
+## Local development
+
+```bash
+npm install
+npm test
+npm run types:check
+npm run dev
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE). Dataset licenses remain with their respective upstream sources as cited in `public/structured-decisions.json`.
