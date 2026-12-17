@@ -1230,5 +1230,75 @@
         "runs": 1
       }
     ]
+  },
+  {
+    "track": "Commit",
+    "name": "StateMemBench · write-time Commit",
+    "scope": "Leave-one-domain-out",
+    "date": "2026-12-17",
+    "cases": 60,
+    "metric": "QA accuracy",
+    "secondary": "Memory tokens",
+    "description": "Decide at write time which sessions and exchanges contain durable rules, constraints or state updates worth saving, then answer evolving-state questions with gpt-6.3-astra.",
+    "notes": "All 60 official in_wrapper_subset probes from StateMemBench (30 set_a 18-session + 30 set_b 38-session multi-thread histories; excludes the 262 probes outside in_wrapper_subset). Strict leave-one-domain-out (LODO): each domain (finance, shopping, research) is scored by a rank-16 d3-mini LoRA trained only on the other two domains (zero target-domain scenarios or seeds; unseen set_a AUROC 0.902 finance, 0.811 shopping, 0.829 research vs. zero-shot 0.734 / 0.693 / 0.697). Memory tokens are estimated context tokens sent to gpt-6.3-astra (0 ms local work at query time for Commit arms). LODO session Commit (50%) reached 51/60 (39/47 non-anti-trap) vs. E5+BM25 RAG 20/60 (p < 1e-8), matched-budget Recency 17/60 (p < 1e-8) and zero-shot Commit 43/60 (p = 0.057). Exchange-level Commit cut tokens by 88%–93% (45/60 at 1,114 tok; 40/60 with 4 drift at 669 tok). Adding zero-shot lifecycle Supersession tags slightly hurt (37/60, p = 0.375) by mis-tagging standing rules and temporary overrides.",
+    "source": "StateMemBench (emmatliu/StateMemBench) · Zils December 2026 LODO study",
+    "rows": [
+      {
+        "model": "gpt-6.3-astra",
+        "method": "Full history (18–38 sessions)",
+        "score": 0.95,
+        "secondary": 9209,
+        "runs": 1
+      },
+      {
+        "model": "Zils d3-mini + gpt-6.3-astra",
+        "method": "LODO session Commit (top 50%)",
+        "score": 0.85,
+        "secondary": 4606,
+        "runs": 1
+      },
+      {
+        "model": "Zils d3-mini + gpt-6.3-astra",
+        "method": "LODO exchange Commit (top-2/sess)",
+        "score": 0.75,
+        "secondary": 1114,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini + gpt-6.3-astra",
+        "method": "Zero-shot session Commit (top 50%)",
+        "score": 0.7167,
+        "secondary": 4632,
+        "runs": 1
+      },
+      {
+        "model": "Zils d3-mini + gpt-6.3-astra",
+        "method": "LODO exchange Commit (top-1/sess)",
+        "score": 0.6667,
+        "secondary": 669,
+        "runs": 1
+      },
+      {
+        "model": "Zils d3-mini + gpt-6.3-astra",
+        "method": "Exchange Commit + zero-shot lifecycle tags",
+        "score": 0.6167,
+        "secondary": 730,
+        "runs": 1
+      },
+      {
+        "model": "gpt-6.3-astra",
+        "method": "E5+BM25 top-12 RAG (no Zils)",
+        "score": 0.3333,
+        "secondary": 490,
+        "runs": 1
+      },
+      {
+        "model": "gpt-6.3-astra",
+        "method": "Recency (last 50% sessions)",
+        "score": 0.2833,
+        "secondary": 4516,
+        "runs": 1
+      }
+    ]
   }
 ]

@@ -4,7 +4,7 @@ const data = require('../public/structured-decisions.json');
 
 test('structured results have consistent scopes and finite scores, without placeholders', () => {
   assert.equal(new Set(data.map(d => d.name)).size, data.length);
-  assert.deepEqual(new Set(data.map(d => d.track)), new Set(['Choice', 'Span', 'Box', 'Match', 'Supersession', 'Keep']));
+  assert.deepEqual(new Set(data.map(d => d.track)), new Set(['Choice', 'Span', 'Box', 'Match', 'Supersession', 'Commit', 'Keep']));
   for (const d of data) {
     assert.ok(d.rows.length && Number.isInteger(d.cases) && d.cases > 0);
     assert.ok(d.scope && d.notes && d.source);
@@ -139,4 +139,17 @@ test('Supersession separates atomic WikiFactDiff, raw-chat SGD/LongMemEval and f
   assert.equal(supersession.rawChatLongMemEval.hybridLatestPositive.hybridCorrect, 49);
   assert.equal(supersession.frontierBoundary.longMemEvalS.cases, 54);
   assert.equal(supersession.frontierBoundary.stateMemBench.cases, 60);
+});
+
+test('Commit track verifies StateMemBench LODO results and token counts', () => {
+  const sm = data.find(d => d.name === 'StateMemBench · write-time Commit');
+  assert.equal(sm.track, 'Commit');
+  assert.equal(sm.cases, 60);
+  assert.equal(sm.scope, 'Leave-one-domain-out');
+  assert.equal(sm.rows.find(r => r.method === 'Full history (18–38 sessions)').score, 0.95);
+  assert.equal(sm.rows.find(r => r.method === 'LODO session Commit (top 50%)').score, 0.85);
+  assert.equal(sm.rows.find(r => r.method === 'LODO exchange Commit (top-2/sess)').score, 0.75);
+  assert.equal(sm.rows.find(r => r.method === 'LODO exchange Commit (top-1/sess)').score, 0.6667);
+  assert.equal(sm.rows.find(r => r.method === 'E5+BM25 top-12 RAG (no Zils)').score, 0.3333);
+  assert.equal(sm.rows.find(r => r.method === 'Recency (last 50% sessions)').score, 0.2833);
 });

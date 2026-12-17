@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, Check, ChevronDown, Columns2, GitCompareArrows, ListChecks, ListFilter, ListOrdered, Replace, Scan, TextSelect } from 'lucide-react';
+import { Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BookmarkCheck, Check, ChevronDown, Columns2, GitCompareArrows, ListChecks, ListFilter, ListOrdered, Replace, Scan, TextSelect } from 'lucide-react';
 import data from '@/public/structured-decisions.json';
 import s from './benchmark.module.css';
 
@@ -11,6 +11,7 @@ const tracks = [
   { label: 'Box', icon: Scan },
   { label: 'Match', icon: GitCompareArrows },
   { label: 'Supersession', icon: Replace },
+  { label: 'Commit', icon: BookmarkCheck },
   { label: 'Order', icon: ListOrdered, goal: 'Put shuffled items back into the correct sequence. The proposed test measures pairwise agreement with a reference order.' },
   { label: 'Keep', icon: ListFilter },
 ];

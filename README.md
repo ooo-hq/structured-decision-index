@@ -10,7 +10,8 @@ Measures how well models **choose, locate, connect, and update** structured stat
 - **Span** — exact text localization (`Evidence sentences`, `Contact details`)
 - **Box** — spatial localization (`VisA defects`, `Synthetic shapes`, `Everyday objects`)
 - **Match** — constrained field-to-column & MCP argument binding
-- **Supersession** — write-time belief revision (`WikiFactDiff`, `500 SGD raw corrections`, `LongMemEval raw chat`, plus `LongMemEval-S` & `StateMemBench` frontier-reader boundaries)
+- **Supersession** — write-time belief revision (`WikiFactDiff`, `500 SGD raw corrections`, `LongMemEval raw chat`, plus `LongMemEval-S` frontier-reader boundary)
+- **Commit** — write-time memory gating (`StateMemBench` leave-one-domain-out session & exchange Commit vs. RAG and recency)
 - **Keep** — selective tool-output & context retention
 
 ## Submitting a model or track via PR
