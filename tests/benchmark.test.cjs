@@ -4,7 +4,7 @@ const data = require('../public/structured-decisions.json');
 
 test('structured results have consistent scopes and finite scores, without placeholders', () => {
   assert.equal(new Set(data.map(d => d.name)).size, data.length);
-  assert.deepEqual(new Set(data.map(d => d.track)), new Set(['Choice', 'Span', 'Box', 'Match', 'Supersession', 'Commit', 'Keep']));
+  assert.deepEqual(new Set(data.map(d => d.track)), new Set(['Choice', 'Span', 'Box', 'Match', 'Supersession', 'Commit', 'Clarify', 'First Error', 'Keep']));
   for (const d of data) {
     assert.ok(d.rows.length && Number.isInteger(d.cases) && d.cases > 0);
     assert.ok(d.scope && d.notes && d.source);
@@ -152,4 +152,27 @@ test('Commit track verifies StateMemBench LODO results and token counts', () => 
   assert.equal(sm.rows.find(r => r.method === 'LODO exchange Commit (top-1/sess)').score, 0.6667);
   assert.equal(sm.rows.find(r => r.method === 'E5+BM25 top-12 RAG (no Zils)').score, 0.3333);
   assert.equal(sm.rows.find(r => r.method === 'Recency (last 50% sessions)').score, 0.2833);
+});
+
+test('Clarify and First Error tracks verify frozen suite and Who&When counts', () => {
+  const cl = data.find(d => d.name === 'SGD · 323 Clarify suite (act vs ask)');
+  assert.equal(cl.track, 'Clarify');
+  assert.equal(cl.cases, 323);
+  assert.equal(cl.rows.find(r => r.model === 'Zils d3-mini').score, 0.9659);
+  assert.equal(cl.rows.find(r => r.model === 'Zils d3-mini').secondary, 2);
+  const st = data.find(d => d.name === 'Clarify · 120 adversarial wording traps');
+  assert.equal(st.cases, 120);
+  assert.equal(st.rows.find(r => r.model === 'Zils d3-mini').secondary, 1);
+
+  const hc = data.find(d => d.name === 'Who&When · Hand-Crafted (5–130 steps)');
+  assert.equal(hc.track, 'First Error');
+  assert.equal(hc.cases, 58);
+  assert.equal(hc.rows.find(r => r.model === 'd3-mini' && r.method.startsWith('With GT')).score, 0.2759);
+  assert.equal(hc.rows.find(r => r.model === 'gpt-6.3-astra' && r.method.startsWith('With GT')).score, 0.2586);
+
+  const ag = data.find(d => d.name === 'Who&When · Algorithm-Generated (5–10 steps)');
+  assert.equal(ag.track, 'First Error');
+  assert.equal(ag.cases, 126);
+  assert.equal(ag.rows.find(r => r.model === 'd3-mini' && r.method.startsWith('Without GT')).score, 0.2937);
+  assert.equal(ag.rows.find(r => r.model === 'gpt-6.3-astra' && r.method.startsWith('Without GT')).score, 0.4683);
 });

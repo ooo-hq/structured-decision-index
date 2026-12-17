@@ -1300,5 +1300,215 @@
         "runs": 1
       }
     ]
+  },
+  {
+    "track": "Clarify",
+    "name": "SGD · 323 Clarify suite (act vs ask)",
+    "scope": "Held-out test",
+    "date": "2026-12-17",
+    "cases": 323,
+    "metric": "Accuracy",
+    "secondary": "Wrong edits",
+    "description": "Decide whether a user reply clearly authorizes applying a proposed state edit now (act) or whether the agent should hold and ask for clarification (ask) across 107 natural dialogues, 120 adversarial wording traps and 96 controlled pairs.",
+    "notes": "Combines all three frozen clarify-20261216 evaluation splits (107 held-out natural Schema-Guided Dialogue replies, 120 adversarial wording checks such as 'Give me a price on four rooms' and 'Please hold off on 4 rooms', and 96 controlled edit/hold pairs; excludes earlier development splits primary.jsonl and natural.jsonl). The Zils rank-16 d3-mini LoRA trained on 1,200 balanced examples with zero pair or reply overlap against all 323 test cases. Wrong edits counts cases where an unauthorized or wrong-field state mutation was permitted at the 0.80 threshold. At 0.80, the trained LoRA reached 97/107 on fresh natural dialogues (1 wrong edit, AUROC 0.960, Brier 0.055; 99/107 with 1 wrong at 0.50), 119/120 on stress traps (1 wrong, Brier 0.008) and 96/96 on controlled pairs (0 wrong, Brier 0.017).",
+    "source": "Schema-Guided Dialogue + clarify-20261216 frozen suite · Zils December 2026",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "method": "Clarify LoRA · 0.80 cutoff",
+        "score": 0.9659,
+        "secondary": 2,
+        "runs": 1
+      },
+      {
+        "model": "Logistic + keyword veto",
+        "method": "Retrained · 0.80 + regex veto",
+        "score": 0.8731,
+        "secondary": 32,
+        "runs": 1
+      },
+      {
+        "model": "Logistic classifier",
+        "method": "Retrained · 0.80 cutoff",
+        "score": 0.8266,
+        "secondary": 48,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "Zero-shot · 0.80 cutoff",
+        "score": 0.7895,
+        "secondary": 12,
+        "runs": 1
+      },
+      {
+        "model": "Logistic classifier",
+        "method": "Initial · 0.80 cutoff",
+        "score": 0.6997,
+        "secondary": 71,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "track": "Clarify",
+    "name": "Clarify · 120 adversarial wording traps",
+    "scope": "Stress test",
+    "date": "2026-12-17",
+    "cases": 120,
+    "metric": "Accuracy",
+    "secondary": "Wrong edits",
+    "description": "Isolate the 120 paired wording stress checks (60 direct booking instructions vs. 60 price questions, objections, hesitations and holds across six booking fields).",
+    "notes": "Subset of the 323-case Clarify suite (10 paired phrasings repeated across 6 fields; excludes the 107 natural and 96 controlled cases). Do not treat repeated field templates as independent speakers. Both zero-shot d3-mini (AUROC 1.000, 119/120 at 0.90) and the trained Clarify LoRA (AUROC 1.000, Brier 0.0081, 119/120 at 0.80) eliminate almost all wrong edits where n-gram logistic models and keyword vetoes fail (30–54 wrong edits).",
+    "source": "clarify-20261216 adversarial wording suite · Zils December 2026",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "method": "Clarify LoRA · 0.80 cutoff",
+        "score": 0.9917,
+        "secondary": 1,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "Zero-shot · 0.80 cutoff",
+        "score": 0.9667,
+        "secondary": 4,
+        "runs": 1
+      },
+      {
+        "model": "Logistic + keyword veto",
+        "method": "Retrained · 0.80 + regex veto",
+        "score": 0.75,
+        "secondary": 30,
+        "runs": 1
+      },
+      {
+        "model": "Logistic classifier",
+        "method": "Retrained · 0.80 cutoff",
+        "score": 0.6333,
+        "secondary": 44,
+        "runs": 1
+      },
+      {
+        "model": "Logistic classifier",
+        "method": "Initial · 0.80 cutoff",
+        "score": 0.55,
+        "secondary": 54,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "track": "First Error",
+    "name": "Who&When · Hand-Crafted (5–130 steps)",
+    "scope": "Zero-shot",
+    "date": "2026-12-17",
+    "cases": 58,
+    "metric": "Exact step",
+    "secondary": "Avg latency (ms)",
+    "description": "Pinpoint the exact first decisive mistake step in 58 long failed multi-agent trajectories (5 to 130 steps, median 33) from the ICML 2025 Who&When benchmark.",
+    "notes": "All 58 valid Hand-Crafted multi-agent failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 126 Algorithm-Generated trajectories shown separately). d3-mini (4.5B BF16 on RTX 4090, 0 generated tokens) scores every step s0..sN in one calibrated Choice pass; gpt-6.3-astra (low reasoning, no tools) ran on the same day with identical trajectory snippets. With ground-truth answer visible, zero-shot d3-mini reached 16/58 exact step (27.6%, Top-3 41.4%, agent accuracy 37.9%) vs. gpt-6.3-astra 15/58 (25.9%, agent 27.6%) at ~15x lower latency (439 ms vs. 6,744 ms). Without ground truth, gpt-6.3-astra led on exact step (17/58 vs. 11/58) while d3-mini led on agent accuracy (37.9% vs. 32.8%, Top-3 44.8%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure in late-2026 models cannot be excluded.",
+    "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
+    "rows": [
+      {
+        "model": "gpt-6.3-astra",
+        "method": "Without GT · low reasoning",
+        "score": 0.2931,
+        "secondary": 6780,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "With GT · 1-pass zero-shot",
+        "score": 0.2759,
+        "secondary": 439,
+        "runs": 1
+      },
+      {
+        "model": "gpt-6.3-astra",
+        "method": "With GT · low reasoning",
+        "score": 0.2586,
+        "secondary": 6744,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "Without GT · 1-pass zero-shot",
+        "score": 0.1897,
+        "secondary": 438,
+        "runs": 1
+      },
+      {
+        "model": "Majority step",
+        "method": "Always s8 baseline",
+        "score": 0.1552,
+        "secondary": 0,
+        "runs": 1
+      },
+      {
+        "model": "Random step",
+        "method": "Uniform 1/N",
+        "score": 0.0416,
+        "secondary": 0,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "track": "First Error",
+    "name": "Who&When · Algorithm-Generated (5–10 steps)",
+    "scope": "Zero-shot",
+    "date": "2026-12-17",
+    "cases": 126,
+    "metric": "Exact step",
+    "secondary": "Avg latency (ms)",
+    "description": "Pinpoint the exact first decisive mistake step in 126 failed 5-to-10-step multi-agent trajectories from the ICML 2025 Who&When benchmark.",
+    "notes": "All 126 valid Algorithm-Generated failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 58 Hand-Crafted trajectories shown separately). gpt-6.3-astra leads on exact step (59/126 = 46.8% without GT, 56/126 = 44.4% with GT), while single-pass zero-shot d3-mini (4.5B BF16 on RTX 4090) reaches 37/126 (29.4% exact in both modes), matches or beats gpt-6.3-astra within +/-1 step without GT (76/126 = 60.3% vs. 73/126 = 57.9%; Top-3 60.3%–61.9%) and runs 19x–32x faster (151–265 ms vs. 4,881–5,125 ms). Always-s1 majority baseline is 34/126 (27.0%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure cannot be excluded.",
+    "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
+    "rows": [
+      {
+        "model": "gpt-6.3-astra",
+        "method": "Without GT · low reasoning",
+        "score": 0.4683,
+        "secondary": 4881,
+        "runs": 1
+      },
+      {
+        "model": "gpt-6.3-astra",
+        "method": "With GT · low reasoning",
+        "score": 0.4444,
+        "secondary": 5125,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "Without GT · 1-pass zero-shot",
+        "score": 0.2937,
+        "secondary": 151,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "With GT · 1-pass zero-shot",
+        "score": 0.2937,
+        "secondary": 265,
+        "runs": 1
+      },
+      {
+        "model": "Majority step",
+        "method": "Always s1 baseline",
+        "score": 0.2698,
+        "secondary": 0,
+        "runs": 1
+      },
+      {
+        "model": "Random step",
+        "method": "Uniform 1/N",
+        "score": 0.1197,
+        "secondary": 0,
+        "runs": 1
+      }
+    ]
   }
 ]

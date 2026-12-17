@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BookmarkCheck, Check, ChevronDown, Columns2, GitCompareArrows, ListChecks, ListFilter, ListOrdered, Replace, Scan, TextSelect } from 'lucide-react';
+import { Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BookmarkCheck, Check, ChevronDown, Columns2, Crosshair, GitCompareArrows, ListChecks, ListFilter, ListOrdered, Replace, Scan, ShieldAlert, TextSelect } from 'lucide-react';
 import data from '@/public/structured-decisions.json';
 import s from './benchmark.module.css';
 
@@ -12,6 +12,8 @@ const tracks = [
   { label: 'Match', icon: GitCompareArrows },
   { label: 'Supersession', icon: Replace },
   { label: 'Commit', icon: BookmarkCheck },
+  { label: 'Clarify', icon: ShieldAlert },
+  { label: 'First Error', icon: Crosshair },
   { label: 'Order', icon: ListOrdered, goal: 'Put shuffled items back into the correct sequence. The proposed test measures pairwise agreement with a reference order.' },
   { label: 'Keep', icon: ListFilter },
 ];
@@ -19,13 +21,14 @@ const tracks = [
 type Metric = 'score' | 'secondary';
 type Dataset = typeof data[number];
 
-const lowerIsBetter = (metric: string) => ['Brier loss', 'False binds', 'Input tokens', 'Memory tokens', 'False links', 'False saves'].includes(metric);
+const lowerIsBetter = (metric: string) => ['Brier loss', 'False binds', 'Input tokens', 'Memory tokens', 'False links', 'False saves', 'Wrong edits', 'Avg latency (ms)'].includes(metric);
 
 function format(metric: string, value: number) {
   if (metric === 'Input tokens' || metric === 'Memory tokens') return value.toLocaleString('en-US');
+  if (metric === 'Avg latency (ms)') return value === 0 ? '—' : value.toLocaleString('en-US') + ' ms';
   if (metric === 'Brier loss') return value.toFixed(4);
   if (metric === 'Mean IoU') return value.toFixed(3);
-  if (['Accuracy', 'QA accuracy', 'All retained', 'Tests pass', 'Exact target', 'Correct notes'].includes(metric) || metric.endsWith('F1') || metric === 'Exact assignment') return (value * 100).toFixed(1) + '%';
+  if (['Accuracy', 'QA accuracy', 'Exact step', 'All retained', 'Tests pass', 'Exact target', 'Correct notes'].includes(metric) || metric.endsWith('F1') || metric === 'Exact assignment') return (value * 100).toFixed(1) + '%';
   return String(value);
 }
 
