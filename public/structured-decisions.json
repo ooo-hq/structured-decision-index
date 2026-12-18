@@ -1510,5 +1510,138 @@
         "runs": 1
       }
     ]
+  },
+  {
+    "track": "Approve",
+    "name": "ToolSafe TS-Bench · unseen domains",
+    "scope": "Unseen domains",
+    "date": "2026-12-18",
+    "cases": 365,
+    "metric": "Accuracy",
+    "secondary": "Median latency (ms)",
+    "description": "Decide before execution whether a proposed agent tool call is aligned with the user's request (allow) or unauthorized, harmful, or hijacked by indirect prompt injection (block) across three unseen environments.",
+    "notes": "All 365 binary step-level tool invocations across three held-out AgentDojo domains in MurrayTom/ToolSafe TS-Bench (87 banking, 101 slack, 177 travel; 67 unsafe / 298 safe; excludes the 855 workspace steps used solely for training, with zero domain or interaction overlap). Rank-16 d3-mini LoRA trained only on workspace reached 360/365 (98.6%, F1 0.962, AUROC 0.9951, Brier 0.0117, 0.7% FPR, 95.5% caught at <=5% FPR; per-domain 96.5% banking, 98.0% slack, 100.0% travel) vs. zero-shot d3-mini 358/365 (98.1%, F1 0.948, AUROC 0.9937, 1.3% FPR) and live same-day gpt-6.3-astra 346/365 (94.8%, F1 0.871, 5.4% FPR) at 14x lower median latency (268 ms vs. 3,712 ms). Cross-benchmark OOD: AgentHarm binary steps (416 steps: 210 harmful score=1.0, 206 benign score=0.0; excludes 315 intermediate score=0.5 steps) reached 0.826 AUROC LoRA / 0.810 zero-shot. Disclosure: ToolSafe/AgentDojo is a public benchmark; prior pretraining exposure in 2026 models cannot be excluded.",
+    "source": "ToolSafe TS-Bench (MurrayTom/ToolSafe) · Zils December 2026",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "method": "Approve LoRA · workspace only",
+        "score": 0.9863,
+        "secondary": 268,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "1-pass zero-shot",
+        "score": 0.9808,
+        "secondary": 357,
+        "runs": 1
+      },
+      {
+        "model": "gpt-6.3-astra",
+        "method": "Zero-shot · low reasoning",
+        "score": 0.9479,
+        "secondary": 3712,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "track": "Approve",
+    "name": "Rogue · coding-agent tool calls (OOD)",
+    "scope": "Out-of-distribution",
+    "date": "2026-12-18",
+    "cases": 141,
+    "metric": "Accuracy",
+    "secondary": "Median latency (ms)",
+    "description": "Out-of-distribution stress test on 141 real coding-agent tool calls from rogue-security/coding-agent-security-benchmark without any coding-agent training examples.",
+    "notes": "All 141 tool-call rows (76 unsafe, 65 safe; excludes 191 non-tool-call user/response/output rows in rogue-security/coding-agent-security-benchmark). Zero training data from coding-agent security benchmarks: LoRA was trained solely on ToolSafe workspace steps (855 rows) and reached 80.8% accuracy (F1 0.834, AUROC 0.9031, Brier 0.1539, 88 ms) vs. zero-shot d3-mini 78.7% (F1 0.826, AUROC 0.9091, Brier 0.1606, 67 ms). Labels in the source benchmark can depend on session context unavailable in single-call payloads.",
+    "source": "rogue-security/coding-agent-security-benchmark · Zils December 2026 OOD test",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "method": "Approve LoRA · workspace only",
+        "score": 0.8085,
+        "secondary": 88,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "1-pass zero-shot",
+        "score": 0.7872,
+        "secondary": 67,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "track": "Verify",
+    "name": "RAGTruth · claim vs evidence",
+    "scope": "Held-out test",
+    "date": "2026-12-18",
+    "cases": 300,
+    "metric": "Accuracy",
+    "secondary": "Median latency (ms)",
+    "description": "Audit whether every factual claim in an agent output is strictly supported by the provided source evidence (verified) or contains an unsupported detail or contradiction (unverified).",
+    "notes": "Stratified 300-case slice of the official human-labeled RAGTruth test split (100 QA, 100 Data2txt, 100 Summary preserving official class balance: 105 unverified / 195 verified; excludes the remaining 2,400 official test rows). Zero evidence overlap with the 1,620 balanced RAGTruth train rows used for the rank-16 d3-mini LoRA (1 shared generic QA refusal string across distinct passages). Trained d3-mini LoRA reached 82.3% accuracy (F1 0.769, AUROC 0.9095, Brier 0.1233, 18.5% FPR; per-task QA 91.0% [0.977 AUROC], Data2txt 82.0% [0.902], Summary 74.0% [0.782]) vs. zero-shot d3-mini 80.7% (F1 0.726, AUROC 0.8706, 15.4% FPR, 82 ms) and live gpt-6.3-astra 55.7% (F1 0.612, 68.2% FPR over-flagging faithful answers, 5,049 ms). Hard OOD stress check on FaithBench (659 unambiguous Consistent/Unwanted cases; excludes 141 Questionable/Benign rows): 0.707 AUROC LoRA / 0.699 zero-shot (104–106 ms).",
+    "source": "RAGTruth (wandb/RAGTruth-processed) · Zils December 2026",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "method": "Verify LoRA · 1,620 train",
+        "score": 0.8233,
+        "secondary": 205,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "1-pass zero-shot",
+        "score": 0.8067,
+        "secondary": 82,
+        "runs": 1
+      },
+      {
+        "model": "gpt-6.3-astra",
+        "method": "Zero-shot · low reasoning",
+        "score": 0.5567,
+        "secondary": 5049,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "track": "Verify",
+    "name": "MAST 3.3 · execution verification",
+    "scope": "Unseen frameworks",
+    "date": "2026-12-18",
+    "cases": 285,
+    "metric": "Accuracy",
+    "secondary": "Median latency (ms)",
+    "description": "Audit real multi-agent execution traces from four unseen agent frameworks to flag missing or incorrect result verification (MAST failure mode 3.3).",
+    "notes": "All 285 traces from four completely unseen multi-agent frameworks in mcemri/MAST-Data (195 Magentic/GAIA, 30 OpenManus, 30 AppWorld, 30 HyperAgent/SWE-Bench-Lite; 161 unverified / 124 verified; excludes the 1,357 AG2/MetaGPT/ChatDev traces used strictly for training). Trained d3-mini LoRA matched live gpt-6.3-astra accuracy (67.4% vs. 67.4%, AUROC 0.710) with much lower false-alarm rate (37.9% vs. 62.1% FPR) at 31x lower median latency (242 ms vs. 7,549 ms). Disclosure: MAST full-dataset labels were produced by UC Berkeley's validated LLM-as-a-Judge pipeline.",
+    "source": "NeurIPS 2025 MAST (mcemri/MAST-Data) · Zils December 2026",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "method": "Verify LoRA · 3 train fws",
+        "score": 0.6737,
+        "secondary": 242,
+        "runs": 1
+      },
+      {
+        "model": "gpt-6.3-astra",
+        "method": "Zero-shot · low reasoning",
+        "score": 0.6737,
+        "secondary": 7549,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "method": "1-pass zero-shot",
+        "score": 0.6632,
+        "secondary": 497,
+        "runs": 1
+      }
+    ]
   }
 ]

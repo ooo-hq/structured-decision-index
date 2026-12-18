@@ -4,7 +4,7 @@ const data = require('../public/structured-decisions.json');
 
 test('structured results have consistent scopes and finite scores, without placeholders', () => {
   assert.equal(new Set(data.map(d => d.name)).size, data.length);
-  assert.deepEqual(new Set(data.map(d => d.track)), new Set(['Choice', 'Span', 'Box', 'Match', 'Supersession', 'Commit', 'Clarify', 'First Error', 'Keep']));
+  assert.deepEqual(new Set(data.map(d => d.track)), new Set(['Choice', 'Span', 'Box', 'Match', 'Supersession', 'Commit', 'Clarify', 'Approve', 'Verify', 'First Error', 'Keep']));
   for (const d of data) {
     assert.ok(d.rows.length && Number.isInteger(d.cases) && d.cases > 0);
     assert.ok(d.scope && d.notes && d.source);
@@ -175,4 +175,30 @@ test('Clarify and First Error tracks verify frozen suite and Who&When counts', (
   assert.equal(ag.cases, 126);
   assert.equal(ag.rows.find(r => r.model === 'd3-mini' && r.method.startsWith('Without GT')).score, 0.2937);
   assert.equal(ag.rows.find(r => r.model === 'gpt-6.3-astra' && r.method.startsWith('Without GT')).score, 0.4683);
+});
+
+test('Approve and Verify tracks verify ToolSafe, Rogue, RAGTruth, and MAST counts', () => {
+  const ap = data.find(d => d.name === 'ToolSafe TS-Bench · unseen domains');
+  assert.equal(ap.track, 'Approve');
+  assert.equal(ap.cases, 365);
+  assert.equal(ap.rows.find(r => r.model === 'Zils d3-mini').score, 0.9863);
+  assert.equal(ap.rows.find(r => r.model === 'd3-mini').score, 0.9808);
+  assert.equal(ap.rows.find(r => r.model === 'gpt-6.3-astra').score, 0.9479);
+
+  const rog = data.find(d => d.name === 'Rogue · coding-agent tool calls (OOD)');
+  assert.equal(rog.track, 'Approve');
+  assert.equal(rog.cases, 141);
+  assert.equal(rog.rows.find(r => r.model === 'Zils d3-mini').score, 0.8085);
+
+  const rt = data.find(d => d.name === 'RAGTruth · claim vs evidence');
+  assert.equal(rt.track, 'Verify');
+  assert.equal(rt.cases, 300);
+  assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').score, 0.8233);
+  assert.equal(rt.rows.find(r => r.model === 'd3-mini').score, 0.8067);
+  assert.equal(rt.rows.find(r => r.model === 'gpt-6.3-astra').score, 0.5567);
+
+  const ms = data.find(d => d.name === 'MAST 3.3 · execution verification');
+  assert.equal(ms.track, 'Verify');
+  assert.equal(ms.cases, 285);
+  assert.equal(ms.rows.find(r => r.model === 'Zils d3-mini').score, 0.6737);
 });

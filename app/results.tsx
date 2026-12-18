@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BookmarkCheck, Check, ChevronDown, Columns2, Crosshair, GitCompareArrows, ListChecks, ListFilter, Replace, Scan, ShieldAlert, TextSelect } from 'lucide-react';
+import { Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, BadgeCheck, BookmarkCheck, Check, ChevronDown, Columns2, Crosshair, GitCompareArrows, ListChecks, ListFilter, Replace, Scan, ShieldAlert, ShieldCheck, TextSelect } from 'lucide-react';
 import data from '@/public/structured-decisions.json';
 import s from './benchmark.module.css';
 
@@ -12,6 +12,8 @@ const trackGroups = [
       { label: 'Commit', icon: BookmarkCheck },
       { label: 'Supersession', icon: Replace },
       { label: 'Clarify', icon: ShieldAlert },
+      { label: 'Approve', icon: ShieldCheck },
+      { label: 'Verify', icon: BadgeCheck },
       { label: 'First Error', icon: Crosshair },
       { label: 'Keep', icon: ListFilter },
     ],
@@ -32,11 +34,11 @@ const defaultTrack = trackGroups[0].tracks[0];
 type Metric = 'score' | 'secondary';
 type Dataset = typeof data[number];
 
-const lowerIsBetter = (metric: string) => ['Brier loss', 'False binds', 'Input tokens', 'Memory tokens', 'False links', 'False saves', 'Wrong edits', 'Avg latency (ms)'].includes(metric);
+const lowerIsBetter = (metric: string) => ['Brier loss', 'False binds', 'Input tokens', 'Memory tokens', 'False links', 'False saves', 'Wrong edits', 'Avg latency (ms)', 'Median latency (ms)'].includes(metric);
 
 function format(metric: string, value: number) {
   if (metric === 'Input tokens' || metric === 'Memory tokens') return value.toLocaleString('en-US');
-  if (metric === 'Avg latency (ms)') return value === 0 ? '—' : value.toLocaleString('en-US') + ' ms';
+  if (metric === 'Avg latency (ms)' || metric === 'Median latency (ms)') return value === 0 ? '—' : value.toLocaleString('en-US') + ' ms';
   if (metric === 'Brier loss') return value.toFixed(4);
   if (metric === 'Mean IoU') return value.toFixed(3);
   if (['Accuracy', 'QA accuracy', 'Exact step', 'All retained', 'Tests pass', 'Exact target', 'Correct notes'].includes(metric) || metric.endsWith('F1') || metric === 'Exact assignment') return (value * 100).toFixed(1) + '%';

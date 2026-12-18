@@ -10,6 +10,8 @@ Measures how well models **choose, locate, connect, and update** structured stat
 - **Commit** — write-time memory gating (`StateMemBench` leave-one-domain-out session & exchange Commit vs. RAG and recency)
 - **Supersession** — write-time belief revision (`WikiFactDiff`, `500 SGD raw corrections`, `LongMemEval raw chat`, plus `LongMemEval-S` frontier-reader boundary)
 - **Clarify** — act-vs-ask safety gating (`323` frozen SGD natural, controlled & adversarial wording traps)
+- **Approve** — pre-execution tool-call authorization (`ToolSafe TS-Bench` unseen domains & `Rogue` coding-agent tool calls, `d3-mini` vs. `gpt-6.3-astra`)
+- **Verify** — grounded claim-vs-evidence & execution verification (`RAGTruth` official test & `MAST 3.3` unseen frameworks, `d3-mini` vs. `gpt-6.3-astra`)
 - **First Error** — single-pass multi-step trace fault localization (`Who&When` 184 failed multi-agent trajectories, `d3-mini` vs. `gpt-6.3-astra`)
 - **Keep** — selective tool-output & context retention
 
