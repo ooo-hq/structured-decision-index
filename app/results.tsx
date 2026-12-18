@@ -95,6 +95,7 @@ const defaultTrack: Track = trackGroups[0].tracks[0];
 const LOWER_IS_BETTER = new Set([
   'Brier loss',
   'False positive rate',
+  'Escalation rate',
   'False binds',
   'Input tokens',
   'Memory tokens',
@@ -112,6 +113,8 @@ const lowerIsBetter = (metric: string) => LOWER_IS_BETTER.has(metric);
 const PERCENT_METRICS = new Set([
   'Accuracy',
   'QA accuracy',
+  'Grounded rate',
+  'Escalation rate',
   'Exact step',
   'All retained',
   'Tests pass',
