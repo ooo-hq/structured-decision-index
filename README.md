@@ -6,7 +6,7 @@ Measures how well models **choose, locate, connect, and update** structured stat
 
 ## Tracks
 
-**Agent primitives**
+**Zils Primitives**
 - **Commit** — write-time memory gating (`StateMemBench` leave-one-domain-out session & exchange Commit vs. RAG and recency)
 - **Supersession** — write-time belief revision (`WikiFactDiff`, `500 SGD raw corrections`, `LongMemEval raw chat`, plus `LongMemEval-S` frontier-reader boundary)
 - **Clarify** — act-vs-ask safety gating (`323` frozen SGD natural, controlled & adversarial wording traps)

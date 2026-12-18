@@ -7,7 +7,7 @@ import s from './benchmark.module.css';
 
 const trackGroups = [
   {
-    heading: 'Agent primitives',
+    heading: 'Zils Primitives',
     tracks: [
       { label: 'Commit', icon: BookmarkCheck },
       { label: 'Supersession', icon: Replace },
