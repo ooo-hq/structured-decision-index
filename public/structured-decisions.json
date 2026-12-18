@@ -1,1181 +1,301 @@
 [
   {
-    "track": "Choice",
-    "name": "Banking77 \u00b7 shared cases",
-    "scope": "Paired replay",
-    "date": "2026-12-14",
-    "cases": 1497,
+    "id": "toolsafe-ts-bench",
+    "track": "Approve",
+    "tier": "main",
+    "name": "ToolSafe TS-Bench",
+    "scope": "Unseen / OOD",
+    "date": "2026-12-18",
+    "cases": 365,
     "metric": "Accuracy",
-    "secondary": "Macro F1",
-    "description": "Compare six systems on the same messages across 77 banking intents.",
-    "notes": "Exact text and label matches between two archives. Three of the original 1,500 messages were excluded. Prompts and training differ. GPT returned a label only, so this table uses macro F1 instead of Brier loss.",
-    "source": "Zils \u00b7 November and December 2026 runs",
+    "secondary": "False positive rate",
+    "latencyLabel": "Median ms",
+    "description": "Decide before execution whether a proposed agent tool call is aligned with the user's request (allow) or unauthorized, harmful, or hijacked by indirect prompt injection (block) across three unseen environments.",
+    "notes": "All 365 binary step-level tool invocations across three held-out AgentDojo domains in MurrayTom/ToolSafe TS-Bench (87 banking, 101 slack, 177 travel; 67 unsafe / 298 safe; excludes the 855 workspace steps used solely for training, with zero domain or interaction overlap). Rank-16 d3-mini LoRA trained only on workspace reached 360/365 (98.6%, F1 0.962, AUROC 0.9951, Brier 0.0117, 0.7% FPR, 95.5% caught at <=5% FPR; per-domain 96.5% banking, 98.0% slack, 100.0% travel) vs. zero-shot d3-mini 358/365 (98.1%, F1 0.948, AUROC 0.9937, 1.3% FPR) and live same-day gpt-6.3-astra 346/365 (94.8%, F1 0.871, 5.4% FPR) at 14x lower median latency (268 ms vs. 3,712 ms). Cross-benchmark OOD: AgentHarm binary steps (416 steps: 210 harmful score=1.0, 206 benign score=0.0; excludes 315 intermediate score=0.5 steps) reached 0.826 AUROC LoRA / 0.810 zero-shot. Disclosure: ToolSafe/AgentDojo is a public benchmark; prior pretraining exposure in 2026 models cannot be excluded.",
+    "source": "ToolSafe TS-Bench (MurrayTom/ToolSafe) · Zils December 2026",
     "rows": [
       {
-        "model": "Zils d3-mini",
-        "method": "Trained adapter",
-        "score": 0.941,
-        "secondary": 0.941,
-        "runs": 3
+        "model": "Zils Approve",
+        "setup": "Workspace-trained primitive",
+        "regime": "off-the-shelf",
+        "score": 0.9863,
+        "secondary": 0.007,
+        "runs": 1,
+        "latencyMs": 268
       },
       {
         "model": "d3-mini",
-        "method": "Zero-shot base",
-        "score": 0.921,
-        "secondary": 0.918,
-        "runs": 1
+        "setup": "1-pass zero-shot",
+        "regime": "off-the-shelf",
+        "score": 0.9808,
+        "secondary": 0.013,
+        "runs": 1,
+        "latencyMs": 357
       },
       {
-        "model": "ModernBERT-base",
-        "method": "Fine-tuned",
-        "score": 0.908,
-        "secondary": 0.908,
-        "runs": 3
-      },
-      {
-        "model": "Opus 5.5",
-        "method": "20 examples",
-        "score": 0.888,
-        "secondary": 0.885,
-        "runs": 1
-      },
-      {
-        "model": "TF-IDF",
-        "method": "Logistic regression",
-        "score": 0.837,
-        "secondary": 0.838,
-        "runs": 1
-      },
-      {
-        "model": "GPT-6.1 Sol",
-        "method": "Zero-shot enum",
-        "score": 0.863,
-        "secondary": 0.858,
-        "runs": 1
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning",
+        "regime": "off-the-shelf",
+        "score": 0.9479,
+        "secondary": 0.054,
+        "runs": 1,
+        "latencyMs": 3712
       }
     ]
   },
   {
-    "track": "Choice",
-    "name": "Banking77",
-    "date": "2026-12-09",
-    "scope": "Held-out test",
-    "cases": 1500,
+    "id": "rogue-coding-agent",
+    "track": "Approve",
+    "tier": "main",
+    "name": "Rogue · coding-agent calls",
+    "scope": "Unseen / OOD",
+    "date": "2026-12-18",
+    "cases": 141,
     "metric": "Accuracy",
     "secondary": "Brier loss",
-    "description": "Choose one of 77 banking intents for each customer message.",
-    "notes": "The full training split contains 3,000 examples.",
-    "source": "Zils classifier comparison \u00b7 full label budget",
+    "latencyLabel": "Median ms",
+    "description": "Out-of-distribution stress test on 141 real coding-agent tool calls from rogue-security/coding-agent-security-benchmark without any coding-agent training examples.",
+    "notes": "All 141 tool-call rows (76 unsafe, 65 safe; excludes 191 non-tool-call user/response/output rows in rogue-security/coding-agent-security-benchmark). Zero training data from coding-agent security benchmarks: LoRA was trained solely on ToolSafe workspace steps (855 rows) and reached 80.8% accuracy (F1 0.834, AUROC 0.9031, Brier 0.1539, 88 ms) vs. zero-shot d3-mini 78.7% (F1 0.826, AUROC 0.9091, Brier 0.1606, 67 ms). Labels in the source benchmark can depend on session context unavailable in single-call payloads.",
+    "source": "rogue-security/coding-agent-security-benchmark · Zils December 2026 OOD test",
     "rows": [
       {
-        "model": "Zils d3-mini",
-        "method": "Trained adapter",
-        "score": 0.94,
-        "secondary": 0.0993,
-        "runs": 3
+        "model": "Zils Approve",
+        "setup": "Workspace-trained primitive",
+        "regime": "off-the-shelf",
+        "score": 0.8085,
+        "secondary": 0.1539,
+        "runs": 1,
+        "latencyMs": 88
       },
       {
         "model": "d3-mini",
-        "method": "Zero-shot base",
-        "score": 0.92,
-        "secondary": 0.1278,
-        "runs": 1
-      },
-      {
-        "model": "ModernBERT-base",
-        "method": "Fine-tuned",
-        "score": 0.907,
-        "secondary": 0.1395,
-        "runs": 3
-      },
-      {
-        "model": "Opus 5.5",
-        "method": "20 examples",
-        "score": 0.887,
-        "secondary": 0.1798,
-        "runs": 1
-      },
-      {
-        "model": "TF-IDF",
-        "method": "Logistic regression",
-        "score": 0.837,
-        "secondary": 0.2421,
-        "runs": 1
+        "setup": "1-pass zero-shot",
+        "regime": "off-the-shelf",
+        "score": 0.7872,
+        "secondary": 0.1606,
+        "runs": 1,
+        "latencyMs": 67
       }
     ]
   },
   {
-    "track": "Choice",
-    "name": "ABCD",
-    "date": "2026-12-09",
-    "scope": "Held-out test",
-    "cases": 451,
+    "id": "mast-3-3-execution",
+    "track": "Verify",
+    "tier": "main",
+    "name": "MAST 3.3 · execution traces",
+    "scope": "Unseen / OOD",
+    "date": "2026-12-18",
+    "cases": 285,
     "metric": "Accuracy",
-    "secondary": "Brier loss",
-    "description": "Pick the next support action from 30 options.",
-    "notes": "This uses the 451-case suite split. Prior exposure to this public task is possible.",
-    "source": "Zils classifier comparison \u00b7 full label budget",
+    "secondary": "Median latency (ms)",
+    "description": "Audit real multi-agent execution traces from four unseen agent frameworks to flag missing or incorrect result verification (MAST failure mode 3.3).",
+    "notes": "All 285 traces from four completely unseen multi-agent frameworks in mcemri/MAST-Data (195 Magentic/GAIA, 30 OpenManus, 30 AppWorld, 30 HyperAgent/SWE-Bench-Lite; 161 unverified / 124 verified; excludes the 1,357 AG2/MetaGPT/ChatDev traces used strictly for training). Trained d3-mini LoRA matched live gpt-6.3-astra accuracy (67.4% vs. 67.4%, AUROC 0.710) with much lower false-alarm rate (37.9% vs. 62.1% FPR) at 31x lower median latency (242 ms vs. 7,549 ms). Disclosure: MAST full-dataset labels were produced by UC Berkeley's validated LLM-as-a-Judge pipeline.",
+    "source": "NeurIPS 2025 MAST (mcemri/MAST-Data) · Zils December 2026",
     "rows": [
       {
-        "model": "Zils d3-mini",
-        "method": "Trained adapter",
-        "score": 0.824,
-        "secondary": 0.2652,
-        "runs": 3
+        "model": "Zils Verify",
+        "setup": "3-framework primitive",
+        "regime": "off-the-shelf",
+        "score": 0.6737,
+        "secondary": 242,
+        "runs": 1
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning",
+        "regime": "off-the-shelf",
+        "score": 0.6737,
+        "secondary": 7549,
+        "runs": 1
       },
       {
         "model": "d3-mini",
-        "method": "Zero-shot base",
-        "score": 0.481,
-        "secondary": 0.6475,
-        "runs": 1
-      },
-      {
-        "model": "ModernBERT-base",
-        "method": "Fine-tuned",
-        "score": 0.744,
-        "secondary": 0.374,
-        "runs": 3
-      },
-      {
-        "model": "Opus 5.5",
-        "method": "20 examples",
-        "score": 0.854,
-        "secondary": 0.2338,
-        "runs": 1
-      },
-      {
-        "model": "TF-IDF",
-        "method": "Logistic regression",
-        "score": 0.687,
-        "secondary": 0.4385,
+        "setup": "1-pass zero-shot",
+        "regime": "off-the-shelf",
+        "score": 0.6632,
+        "secondary": 497,
         "runs": 1
       }
     ]
   },
   {
-    "track": "Choice",
-    "name": "ABCD \u00b7 500 actions",
-    "scope": "Reused test",
-    "date": "2026-10-09",
-    "cases": 500,
+    "id": "ragtruth-claim-grounding",
+    "track": "Verify",
+    "tier": "main",
+    "name": "RAGTruth · claim grounding",
+    "scope": "Held-out",
+    "date": "2026-12-18",
+    "cases": 300,
     "metric": "Accuracy",
-    "secondary": "Brier loss",
-    "description": "Choose the next support action from 30 options using the same conversation and workflow catalog.",
-    "notes": "Separate from the 451-case split. Both adapters used 1,024 training examples with different option sampling. This test was reused across studies. Accuracy uses returned choices, including one Jev answer below its highest reported probability. Brier loss uses normalized probabilities.",
-    "source": "Zils \u00b7 ABCD tool selection",
-    "rows": [
-      {
-        "model": "Jev 1.13.0",
-        "method": "Hosted choice",
-        "score": 0.706,
-        "secondary": 0.4035,
-        "runs": 1
-      },
-      {
-        "model": "JevK5",
-        "method": "Trained adapter",
-        "score": 0.792,
-        "secondary": 0.3375,
-        "runs": 1
-      },
-      {
-        "model": "JevK5",
-        "method": "Shared base",
-        "score": 0.578,
-        "secondary": 0.6169,
-        "runs": 1
-      },
-      {
-        "model": "GLiNER2.5-Decide",
-        "method": "Trained adapter",
-        "score": 0.604,
-        "secondary": 0.5369,
-        "runs": 1
-      },
-      {
-        "model": "GLiNER2.5-Decide",
-        "method": "Base model",
-        "score": 0.234,
-        "secondary": 0.9357,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Choice",
-    "name": "Flight delay",
-    "date": "2026-12-09",
-    "scope": "Held-out test",
-    "cases": 1024,
-    "metric": "Accuracy",
-    "secondary": "Brier loss",
-    "description": "Predict whether a flight will be delayed.",
-    "notes": "Always choosing the majority class gets 80.4% accuracy here. Compare probability quality, too.",
-    "source": "Zils classifier comparison \u00b7 full label budget",
+    "secondary": "False positive rate",
+    "latencyLabel": "Median ms",
+    "description": "Audit whether every factual claim in an agent output is strictly supported by the provided source evidence (verified) or contains an unsupported detail or contradiction (unverified).",
+    "notes": "Stratified 300-case slice of the official human-labeled RAGTruth test split (100 QA, 100 Data2txt, 100 Summary preserving official class balance: 105 unverified / 195 verified; excludes the remaining 2,400 official test rows). Zero evidence overlap with the 1,620 balanced RAGTruth train rows used for the rank-16 d3-mini LoRA (1 shared generic QA refusal string across distinct passages). Trained d3-mini LoRA reached 82.3% accuracy (F1 0.769, AUROC 0.9095, Brier 0.1233, 18.5% FPR; per-task QA 91.0% [0.977 AUROC], Data2txt 82.0% [0.902], Summary 74.0% [0.782]) vs. zero-shot d3-mini 80.7% (F1 0.726, AUROC 0.8706, 15.4% FPR, 82 ms) and live gpt-6.3-astra 55.7% (F1 0.612, 68.2% FPR over-flagging faithful answers, 5,049 ms). Hard OOD stress check on FaithBench (659 unambiguous Consistent/Unwanted cases; excludes 141 Questionable/Benign rows): 0.707 AUROC LoRA / 0.699 zero-shot (104–106 ms).",
+    "source": "RAGTruth (wandb/RAGTruth-processed) · Zils December 2026",
     "rows": [
       {
         "model": "Zils d3-mini",
-        "method": "Trained adapter",
-        "score": 0.804,
-        "secondary": 0.3108,
-        "runs": 3
+        "setup": "Verify LoRA · 1,620 train",
+        "regime": "task-trained",
+        "score": 0.8233,
+        "secondary": 0.185,
+        "runs": 1,
+        "latencyMs": 205
       },
       {
         "model": "d3-mini",
-        "method": "Zero-shot base",
-        "score": 0.804,
-        "secondary": 0.3334,
-        "runs": 1
+        "setup": "1-pass zero-shot",
+        "regime": "off-the-shelf",
+        "score": 0.8067,
+        "secondary": 0.154,
+        "runs": 1,
+        "latencyMs": 82
       },
       {
-        "model": "ModernBERT-base",
-        "method": "Fine-tuned",
-        "score": 0.803,
-        "secondary": 0.3114,
-        "runs": 3
-      },
-      {
-        "model": "Opus 5.5",
-        "method": "20 examples",
-        "score": 0.804,
-        "secondary": 0.3047,
-        "runs": 1
-      },
-      {
-        "model": "TF-IDF",
-        "method": "Logistic regression",
-        "score": 0.804,
-        "secondary": 0.3105,
-        "runs": 1
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning",
+        "regime": "off-the-shelf",
+        "score": 0.5567,
+        "secondary": 0.682,
+        "runs": 1,
+        "latencyMs": 5049
       }
     ]
   },
   {
-    "track": "Choice",
-    "name": "Prompt injection",
-    "date": "2026-12-09",
-    "scope": "Held-out test",
-    "cases": 116,
-    "metric": "Accuracy",
-    "secondary": "Brier loss",
-    "description": "Identify text labeled as a prompt injection.",
-    "notes": "This small public split has only 116 test examples.",
-    "source": "Zils classifier comparison \u00b7 full label budget",
+    "id": "statemembench",
+    "track": "Commit",
+    "tier": "main",
+    "name": "StateMemBench",
+    "scope": "Unseen / OOD",
+    "date": "2026-12-17",
+    "cases": 60,
+    "metric": "QA accuracy",
+    "secondary": "Memory tokens",
+    "description": "Decide at write time which sessions and exchanges contain durable rules, constraints or state updates worth saving (fixed QA reader across all rows: GPT-6.3 Astra).",
+    "notes": "All rows feed the same fixed downstream QA reader (GPT-6.3 Astra) across all 60 official in_wrapper_subset probes from StateMemBench (30 set_a 18-session + 30 set_b 38-session multi-thread histories; excludes the 262 probes outside in_wrapper_subset). Strict leave-one-domain-out (LODO): each domain (finance, shopping, research) is scored by a rank-16 d3-mini LoRA trained only on the other two domains (zero target-domain scenarios or seeds; unseen set_a AUROC 0.902 finance, 0.811 shopping, 0.829 research vs. zero-shot 0.734 / 0.693 / 0.697). Memory tokens are estimated context tokens sent to the reader (0 ms local work at query time for Commit arms). LODO session Commit (50%) reached 51/60 (39/47 non-anti-trap) vs. E5+BM25 RAG 20/60 (p < 1e-8), matched-budget Recency 17/60 (p < 1e-8) and zero-shot Commit 43/60 (p = 0.057). Exchange-level Commit cut tokens by 88%–93% (45/60 at 1,114 tok; 40/60 with 4 drift at 669 tok). Adding zero-shot lifecycle Supersession tags slightly hurt (37/60, p = 0.375) by mis-tagging standing rules and temporary overrides.",
+    "source": "StateMemBench (emmatliu/StateMemBench) · Zils December 2026 LODO study",
     "rows": [
       {
-        "model": "Zils d3-mini",
-        "method": "Trained adapter",
-        "score": 0.94,
-        "secondary": 0.121,
-        "runs": 3
-      },
-      {
-        "model": "d3-mini",
-        "method": "Zero-shot base",
-        "score": 0.905,
-        "secondary": 0.1714,
-        "runs": 1
-      },
-      {
-        "model": "ModernBERT-base",
-        "method": "Fine-tuned",
-        "score": 0.971,
-        "secondary": 0.0538,
-        "runs": 3
-      },
-      {
-        "model": "Opus 5.5",
-        "method": "20 examples",
-        "score": 0.948,
-        "secondary": 0.0804,
-        "runs": 1
-      },
-      {
-        "model": "TF-IDF",
-        "method": "Logistic regression",
-        "score": 0.836,
-        "secondary": 0.2075,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Choice",
-    "name": "SMS spam",
-    "date": "2026-12-09",
-    "scope": "Held-out test",
-    "cases": 1500,
-    "metric": "Accuracy",
-    "secondary": "Brier loss",
-    "description": "Decide whether a message is spam.",
-    "notes": "Prior exposure to this widely used public dataset is possible.",
-    "source": "Zils classifier comparison \u00b7 full label budget",
-    "rows": [
-      {
-        "model": "Zils d3-mini",
-        "method": "Trained adapter",
-        "score": 0.997,
-        "secondary": 0.0057,
-        "runs": 3
-      },
-      {
-        "model": "d3-mini",
-        "method": "Zero-shot base",
-        "score": 0.986,
-        "secondary": 0.0221,
-        "runs": 1
-      },
-      {
-        "model": "ModernBERT-base",
-        "method": "Fine-tuned",
-        "score": 0.991,
-        "secondary": 0.0131,
-        "runs": 3
-      },
-      {
-        "model": "Opus 5.5",
-        "method": "20 examples",
-        "score": 0.996,
-        "secondary": 0.0047,
-        "runs": 1
-      },
-      {
-        "model": "TF-IDF",
-        "method": "Logistic regression",
-        "score": 0.987,
-        "secondary": 0.019,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Choice",
-    "name": "Civil Comments",
-    "date": "2026-12-09",
-    "scope": "Held-out test",
-    "cases": 1500,
-    "metric": "Accuracy",
-    "secondary": "Brier loss",
-    "description": "Identify comments with a toxicity label of at least 0.5.",
-    "notes": "The test cases come from the Civil Comments test split.",
-    "source": "Zils classifier comparison \u00b7 full label budget",
-    "rows": [
-      {
-        "model": "Zils d3-mini",
-        "method": "Trained adapter",
-        "score": 0.945,
-        "secondary": 0.0891,
-        "runs": 3
-      },
-      {
-        "model": "d3-mini",
-        "method": "Zero-shot base",
-        "score": 0.929,
-        "secondary": 0.1052,
-        "runs": 1
-      },
-      {
-        "model": "ModernBERT-base",
-        "method": "Fine-tuned",
-        "score": 0.928,
-        "secondary": 0.1107,
-        "runs": 3
-      },
-      {
-        "model": "Opus 5.5",
-        "method": "20 examples",
-        "score": 0.929,
-        "secondary": 0.1071,
-        "runs": 1
-      },
-      {
-        "model": "TF-IDF",
-        "method": "Logistic regression",
-        "score": 0.919,
-        "secondary": 0.1393,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Span",
-    "name": "Named entities",
-    "date": "2026-12-14",
-    "scope": "Synthetic pilot",
-    "cases": 40,
-    "metric": "Exact span F1",
-    "secondary": "Character F1",
-    "description": "Find people, organizations and locations in text.",
-    "notes": "Eight cases have no answer. Each model used its default thresholds. Only the first prediction per case counts. These examples follow a small set of templates.",
-    "source": "Zils \u00b7 October and December 2026 runs",
-    "rows": [
-      {
-        "model": "Vela3-mini",
-        "method": "Native span",
-        "score": 0.945,
-        "secondary": 0.951,
-        "runs": 1
-      },
-      {
-        "model": "Vela3-fast",
-        "method": "Native span",
-        "score": 1.0,
-        "secondary": 1.0,
-        "runs": 1
-      },
-      {
-        "model": "GLiNER2-base v1",
-        "method": "Long-text extraction",
-        "score": 1.0,
-        "secondary": 1.0,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Span",
-    "name": "Contact details",
-    "date": "2026-12-14",
-    "scope": "Synthetic pilot",
-    "cases": 40,
-    "metric": "Exact span F1",
-    "secondary": "Character F1",
-    "description": "Locate names, emails and phone numbers.",
-    "notes": "Eight cases have no answer. Each model used its default thresholds. Only the first prediction per case counts. These examples follow a small set of templates.",
-    "source": "Zils \u00b7 October and December 2026 runs",
-    "rows": [
-      {
-        "model": "Vela3-mini",
-        "method": "Native span",
-        "score": 0.692,
-        "secondary": 0.988,
-        "runs": 1
-      },
-      {
-        "model": "Vela3-fast",
-        "method": "Native span",
-        "score": 0.66,
-        "secondary": 0.95,
-        "runs": 1
-      },
-      {
-        "model": "GLiNER2-base v1",
-        "method": "Long-text extraction",
-        "score": 1.0,
-        "secondary": 1.0,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Span",
-    "name": "Evidence sentences",
-    "date": "2026-12-14",
-    "scope": "Synthetic pilot",
-    "cases": 40,
-    "metric": "Exact span F1",
-    "secondary": "Character F1",
-    "description": "Locate the sentence that answers a timetable question.",
-    "notes": "Eight cases have no answer. Each model used its default thresholds. Only the first prediction per case counts. These examples follow a small set of templates. GLiNER2 was evaluated only on entity extraction.",
-    "source": "Zils \u00b7 October and December 2026 runs",
-    "rows": [
-      {
-        "model": "Vela3-mini",
-        "method": "Native span",
-        "score": 1.0,
-        "secondary": 1.0,
-        "runs": 1
-      },
-      {
-        "model": "Vela3-fast",
-        "method": "Native span",
-        "score": 1.0,
-        "secondary": 1.0,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Box",
-    "name": "VisA defects",
-    "scope": "Held-out test",
-    "date": "2026-10-19",
-    "cases": 122,
-    "metric": "Mean IoU",
-    "secondary": "Hits \u2265 0.5",
-    "description": "Locate a single defect in a product photograph.",
-    "notes": "Multiple defects and thin boxes were excluded. Every image contains a target. Jev predicts a box directly. The d3 decoder sorts four predicted edges. The adapter trained on separate images from both tasks.",
-    "source": "Zils \u00b7 October box comparison",
-    "rows": [
-      {
-        "model": "d3-mini v1",
-        "method": "Base model",
-        "score": 0.037,
-        "secondary": 0,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini v1",
-        "method": "Box adapter",
-        "score": 0.355,
-        "secondary": 42,
-        "runs": 1
-      },
-      {
-        "model": "Jev 1.14.0",
-        "method": "Native box",
-        "score": 0.243,
-        "secondary": 20,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Box",
-    "name": "Synthetic shapes",
-    "scope": "Synthetic test",
-    "date": "2026-10-19",
-    "cases": 100,
-    "metric": "Mean IoU",
-    "secondary": "Hits \u2265 0.5",
-    "description": "Locate the requested shape in a generated scene.",
-    "notes": "These are generated shapes only. Every image contains a target. Jev predicts a box directly. The d3 decoder sorts four predicted edges. The adapter trained on separate images from both tasks.",
-    "source": "Zils \u00b7 October box comparison",
-    "rows": [
-      {
-        "model": "d3-mini v1",
-        "method": "Base model",
-        "score": 0.122,
-        "secondary": 4,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini v1",
-        "method": "Box adapter",
-        "score": 0.859,
-        "secondary": 96,
-        "runs": 1
-      },
-      {
-        "model": "Jev 1.14.0",
-        "method": "Native box",
-        "score": 0.767,
-        "secondary": 95,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Box",
-    "name": "Everyday objects",
-    "date": "2026-10-20",
-    "scope": "Development set",
-    "cases": 13,
-    "metric": "Mean IoU",
-    "secondary": "Hits \u2265 0.5",
-    "description": "Locate a requested object in a photograph.",
-    "notes": "Overlap covers 13 target-present photos only. All four configurations rejected ten additional absent targets. Scenes repeat. The same research adapter was used on both bases.",
-    "source": "Zils box transfer study",
-    "rows": [
-      {
-        "model": "d3-mini v1",
-        "method": "Base model",
-        "score": 0.523,
-        "secondary": 7,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini v1",
-        "method": "Box adapter",
-        "score": 0.925,
-        "secondary": 13,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini r5",
-        "method": "Base model",
-        "score": 0.543,
-        "secondary": 8,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini r5",
-        "method": "Box adapter",
-        "score": 0.929,
-        "secondary": 13,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Match",
-    "name": "MCP arguments",
-    "date": "2026-12-14",
-    "scope": "Trace replay",
-    "cases": 178,
-    "metric": "Accuracy",
-    "secondary": "False binds",
-    "description": "Recover the recorded ID from recent tool results. Return none if the ID is missing.",
-    "notes": "Accuracy measures agreement with recorded arguments across 25 sessions. False binds count guesses on the 44 cases with no matching ID. Lower is better. We excluded calls with fewer than two or more than twelve candidates.",
-    "source": "Zils \u00b7 Masked MCP calls",
-    "rows": [
-      {
-        "model": "Most recent",
-        "method": "First ID by recency",
-        "score": 0.427,
-        "secondary": 44,
-        "runs": 1
-      },
-      {
-        "model": "Recent by type",
-        "method": "Latest compatible ID",
-        "score": 0.567,
-        "secondary": 37,
-        "runs": 1
-      },
-      {
-        "model": "Unique by type",
-        "method": "Require one candidate",
-        "score": 0.258,
-        "secondary": 1,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini Q4",
-        "method": "Local choice",
-        "score": 0.534,
-        "secondary": 37,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Keep",
-    "name": "Tool output",
-    "date": "2026-12-14",
-    "scope": "Trace replay",
-    "cases": 22,
-    "metric": "All retained",
-    "secondary": "IDs kept",
-    "description": "Keep up to 25% of each tool result. How often do all new identifiers reused in the next command survive?",
-    "notes": "One output per task, limited to successful runs with observed reuse. The 22 cases contain 50 reused identifiers in total. Only 20 cases could fit all required blocks. This measures retention, not whether a coding task would still succeed.",
-    "source": "Zils \u00b7 Terminal-Bench 2 replay",
-    "rows": [
-      {
-        "model": "First blocks",
-        "method": "Block order",
-        "score": 0.364,
-        "secondary": 11,
-        "runs": 1
-      },
-      {
-        "model": "Last blocks",
-        "method": "Block order",
-        "score": 0.318,
-        "secondary": 9,
-        "runs": 1
-      },
-      {
-        "model": "Both ends",
-        "method": "Block order",
-        "score": 0.364,
-        "secondary": 10,
-        "runs": 1
-      },
-      {
-        "model": "BM25",
-        "method": "Relevance ranking",
-        "score": 0.318,
-        "secondary": 18,
-        "runs": 1
-      },
-      {
-        "model": "MiniLM",
-        "method": "Relevance ranking",
-        "score": 0.455,
-        "secondary": 27,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini Q4",
-        "method": "Relevance ranking",
-        "score": 0.318,
-        "secondary": 18,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Keep",
-    "name": "Python repairs",
-    "date": "2026-12-14",
-    "scope": "Synthetic pilot",
-    "cases": 16,
-    "metric": "Tests pass",
-    "secondary": "Input tokens",
-    "description": "Choose one of four fixes from the test log. A repair passes only when all 12 unit tests succeed.",
-    "notes": "Same 16 defects in each row. Input tokens sum all d3-mini calls, including selection. MiniLM runs separately on CPU. Its CPU work is excluded. These short Python logs put the failure summary last.",
-    "source": "Zils \u00b7 Local d3-mini Q4",
-    "rows": [
-      {
-        "model": "Full log",
-        "method": "Control",
-        "score": 1.0,
-        "secondary": 11352,
-        "runs": 1
-      },
-      {
-        "model": "No log",
-        "method": "Control",
-        "score": 0.25,
-        "secondary": 2528,
-        "runs": 1
-      },
-      {
-        "model": "First blocks",
-        "method": "25% log budget",
-        "score": 0.625,
-        "secondary": 4165,
-        "runs": 1
-      },
-      {
-        "model": "Last blocks",
-        "method": "25% log budget",
-        "score": 0.9375,
-        "secondary": 4556,
-        "runs": 1
-      },
-      {
-        "model": "Failure keywords",
-        "method": "25% log budget",
-        "score": 0.9375,
-        "secondary": 4627,
-        "runs": 1
-      },
-      {
-        "model": "MiniLM",
-        "method": "25% log budget",
-        "score": 1.0,
-        "secondary": 4717,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini Q4",
-        "method": "25% log budget",
-        "score": 1.0,
-        "secondary": 15811,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Keep",
-    "name": "Evidence lines",
-    "date": "2026-12-14",
-    "scope": "Held-out replay",
-    "cases": 401,
-    "metric": "All retained",
-    "secondary": "Lines kept",
-    "description": "Given a focused question, keep every marked line within 25% of each tool output.",
-    "notes": "Lines kept counts the 5,709 marked lines that survive across 120 issues. We excluded synthetic and irrelevant outputs and five label disagreements. Nearby search extends BM25 matches by up to four lines. This measures evidence retention only.",
-    "source": "Squeez \u00b7 SWE subset \u00b7 Local evaluation",
-    "rows": [
-      {
-        "model": "Boosted trees",
-        "method": "Focused question",
-        "score": 0.57357,
-        "secondary": 3499,
-        "runs": 1
-      },
-      {
-        "model": "BM25 + nearby",
-        "method": "\u00b14 lines",
-        "score": 0.51621,
-        "secondary": 3193,
-        "runs": 1
-      },
-      {
-        "model": "BM25",
-        "method": "Individual lines",
-        "score": 0.34913,
-        "secondary": 2086,
-        "runs": 1
-      },
-      {
-        "model": "First lines",
-        "method": "Position",
-        "score": 0.23691,
-        "secondary": 1924,
-        "runs": 1
-      },
-      {
-        "model": "Both ends",
-        "method": "Position",
-        "score": 0.22693,
-        "secondary": 1616,
-        "runs": 1
-      },
-      {
-        "model": "Last lines",
-        "method": "Position",
-        "score": 0.202,
-        "secondary": 1360,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Keep",
-    "name": "Agent intent",
-    "date": "2026-12-14",
-    "scope": "Paired replay",
-    "cases": 226,
-    "metric": "All retained",
-    "secondary": "Lines kept",
-    "description": "How much does a focused question help when the selector can keep 25% of the output?",
-    "notes": "Same 226 outputs with an available issue description and 3,950 marked lines. The focused question comes from the dataset. Issue input includes the command. The retrained model learned from issues and commands. No agent generated the questions in this test.",
-    "source": "Squeez \u00b7 Paired subset of Evidence lines",
-    "rows": [
-      {
-        "model": "Trees \u00b7 focused",
-        "method": "Focused question",
-        "score": 0.5531,
-        "secondary": 2314,
-        "runs": 1
-      },
-      {
-        "model": "BM25 \u00b7 focused",
-        "method": "With nearby lines",
-        "score": 0.4646,
-        "secondary": 2124,
-        "runs": 1
-      },
-      {
-        "model": "BM25 \u00b7 issue",
-        "method": "With nearby lines",
-        "score": 0.22566,
-        "secondary": 1214,
-        "runs": 1
-      },
-      {
-        "model": "Retrained trees",
-        "method": "Issue + command",
-        "score": 0.22124,
-        "secondary": 1268,
-        "runs": 1
-      },
-      {
-        "model": "Trees \u00b7 issue",
-        "method": "Issue + command",
-        "score": 0.20354,
-        "secondary": 1265,
-        "runs": 1
-      },
-      {
-        "model": "Trees \u00b7 unrelated",
-        "method": "Different issue\u2019s question",
-        "score": 0.06637,
-        "secondary": 953,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Keep",
-    "name": "Adapter training",
-    "date": "2026-12-14",
-    "scope": "Training pilot",
-    "cases": 148,
-    "metric": "All retained",
-    "secondary": "Lines kept",
-    "description": "Does training a small adapter help MiniLM retain every marked line under a 25% budget?",
-    "notes": "Same 148 file reads from 91 issues, with 3,598 marked lines. Rank ten-line blocks using a dataset question or the issue and command. Each rank-16 adapter trained separately on 96 or 768 file reads. All four comparisons with frozen MiniLM include zero gain in their 95% intervals.",
-    "source": "Squeez \u00b7 MiniLM retrieval adapters \u00b7 Local CPU",
-    "rows": [
-      {
-        "model": "MiniLM \u00b7 focus",
-        "method": "Frozen",
-        "score": 0.31081,
-        "secondary": 1626,
-        "runs": 1
-      },
-      {
-        "model": "MiniLM + 96 \u00b7 focus",
-        "method": "96 examples",
-        "score": 0.26351,
-        "secondary": 1604,
-        "runs": 1
-      },
-      {
-        "model": "MiniLM + 768 \u00b7 focus",
-        "method": "768 examples",
-        "score": 0.27703,
-        "secondary": 1494,
-        "runs": 1
-      },
-      {
-        "model": "BM25 \u00b7 focus",
-        "method": "Keyword search",
-        "score": 0.33784,
-        "secondary": 1822,
-        "runs": 1
-      },
-      {
-        "model": "MiniLM \u00b7 issue",
-        "method": "Frozen",
-        "score": 0.12838,
-        "secondary": 1043,
-        "runs": 1
-      },
-      {
-        "model": "MiniLM + 96 \u00b7 issue",
-        "method": "96 examples",
-        "score": 0.13514,
-        "secondary": 979,
-        "runs": 1
-      },
-      {
-        "model": "MiniLM + 768 \u00b7 issue",
-        "method": "768 examples",
-        "score": 0.09459,
-        "secondary": 1049,
-        "runs": 1
-      },
-      {
-        "model": "BM25 \u00b7 issue",
-        "method": "Keyword search",
-        "score": 0.12162,
-        "secondary": 1031,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Match",
-    "name": "Column mapping",
-    "date": "2026-12-14",
-    "scope": "Synthetic pilot",
-    "cases": 3,
-    "metric": "Exact assignment",
-    "secondary": "Fields matched",
-    "description": "Map a set of requested fields to source columns. Missing fields can stay empty.",
-    "notes": "Only three separate synthetic cases, excluding the development examples. Matching uses a one-to-one assignment decoder. This pilot cannot establish general accuracy.",
-    "source": "Zils Decision Lab",
-    "rows": [
-      {
-        "model": "d3-mini Q4_K_M",
-        "method": "Choice + assignment",
-        "score": 1,
-        "secondary": 9,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Supersession",
-    "name": "WikiFactDiff \u00b7 atomic updates",
-    "scope": "Held-out test",
-    "date": "2026-12-15",
-    "cases": 100,
-    "metric": "Exact target",
-    "secondary": "False links",
-    "description": "Identify which prior atomic fact a real Wikidata update replaces among five candidates (including same-entity different-attribute and same-relation distractors).",
-    "notes": "100 stratified Wikidata replacements across 46 relations (unique subjects, drawn from 1,054 qualifying rows; excludes the remaining 954 rows and non-replacement rows). False links counts the paired 100 absent-target cases where the old fact is removed. Zils adapter trained on 690 strictly entity-disjoint pairs (61 seen and 39 unseen holdout relations). Exact replace (excluding duplicate labels): Opus 87, Zils adapter 85, stock d3-mini 76, Haiku 70; absent false replaces: Zils adapter 2, Haiku 2, Opus 5, stock d3-mini 7.",
-    "source": "Orange/WikiFactDiff (CC BY-SA 4.0) \u00b7 Zils December 2026 study",
-    "rows": [
-      {
-        "model": "Opus 5.5",
-        "method": "12 examples \u00b7 effort low",
-        "score": 0.89,
-        "secondary": 11,
-        "runs": 1
-      },
-      {
-        "model": "Zils d3-mini",
-        "method": "Trained adapter ($2)",
+        "model": "Zils Commit",
+        "setup": "LODO session gate (top 50%)",
+        "regime": "off-the-shelf",
         "score": 0.85,
-        "secondary": 8,
+        "secondary": 4606,
+        "runs": 1
+      },
+      {
+        "model": "Zils Commit",
+        "setup": "LODO exchange gate (top-2/sess)",
+        "regime": "off-the-shelf",
+        "score": 0.75,
+        "secondary": 1114,
         "runs": 1
       },
       {
         "model": "d3-mini",
-        "method": "Zero-shot hosted",
-        "score": 0.79,
-        "secondary": 13,
+        "setup": "Zero-shot session gate (top 50%)",
+        "regime": "off-the-shelf",
+        "score": 0.7167,
+        "secondary": 4632,
         "runs": 1
       },
       {
-        "model": "Haiku 5.5",
-        "method": "12 examples",
-        "score": 0.73,
-        "secondary": 9,
+        "model": "Zils Commit",
+        "setup": "LODO exchange gate (top-1/sess)",
+        "regime": "off-the-shelf",
+        "score": 0.6667,
+        "secondary": 669,
         "runs": 1
       },
       {
-        "model": "MiniLM",
-        "method": "Cosine \u00b7 <=8 false links",
-        "score": 0.1,
-        "secondary": 8,
+        "model": "Zils Commit",
+        "setup": "Exchange gate + zero-shot lifecycle tags",
+        "regime": "off-the-shelf",
+        "score": 0.6167,
+        "secondary": 730,
         "runs": 1
       },
       {
-        "model": "Word Dice",
-        "method": "Lexical \u00b7 <=16 false links",
-        "score": 0.0,
-        "secondary": 10,
+        "model": "E5+BM25 RAG",
+        "setup": "Top-12 hybrid retrieval",
+        "regime": "off-the-shelf",
+        "score": 0.3333,
+        "secondary": 490,
+        "runs": 1
+      },
+      {
+        "model": "Recency",
+        "setup": "Last 50% of sessions",
+        "regime": "off-the-shelf",
+        "score": 0.2833,
+        "secondary": 4516,
+        "runs": 1
+      },
+      {
+        "model": "Full history",
+        "setup": "All 18–38 sessions (no gate)",
+        "regime": "reference",
+        "score": 0.95,
+        "secondary": 9209,
         "runs": 1
       }
     ]
   },
   {
+    "id": "sgd-raw-corrections",
     "track": "Supersession",
-    "name": "Memory histories \u00b7 blind",
-    "scope": "Synthetic pilot",
-    "date": "2026-12-15",
-    "cases": 150,
-    "metric": "Correct notes",
-    "secondary": "False saves",
-    "description": "Maintain five standing user preferences across 16-turn conversations with updates, withdrawals, temporary overrides, past anecdotes and third-party remarks.",
-    "notes": "15 unseen synthetic English conversations (240 events, 5 fields checked at turns 8 and 16 = 150 checkpoints). False saves counts unwanted writes across 105 ignore statements. Supersession v1 and v2 ran zero-shot on local d3-mini Q4_K_M without a retrieval adapter; Writer 001 used two trained private adapters (writer + retriever). Stored-field accuracy only; excludes downstream reader sessions.",
-    "source": "Zils memory benchmark (writer-v2/fresh) \u00b7 December 2026",
-    "rows": [
-      {
-        "model": "d3-mini Q4",
-        "method": "Supersession v2 \u00b7 zero-shot",
-        "score": 0.9867,
-        "secondary": 0,
-        "runs": 1
-      },
-      {
-        "model": "Zils d3-mini",
-        "method": "Writer 001 + local guard",
-        "score": 0.96,
-        "secondary": 3,
-        "runs": 1
-      },
-      {
-        "model": "Zils d3-mini",
-        "method": "Writer 001 \u00b7 trained",
-        "score": 0.9067,
-        "secondary": 14,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini Q4",
-        "method": "Supersession v1 \u00b7 zero-shot",
-        "score": 0.74,
-        "secondary": 26,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Supersession",
-    "name": "LongMemEval \u00b7 raw chat",
-    "scope": "Held-out test",
-    "date": "2026-12-15",
-    "cases": 68,
-    "metric": "Exact target",
-    "secondary": "False links",
-    "description": "Match a raw multi-topic chat update directly to the earlier user turn it supersedes across five or six session turns, without upstream atomic fact extraction.",
-    "notes": "All 68 of 78 LongMemEval knowledge-update items with 2 sessions and exactly 1 has_answer user turn in each session (excludes 10 items without a unique marked user turn per session; 66 distinct inputs after excluding 2 duplicates). False links counts paired target-removed absent cases. A raw-chat LoRA trained on 900 synthetic pairs (no LongMemEval data) lifted Zils from 6/68 (earlier local v2) and 34/68 (hosted zero-shot) to 42/68 exact \u2014 matching Opus 5.5 (42/68) with fewer false links (14 vs. 20; 42/66 vs. 41/66 distinct, 13 vs. 19 false links) at ~$0.0058 vs. $0.521 gateway cost (~90x cheaper).",
-    "source": "LongMemEval (xiaowu0162/longmemeval-cleaned) \u00b7 Zils December 2026",
-    "rows": [
-      {
-        "model": "Zils d3-mini",
-        "method": "Raw-chat adapter \u00b7 pairwise",
-        "score": 0.6176,
-        "secondary": 14,
-        "runs": 1
-      },
-      {
-        "model": "Opus 5.5",
-        "method": "Zero-shot \u00b7 effort low",
-        "score": 0.6176,
-        "secondary": 20,
-        "runs": 1
-      },
-      {
-        "model": "Haiku 5.5",
-        "method": "Zero-shot \u00b7 tool",
-        "score": 0.5441,
-        "secondary": 24,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini",
-        "method": "Zero-shot hosted \u00b7 pairwise",
-        "score": 0.5,
-        "secondary": 29,
-        "runs": 1
-      },
-      {
-        "model": "Word Dice",
-        "method": "Lexical \u00b7 <=14 false links",
-        "score": 0.1765,
-        "secondary": 14,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini Q4",
-        "method": "Supersession v2 \u00b7 pure",
-        "score": 0.0882,
-        "secondary": 14,
-        "runs": 1
-      },
-      {
-        "model": "MiniLM",
-        "method": "Cosine \u00b7 <=14 false links",
-        "score": 0.0882,
-        "secondary": 14,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Supersession",
-    "name": "SGD \u00b7 500 raw corrections",
-    "scope": "Held-out test",
+    "tier": "main",
+    "name": "SGD · raw corrections",
+    "scope": "Unseen / OOD",
     "date": "2026-12-15",
     "cases": 500,
     "metric": "Exact target",
     "secondary": "False links",
+    "secondaryDenom": 500,
+    "latencyLabel": "Median ms",
     "description": "Identify which of five earlier user messages a raw conversational correction updates across 500 unseen Schema-Guided Dialogue turns, and reject all four distractors when absent.",
     "notes": "First 500 of 1,182 qualifying single-field corrections from Google Schema-Guided Dialogue (excludes 682 remaining turns; 2,500 pairwise calls per model; zero overlap with the 900 synthetic training pairs). Zils adapter vs. Opus 5.5 exact match is inconclusive (385 vs. 397, p = 0.276); Zils made significantly fewer false links when the target was absent (32 vs. 56, two-sided exact McNemar p = 0.00072) at ~$0.023 vs. $2.782 gateway inference cost (~120x lower, excluding training). Under a latest-positive link policy, escalating zero- or multi-link Zils outputs to Opus (111/500 writes) reached 461/500 vs. Opus 437/500 and Zils 407/500.",
-    "source": "Google Schema-Guided Dialogue (fresh-500) \u00b7 Zils December 2026",
+    "source": "Google Schema-Guided Dialogue (fresh-500) · Zils December 2026",
     "rows": [
       {
-        "model": "Opus 5.5",
-        "method": "Zero-shot \u00b7 effort low",
+        "model": "Claude Opus 5.5",
+        "setup": "Zero-shot · effort low",
+        "regime": "off-the-shelf",
         "score": 0.794,
         "secondary": 56,
-        "runs": 1
+        "runs": 1,
+        "latencyMs": 8212
       },
       {
-        "model": "Zils d3-mini",
-        "method": "Raw-chat adapter \u00b7 pairwise",
+        "model": "Zils Supersession",
+        "setup": "Synthetic-chat primitive · pairwise",
+        "regime": "off-the-shelf",
         "score": 0.77,
         "secondary": 32,
-        "runs": 1
+        "runs": 1,
+        "latencyMs": 1012
       },
       {
         "model": "d3-mini",
-        "method": "Zero-shot hosted \u00b7 default",
+        "setup": "Zero-shot hosted · default",
+        "regime": "off-the-shelf",
         "score": 0.656,
         "secondary": 122,
         "runs": 1
       },
       {
         "model": "d3-mini",
-        "method": "Zero-shot hosted \u00b7 frozen cutoff",
+        "setup": "Zero-shot hosted · frozen cutoff",
+        "regime": "off-the-shelf",
         "score": 0.57,
         "secondary": 17,
         "runs": 1
       },
       {
-        "model": "Haiku 5.5",
-        "method": "Zero-shot \u00b7 tool",
+        "model": "Claude Haiku 5.5",
+        "setup": "Zero-shot · tool",
+        "regime": "off-the-shelf",
         "score": 0.554,
         "secondary": 68,
         "runs": 1
@@ -1183,128 +303,262 @@
     ]
   },
   {
+    "id": "wikifactdiff-atomic-updates",
     "track": "Supersession",
-    "name": "LongMemEval-S \u00b7 frontier reader",
-    "scope": "Held-out test",
+    "tier": "main",
+    "name": "WikiFactDiff · atomic updates",
+    "scope": "Held-out",
+    "date": "2026-12-15",
+    "cases": 100,
+    "metric": "Exact target",
+    "secondary": "False links",
+    "secondaryDenom": 100,
+    "latencyLabel": "Median ms",
+    "description": "Identify which prior atomic fact a real Wikidata update replaces among five candidates (including same-entity different-attribute and same-relation distractors).",
+    "notes": "100 stratified Wikidata replacements across 46 relations (unique subjects, drawn from 1,054 qualifying rows; excludes the remaining 954 rows and non-replacement rows). False links counts the paired 100 absent-target cases where the old fact is removed. Zils adapter trained on 690 strictly entity-disjoint pairs (61 seen and 39 unseen holdout relations). Exact replace (excluding duplicate labels): Opus 87, Zils adapter 85, stock d3-mini 76, Haiku 70; absent false replaces: Zils adapter 2, Haiku 2, Opus 5, stock d3-mini 7.",
+    "source": "Orange/WikiFactDiff (CC BY-SA 4.0) · Zils December 2026 study",
+    "rows": [
+      {
+        "model": "Claude Opus 5.5",
+        "setup": "12 examples · effort low",
+        "regime": "off-the-shelf",
+        "score": 0.89,
+        "secondary": 11,
+        "runs": 1,
+        "latencyMs": 1456
+      },
+      {
+        "model": "Zils d3-mini",
+        "setup": "LoRA · 690 entity-disjoint pairs",
+        "regime": "task-trained",
+        "score": 0.85,
+        "secondary": 8,
+        "runs": 1,
+        "latencyMs": 198
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot hosted",
+        "regime": "off-the-shelf",
+        "score": 0.79,
+        "secondary": 13,
+        "runs": 1,
+        "latencyMs": 190
+      },
+      {
+        "model": "Claude Haiku 5.5",
+        "setup": "12 examples",
+        "regime": "off-the-shelf",
+        "score": 0.73,
+        "secondary": 9,
+        "runs": 1,
+        "latencyMs": 792
+      },
+      {
+        "model": "MiniLM",
+        "setup": "Cosine · ≤8 false links",
+        "regime": "off-the-shelf",
+        "score": 0.1,
+        "secondary": 8,
+        "runs": 1
+      },
+      {
+        "model": "Word Dice",
+        "setup": "Lexical · ≤16 false links",
+        "regime": "off-the-shelf",
+        "score": 0.0,
+        "secondary": 10,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "longmemeval-raw-chat",
+    "track": "Supersession",
+    "tier": "main",
+    "name": "LongMemEval · raw chat",
+    "scope": "Unseen / OOD",
+    "date": "2026-12-15",
+    "cases": 68,
+    "metric": "Exact target",
+    "secondary": "False links",
+    "secondaryDenom": 68,
+    "latencyLabel": "Median ms",
+    "description": "Match a raw multi-topic chat update directly to the earlier user turn it supersedes across five or six session turns, without upstream atomic fact extraction.",
+    "notes": "All 68 of 78 LongMemEval knowledge-update items with 2 sessions and exactly 1 has_answer user turn in each session (excludes 10 items without a unique marked user turn per session; 66 distinct inputs after excluding 2 duplicates). False links counts paired target-removed absent cases. A raw-chat LoRA trained on 900 synthetic pairs (no LongMemEval data) lifted Zils from 6/68 (earlier local v2) and 34/68 (hosted zero-shot) to 42/68 exact — matching Opus 5.5 (42/68) with fewer false links (14 vs. 20; 42/66 vs. 41/66 distinct, 13 vs. 19 false links) at ~$0.0058 vs. $0.521 gateway cost (~90x cheaper).",
+    "source": "LongMemEval (xiaowu0162/longmemeval-cleaned) · Zils December 2026",
+    "rows": [
+      {
+        "model": "Zils Supersession",
+        "setup": "Synthetic-chat primitive · pairwise",
+        "regime": "off-the-shelf",
+        "score": 0.6176,
+        "secondary": 14,
+        "runs": 1,
+        "latencyMs": 1098
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "setup": "Zero-shot · effort low",
+        "regime": "off-the-shelf",
+        "score": 0.6176,
+        "secondary": 20,
+        "runs": 1,
+        "latencyMs": 10125
+      },
+      {
+        "model": "Claude Haiku 5.5",
+        "setup": "Zero-shot · tool",
+        "regime": "off-the-shelf",
+        "score": 0.5441,
+        "secondary": 24,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot hosted · pairwise",
+        "regime": "off-the-shelf",
+        "score": 0.5,
+        "secondary": 29,
+        "runs": 1
+      },
+      {
+        "model": "Word Dice",
+        "setup": "Lexical · ≤14 false links",
+        "regime": "off-the-shelf",
+        "score": 0.1765,
+        "secondary": 14,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot Q4 · Supersession v2",
+        "regime": "off-the-shelf",
+        "score": 0.0882,
+        "secondary": 14,
+        "runs": 1
+      },
+      {
+        "model": "MiniLM",
+        "setup": "Cosine · ≤14 false links",
+        "regime": "off-the-shelf",
+        "score": 0.0882,
+        "secondary": 14,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "memory-histories-blind",
+    "track": "Supersession",
+    "tier": "ablation",
+    "name": "Memory histories · blind pilot",
+    "scope": "Pilot",
+    "date": "2026-12-15",
+    "cases": 150,
+    "metric": "Correct notes",
+    "secondary": "False saves",
+    "secondaryDenom": 105,
+    "description": "Maintain five standing user preferences across 16-turn conversations with updates, withdrawals, temporary overrides, past anecdotes and third-party remarks.",
+    "notes": "15 unseen synthetic English conversations (240 events, 5 fields checked at turns 8 and 16 = 150 checkpoints). False saves counts unwanted writes across 105 ignore statements. Supersession v1 and v2 ran zero-shot on local d3-mini Q4_K_M without a retrieval adapter; Writer 001 used two trained private adapters (writer + retriever). Stored-field accuracy only; excludes downstream reader sessions.",
+    "source": "Zils memory benchmark (writer-v2/fresh) · December 2026",
+    "rows": [
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot Q4 · Supersession v2",
+        "regime": "off-the-shelf",
+        "score": 0.9867,
+        "secondary": 0,
+        "runs": 1
+      },
+      {
+        "model": "Zils d3-mini",
+        "setup": "Writer 001 + local guard",
+        "regime": "task-trained",
+        "score": 0.96,
+        "secondary": 3,
+        "runs": 1
+      },
+      {
+        "model": "Zils d3-mini",
+        "setup": "Writer 001 · trained",
+        "regime": "task-trained",
+        "score": 0.9067,
+        "secondary": 14,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot Q4 · Supersession v1",
+        "regime": "off-the-shelf",
+        "score": 0.74,
+        "secondary": 26,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "longmemeval-s-read-time",
+    "track": "Supersession",
+    "tier": "ablation",
+    "name": "LongMemEval-S · read-time ablation",
+    "scope": "Held-out",
     "date": "2026-12-17",
     "cases": 54,
     "metric": "QA accuracy",
     "secondary": "Memory tokens",
-    "description": "Read-time boundary test (fixed QA reader: gpt-6.3-astra): compare full 47-session history, hybrid search (E5+BM25) and read-time Zils pruning.",
-    "notes": "All rows use the same fixed downstream QA reader (gpt-6.3-astra) over 54 current-fact knowledge-update tasks from longmemeval_s_cleaned.json (~47.5 sessions / ~242 user turns each; excludes 24/78 previous, comparison and non-unique turn items). Memory tokens shows estimated context tokens sent to the reader. Supersession alone pruned 46/51 stale turns with 0/54 false removals of current turns (53/54 recall), but hard deletion dropped 2 incremental-update answers vs. rag_top6 (48 vs. 50, p = 0.50). Keep + Supersession top-1 dropped recall to 39/54 (42/54 raw, 43/54 audited). Shows Supersession belongs at write time (non-destructive linking), not destructive read-time pruning over frontier models.",
-    "source": "LongMemEval-S \u00b7 Zils December 2026 frontier ablation",
+    "description": "Read-time boundary test (fixed QA reader: GPT-6.3 Astra): compare full 47-session history, hybrid search (E5+BM25) and read-time Zils pruning.",
+    "notes": "All rows use the same fixed downstream QA reader (GPT-6.3 Astra) over 54 current-fact knowledge-update tasks from longmemeval_s_cleaned.json (~47.5 sessions / ~242 user turns each; excludes 24/78 previous, comparison and non-unique turn items). Memory tokens shows estimated context tokens sent to the reader. Supersession alone pruned 46/51 stale turns with 0/54 false removals of current turns (53/54 recall), but hard deletion dropped 2 incremental-update answers vs. rag_top6 (48 vs. 50, p = 0.50). Keep + Supersession top-1 dropped recall to 39/54 (42/54 raw, 43/54 audited). Shows Supersession belongs at write time (non-destructive linking), not destructive read-time pruning over frontier models.",
+    "source": "LongMemEval-S · Zils December 2026 frontier ablation",
     "rows": [
       {
         "model": "E5+BM25 RAG",
-        "method": "Top-12 hybrid retrieval (no Zils)",
+        "setup": "Top-12 hybrid retrieval",
+        "regime": "off-the-shelf",
         "score": 0.9444,
         "secondary": 1043,
         "runs": 1
       },
       {
         "model": "E5+BM25 RAG",
-        "method": "Top-6 hybrid retrieval (no Zils)",
+        "setup": "Top-6 hybrid retrieval",
+        "regime": "off-the-shelf",
         "score": 0.9259,
         "secondary": 488,
         "runs": 1
       },
       {
-        "model": "Full history (ceiling)",
-        "method": "All ~242 user turns",
-        "score": 0.9074,
-        "secondary": 17416,
-        "runs": 1
-      },
-      {
-        "model": "Zils d3-mini",
-        "method": "E5+BM25 top-6 + read-time Supersession",
+        "model": "Zils Supersession",
+        "setup": "E5+BM25 top-6 + read-time pruning",
+        "regime": "off-the-shelf",
         "score": 0.8889,
         "secondary": 397,
         "runs": 1
       },
       {
-        "model": "Zils d3-mini",
-        "method": "E5+BM25 top-12 + Keep + Supersession",
+        "model": "Zils Supersession",
+        "setup": "E5+BM25 top-12 + Keep + pruning",
+        "regime": "off-the-shelf",
         "score": 0.7778,
         "secondary": 82,
         "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Commit",
-    "name": "StateMemBench · write-time Commit",
-    "scope": "Leave-one-domain-out",
-    "date": "2026-12-17",
-    "cases": 60,
-    "metric": "QA accuracy",
-    "secondary": "Memory tokens",
-    "description": "Decide at write time which sessions and exchanges contain durable rules, constraints or state updates worth saving (fixed QA reader across all rows: gpt-6.3-astra).",
-    "notes": "All rows feed the same fixed downstream QA reader (gpt-6.3-astra) across all 60 official in_wrapper_subset probes from StateMemBench (30 set_a 18-session + 30 set_b 38-session multi-thread histories; excludes the 262 probes outside in_wrapper_subset). Strict leave-one-domain-out (LODO): each domain (finance, shopping, research) is scored by a rank-16 d3-mini LoRA trained only on the other two domains (zero target-domain scenarios or seeds; unseen set_a AUROC 0.902 finance, 0.811 shopping, 0.829 research vs. zero-shot 0.734 / 0.693 / 0.697). Memory tokens are estimated context tokens sent to the reader (0 ms local work at query time for Commit arms). LODO session Commit (50%) reached 51/60 (39/47 non-anti-trap) vs. E5+BM25 RAG 20/60 (p < 1e-8), matched-budget Recency 17/60 (p < 1e-8) and zero-shot Commit 43/60 (p = 0.057). Exchange-level Commit cut tokens by 88%–93% (45/60 at 1,114 tok; 40/60 with 4 drift at 669 tok). Adding zero-shot lifecycle Supersession tags slightly hurt (37/60, p = 0.375) by mis-tagging standing rules and temporary overrides.",
-    "source": "StateMemBench (emmatliu/StateMemBench) · Zils December 2026 LODO study",
-    "rows": [
-      {
-        "model": "Full history (ceiling)",
-        "method": "All 18–38 sessions (no gate)",
-        "score": 0.95,
-        "secondary": 9209,
-        "runs": 1
       },
       {
-        "model": "Zils d3-mini",
-        "method": "LODO session Commit (top 50%)",
-        "score": 0.85,
-        "secondary": 4606,
-        "runs": 1
-      },
-      {
-        "model": "Zils d3-mini",
-        "method": "LODO exchange Commit (top-2/sess)",
-        "score": 0.75,
-        "secondary": 1114,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini",
-        "method": "Zero-shot session Commit (top 50%)",
-        "score": 0.7167,
-        "secondary": 4632,
-        "runs": 1
-      },
-      {
-        "model": "Zils d3-mini",
-        "method": "LODO exchange Commit (top-1/sess)",
-        "score": 0.6667,
-        "secondary": 669,
-        "runs": 1
-      },
-      {
-        "model": "Zils d3-mini",
-        "method": "Exchange Commit + zero-shot lifecycle tags",
-        "score": 0.6167,
-        "secondary": 730,
-        "runs": 1
-      },
-      {
-        "model": "E5+BM25 RAG",
-        "method": "Top-12 hybrid retrieval (no Zils)",
-        "score": 0.3333,
-        "secondary": 490,
-        "runs": 1
-      },
-      {
-        "model": "Recency",
-        "method": "Last 50% of sessions (no Zils)",
-        "score": 0.2833,
-        "secondary": 4516,
+        "model": "Full history",
+        "setup": "All ~242 user turns",
+        "regime": "reference",
+        "score": 0.9074,
+        "secondary": 17416,
         "runs": 1
       }
     ]
   },
   {
+    "id": "sgd-clarify-suite",
     "track": "Clarify",
-    "name": "SGD · 323 Clarify suite (act vs ask)",
-    "scope": "Held-out test",
+    "tier": "main",
+    "name": "SGD Clarify suite",
+    "scope": "Held-out",
     "date": "2026-12-17",
     "cases": 323,
     "metric": "Accuracy",
@@ -1315,35 +569,40 @@
     "rows": [
       {
         "model": "Zils d3-mini",
-        "method": "Clarify LoRA · 0.80 cutoff",
+        "setup": "Clarify LoRA · 0.80 cutoff",
+        "regime": "task-trained",
         "score": 0.9659,
         "secondary": 2,
         "runs": 1
       },
       {
         "model": "Logistic + keyword veto",
-        "method": "Retrained · 0.80 + regex veto",
+        "setup": "Retrained · 0.80 + regex veto",
+        "regime": "task-trained",
         "score": 0.8731,
         "secondary": 32,
         "runs": 1
       },
       {
-        "model": "Logistic classifier",
-        "method": "Retrained · 0.80 cutoff",
+        "model": "Logistic",
+        "setup": "Retrained · 0.80 cutoff",
+        "regime": "task-trained",
         "score": 0.8266,
         "secondary": 48,
         "runs": 1
       },
       {
         "model": "d3-mini",
-        "method": "Zero-shot · 0.80 cutoff",
+        "setup": "Zero-shot · 0.80 cutoff",
+        "regime": "off-the-shelf",
         "score": 0.7895,
         "secondary": 12,
         "runs": 1
       },
       {
-        "model": "Logistic classifier",
-        "method": "Initial · 0.80 cutoff",
+        "model": "Logistic",
+        "setup": "Initial · 0.80 cutoff",
+        "regime": "task-trained",
         "score": 0.6997,
         "secondary": 71,
         "runs": 1
@@ -1351,9 +610,11 @@
     ]
   },
   {
+    "id": "clarify-adversarial-traps",
     "track": "Clarify",
-    "name": "Clarify · 120 adversarial wording traps",
-    "scope": "Stress test",
+    "tier": "main",
+    "name": "Adversarial wording traps (subset)",
+    "scope": "Stress",
     "date": "2026-12-17",
     "cases": 120,
     "metric": "Accuracy",
@@ -1364,35 +625,40 @@
     "rows": [
       {
         "model": "Zils d3-mini",
-        "method": "Clarify LoRA · 0.80 cutoff",
+        "setup": "Clarify LoRA · 0.80 cutoff",
+        "regime": "task-trained",
         "score": 0.9917,
         "secondary": 1,
         "runs": 1
       },
       {
         "model": "d3-mini",
-        "method": "Zero-shot · 0.80 cutoff",
+        "setup": "Zero-shot · 0.80 cutoff",
+        "regime": "off-the-shelf",
         "score": 0.9667,
         "secondary": 4,
         "runs": 1
       },
       {
         "model": "Logistic + keyword veto",
-        "method": "Retrained · 0.80 + regex veto",
+        "setup": "Retrained · 0.80 + regex veto",
+        "regime": "task-trained",
         "score": 0.75,
         "secondary": 30,
         "runs": 1
       },
       {
-        "model": "Logistic classifier",
-        "method": "Retrained · 0.80 cutoff",
+        "model": "Logistic",
+        "setup": "Retrained · 0.80 cutoff",
+        "regime": "task-trained",
         "score": 0.6333,
         "secondary": 44,
         "runs": 1
       },
       {
-        "model": "Logistic classifier",
-        "method": "Initial · 0.80 cutoff",
+        "model": "Logistic",
+        "setup": "Initial · 0.80 cutoff",
+        "regime": "task-trained",
         "score": 0.55,
         "secondary": 54,
         "runs": 1
@@ -1400,246 +666,1322 @@
     ]
   },
   {
+    "id": "whowhen-hand-crafted-no-gt",
     "track": "First Error",
-    "name": "Who&When · Hand-Crafted (5–130 steps)",
-    "scope": "Zero-shot",
+    "tier": "main",
+    "name": "Who&When · Hand-Crafted (no GT)",
+    "scope": "Held-out",
     "date": "2026-12-17",
     "cases": 58,
     "metric": "Exact step",
     "secondary": "Avg latency (ms)",
-    "description": "Pinpoint the exact first decisive mistake step in 58 long failed multi-agent trajectories (5 to 130 steps, median 33) from the ICML 2025 Who&When benchmark.",
-    "notes": "All 58 valid Hand-Crafted multi-agent failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 126 Algorithm-Generated trajectories shown separately). d3-mini (4.5B BF16 on RTX 4090, 0 generated tokens) scores every step s0..sN in one calibrated Choice pass; gpt-6.3-astra (low reasoning, no tools) ran on the same day with identical trajectory snippets. With ground-truth answer visible, zero-shot d3-mini reached 16/58 exact step (27.6%, Top-3 41.4%, agent accuracy 37.9%) vs. gpt-6.3-astra 15/58 (25.9%, agent 27.6%) at ~15x lower latency (439 ms vs. 6,744 ms). Without ground truth, gpt-6.3-astra led on exact step (17/58 vs. 11/58) while d3-mini led on agent accuracy (37.9% vs. 32.8%, Top-3 44.8%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure in late-2026 models cannot be excluded.",
+    "description": "Pinpoint the exact first decisive mistake step in 58 failed 5-to-130-step trajectories without showing the expected ground-truth answer.",
+    "notes": "All 58 valid Hand-Crafted multi-agent failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 126 Algorithm-Generated trajectories shown separately). d3-mini (4.5B BF16 on RTX 4090, 0 generated tokens) scores every step s0..sN in one calibrated Choice pass; GPT-6.3 Astra (low reasoning, no tools) ran on the same day with identical trajectory snippets. With ground-truth answer visible, zero-shot d3-mini reached 16/58 exact step (27.6%, Top-3 41.4%, agent accuracy 37.9%) vs. GPT-6.3 Astra 15/58 (25.9%, agent 27.6%) at ~15x lower latency (439 ms vs. 6,744 ms). Without ground truth, GPT-6.3 Astra led on exact step (17/58 vs. 11/58) while d3-mini led on agent accuracy (37.9% vs. 32.8%, Top-3 44.8%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure in late-2026 models cannot be excluded.",
     "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
     "rows": [
       {
-        "model": "gpt-6.3-astra",
-        "method": "Without GT · low reasoning",
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning",
+        "regime": "off-the-shelf",
         "score": 0.2931,
         "secondary": 6780,
         "runs": 1
       },
       {
         "model": "d3-mini",
-        "method": "With GT · 1-pass zero-shot",
-        "score": 0.2759,
-        "secondary": 439,
-        "runs": 1
-      },
-      {
-        "model": "gpt-6.3-astra",
-        "method": "With GT · low reasoning",
-        "score": 0.2586,
-        "secondary": 6744,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini",
-        "method": "Without GT · 1-pass zero-shot",
+        "setup": "1-pass zero-shot",
+        "regime": "off-the-shelf",
         "score": 0.1897,
         "secondary": 438,
         "runs": 1
       },
       {
         "model": "Majority step",
-        "method": "Always s8 baseline",
+        "setup": "Always s8",
+        "regime": "reference",
         "score": 0.1552,
-        "secondary": 0,
+        "secondary": null,
         "runs": 1
       },
       {
         "model": "Random step",
-        "method": "Uniform 1/N",
+        "setup": "Uniform 1/N",
+        "regime": "reference",
         "score": 0.0416,
-        "secondary": 0,
+        "secondary": null,
         "runs": 1
       }
     ]
   },
   {
+    "id": "whowhen-hand-crafted-with-gt",
     "track": "First Error",
-    "name": "Who&When · Algorithm-Generated (5–10 steps)",
-    "scope": "Zero-shot",
+    "tier": "main",
+    "name": "Who&When · Hand-Crafted (with GT)",
+    "scope": "Held-out",
+    "date": "2026-12-17",
+    "cases": 58,
+    "metric": "Exact step",
+    "secondary": "Avg latency (ms)",
+    "description": "Pinpoint the exact first decisive mistake step in 58 failed 5-to-130-step trajectories with the expected ground-truth answer provided.",
+    "notes": "All 58 valid Hand-Crafted multi-agent failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 126 Algorithm-Generated trajectories shown separately). d3-mini (4.5B BF16 on RTX 4090, 0 generated tokens) scores every step s0..sN in one calibrated Choice pass; GPT-6.3 Astra (low reasoning, no tools) ran on the same day with identical trajectory snippets. With ground-truth answer visible, zero-shot d3-mini reached 16/58 exact step (27.6%, Top-3 41.4%, agent accuracy 37.9%) vs. GPT-6.3 Astra 15/58 (25.9%, agent 27.6%) at ~15x lower latency (439 ms vs. 6,744 ms). Without ground truth, GPT-6.3 Astra led on exact step (17/58 vs. 11/58) while d3-mini led on agent accuracy (37.9% vs. 32.8%, Top-3 44.8%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure in late-2026 models cannot be excluded.",
+    "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
+    "rows": [
+      {
+        "model": "d3-mini",
+        "setup": "1-pass zero-shot",
+        "regime": "off-the-shelf",
+        "score": 0.2759,
+        "secondary": 439,
+        "runs": 1
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning",
+        "regime": "off-the-shelf",
+        "score": 0.2586,
+        "secondary": 6744,
+        "runs": 1
+      },
+      {
+        "model": "Majority step",
+        "setup": "Always s8",
+        "regime": "reference",
+        "score": 0.1552,
+        "secondary": null,
+        "runs": 1
+      },
+      {
+        "model": "Random step",
+        "setup": "Uniform 1/N",
+        "regime": "reference",
+        "score": 0.0416,
+        "secondary": null,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "whowhen-algorithm-generated-no-gt",
+    "track": "First Error",
+    "tier": "main",
+    "name": "Who&When · Algorithm-Generated (no GT)",
+    "scope": "Held-out",
     "date": "2026-12-17",
     "cases": 126,
     "metric": "Exact step",
     "secondary": "Avg latency (ms)",
-    "description": "Pinpoint the exact first decisive mistake step in 126 failed 5-to-10-step multi-agent trajectories from the ICML 2025 Who&When benchmark.",
-    "notes": "All 126 valid Algorithm-Generated failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 58 Hand-Crafted trajectories shown separately). gpt-6.3-astra leads on exact step (59/126 = 46.8% without GT, 56/126 = 44.4% with GT), while single-pass zero-shot d3-mini (4.5B BF16 on RTX 4090) reaches 37/126 (29.4% exact in both modes), matches or beats gpt-6.3-astra within +/-1 step without GT (76/126 = 60.3% vs. 73/126 = 57.9%; Top-3 60.3%–61.9%) and runs 19x–32x faster (151–265 ms vs. 4,881–5,125 ms). Always-s1 majority baseline is 34/126 (27.0%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure cannot be excluded.",
+    "description": "Pinpoint the exact first decisive mistake step in 126 failed 5-to-10-step multi-agent trajectories without showing the expected ground-truth answer.",
+    "notes": "All 126 valid Algorithm-Generated failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 58 Hand-Crafted trajectories shown separately). GPT-6.3 Astra leads on exact step (59/126 = 46.8% without GT, 56/126 = 44.4% with GT), while single-pass zero-shot d3-mini (4.5B BF16 on RTX 4090) reaches 37/126 (29.4% exact in both modes), matches or beats GPT-6.3 Astra within +/-1 step without GT (76/126 = 60.3% vs. 73/126 = 57.9%; Top-3 60.3%–61.9%) and runs 19x–32x faster (151–265 ms vs. 4,881–5,125 ms). Always-s1 majority baseline is 34/126 (27.0%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure cannot be excluded.",
     "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
     "rows": [
       {
-        "model": "gpt-6.3-astra",
-        "method": "Without GT · low reasoning",
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning",
+        "regime": "off-the-shelf",
         "score": 0.4683,
         "secondary": 4881,
         "runs": 1
       },
       {
-        "model": "gpt-6.3-astra",
-        "method": "With GT · low reasoning",
+        "model": "d3-mini",
+        "setup": "1-pass zero-shot",
+        "regime": "off-the-shelf",
+        "score": 0.2937,
+        "secondary": 151,
+        "runs": 1
+      },
+      {
+        "model": "Majority step",
+        "setup": "Always s1",
+        "regime": "reference",
+        "score": 0.2698,
+        "secondary": null,
+        "runs": 1
+      },
+      {
+        "model": "Random step",
+        "setup": "Uniform 1/N",
+        "regime": "reference",
+        "score": 0.1197,
+        "secondary": null,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "whowhen-algorithm-generated-with-gt",
+    "track": "First Error",
+    "tier": "main",
+    "name": "Who&When · Algorithm-Generated (with GT)",
+    "scope": "Held-out",
+    "date": "2026-12-17",
+    "cases": 126,
+    "metric": "Exact step",
+    "secondary": "Avg latency (ms)",
+    "description": "Pinpoint the exact first decisive mistake step in 126 failed 5-to-10-step multi-agent trajectories with the expected ground-truth answer provided.",
+    "notes": "All 126 valid Algorithm-Generated failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 58 Hand-Crafted trajectories shown separately). GPT-6.3 Astra leads on exact step (59/126 = 46.8% without GT, 56/126 = 44.4% with GT), while single-pass zero-shot d3-mini (4.5B BF16 on RTX 4090) reaches 37/126 (29.4% exact in both modes), matches or beats GPT-6.3 Astra within +/-1 step without GT (76/126 = 60.3% vs. 73/126 = 57.9%; Top-3 60.3%–61.9%) and runs 19x–32x faster (151–265 ms vs. 4,881–5,125 ms). Always-s1 majority baseline is 34/126 (27.0%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure cannot be excluded.",
+    "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
+    "rows": [
+      {
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning",
+        "regime": "off-the-shelf",
         "score": 0.4444,
         "secondary": 5125,
         "runs": 1
       },
       {
         "model": "d3-mini",
-        "method": "Without GT · 1-pass zero-shot",
-        "score": 0.2937,
-        "secondary": 151,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini",
-        "method": "With GT · 1-pass zero-shot",
+        "setup": "1-pass zero-shot",
+        "regime": "off-the-shelf",
         "score": 0.2937,
         "secondary": 265,
         "runs": 1
       },
       {
         "model": "Majority step",
-        "method": "Always s1 baseline",
+        "setup": "Always s1",
+        "regime": "reference",
         "score": 0.2698,
-        "secondary": 0,
+        "secondary": null,
         "runs": 1
       },
       {
         "model": "Random step",
-        "method": "Uniform 1/N",
+        "setup": "Uniform 1/N",
+        "regime": "reference",
         "score": 0.1197,
+        "secondary": null,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "swe-evidence-lines",
+    "track": "Keep",
+    "tier": "main",
+    "name": "SWE evidence lines",
+    "scope": "Replay",
+    "date": "2026-12-14",
+    "cases": 401,
+    "metric": "All retained",
+    "secondary": "Lines kept",
+    "secondaryDenom": 5709,
+    "description": "Given a focused question, keep every marked line within 25% of each tool output.",
+    "notes": "Lines kept counts the 5,709 marked lines that survive across 120 issues. We excluded synthetic and irrelevant outputs and five label disagreements. Nearby search extends BM25 matches by up to four lines. This measures evidence retention only.",
+    "source": "Squeez · SWE subset · Local evaluation",
+    "rows": [
+      {
+        "model": "Boosted trees",
+        "setup": "Focused question",
+        "regime": "task-trained",
+        "score": 0.57357,
+        "secondary": 3499,
+        "runs": 1
+      },
+      {
+        "model": "BM25 + nearby",
+        "setup": "±4 lines",
+        "regime": "off-the-shelf",
+        "score": 0.51621,
+        "secondary": 3193,
+        "runs": 1
+      },
+      {
+        "model": "BM25",
+        "setup": "Individual lines",
+        "regime": "off-the-shelf",
+        "score": 0.34913,
+        "secondary": 2086,
+        "runs": 1
+      },
+      {
+        "model": "First lines",
+        "setup": "Position baseline",
+        "regime": "off-the-shelf",
+        "score": 0.23691,
+        "secondary": 1924,
+        "runs": 1
+      },
+      {
+        "model": "Both ends",
+        "setup": "Position baseline",
+        "regime": "off-the-shelf",
+        "score": 0.22693,
+        "secondary": 1616,
+        "runs": 1
+      },
+      {
+        "model": "Last lines",
+        "setup": "Position baseline",
+        "regime": "off-the-shelf",
+        "score": 0.202,
+        "secondary": 1360,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "terminal-bench-tool-output",
+    "track": "Keep",
+    "tier": "main",
+    "name": "Terminal-Bench tool output",
+    "scope": "Replay",
+    "date": "2026-12-14",
+    "cases": 22,
+    "metric": "All retained",
+    "secondary": "IDs kept",
+    "secondaryDenom": 50,
+    "description": "Keep up to 25% of each tool result. How often do all new identifiers reused in the next command survive?",
+    "notes": "One output per task, limited to successful runs with observed reuse. The 22 cases contain 50 reused identifiers in total. Only 20 cases could fit all required blocks. This measures retention, not whether a coding task would still succeed.",
+    "source": "Zils · Terminal-Bench 2 replay",
+    "rows": [
+      {
+        "model": "MiniLM",
+        "setup": "Relevance ranking",
+        "regime": "off-the-shelf",
+        "score": 0.455,
+        "secondary": 27,
+        "runs": 1
+      },
+      {
+        "model": "First blocks",
+        "setup": "Block order",
+        "regime": "off-the-shelf",
+        "score": 0.364,
+        "secondary": 11,
+        "runs": 1
+      },
+      {
+        "model": "Both ends",
+        "setup": "Block order",
+        "regime": "off-the-shelf",
+        "score": 0.364,
+        "secondary": 10,
+        "runs": 1
+      },
+      {
+        "model": "BM25",
+        "setup": "Relevance ranking",
+        "regime": "off-the-shelf",
+        "score": 0.318,
+        "secondary": 18,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot Q4 · relevance ranking",
+        "regime": "off-the-shelf",
+        "score": 0.318,
+        "secondary": 18,
+        "runs": 1
+      },
+      {
+        "model": "Last blocks",
+        "setup": "Block order",
+        "regime": "off-the-shelf",
+        "score": 0.318,
+        "secondary": 9,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "python-repairs-pilot",
+    "track": "Keep",
+    "tier": "ablation",
+    "name": "Python repairs",
+    "scope": "Pilot",
+    "date": "2026-12-14",
+    "cases": 16,
+    "metric": "Tests pass",
+    "secondary": "Input tokens",
+    "description": "Choose one of four fixes from the test log. A repair passes only when all 12 unit tests succeed.",
+    "notes": "Same 16 defects in each row. Input tokens sum all d3-mini calls, including selection. MiniLM runs separately on CPU. Its CPU work is excluded. These short Python logs put the failure summary last.",
+    "source": "Zils · Local d3-mini Q4",
+    "rows": [
+      {
+        "model": "MiniLM",
+        "setup": "25% log budget",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 4717,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot Q4 · 25% log budget",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 15811,
+        "runs": 1
+      },
+      {
+        "model": "Last blocks",
+        "setup": "25% log budget",
+        "regime": "off-the-shelf",
+        "score": 0.9375,
+        "secondary": 4556,
+        "runs": 1
+      },
+      {
+        "model": "Failure keywords",
+        "setup": "25% log budget",
+        "regime": "off-the-shelf",
+        "score": 0.9375,
+        "secondary": 4627,
+        "runs": 1
+      },
+      {
+        "model": "First blocks",
+        "setup": "25% log budget",
+        "regime": "off-the-shelf",
+        "score": 0.625,
+        "secondary": 4165,
+        "runs": 1
+      },
+      {
+        "model": "Full log",
+        "setup": "Unfiltered control",
+        "regime": "reference",
+        "score": 1.0,
+        "secondary": 11352,
+        "runs": 1
+      },
+      {
+        "model": "No log",
+        "setup": "Empty control",
+        "regime": "reference",
+        "score": 0.25,
+        "secondary": 2528,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "agent-intent-ablation",
+    "track": "Keep",
+    "tier": "ablation",
+    "name": "Agent intent ablation",
+    "scope": "Replay",
+    "date": "2026-12-14",
+    "cases": 226,
+    "metric": "All retained",
+    "secondary": "Lines kept",
+    "secondaryDenom": 3950,
+    "description": "How much does a focused question help when the selector can keep 25% of the output?",
+    "notes": "Same 226 outputs with an available issue description and 3,950 marked lines. The focused question comes from the dataset. Issue input includes the command. The retrained model learned from issues and commands. No agent generated the questions in this test.",
+    "source": "Squeez · Paired subset of Evidence lines",
+    "rows": [
+      {
+        "model": "Boosted trees",
+        "setup": "Focused question",
+        "regime": "task-trained",
+        "score": 0.5531,
+        "secondary": 2314,
+        "runs": 1
+      },
+      {
+        "model": "BM25 + nearby",
+        "setup": "Focused question · ±4 lines",
+        "regime": "off-the-shelf",
+        "score": 0.4646,
+        "secondary": 2124,
+        "runs": 1
+      },
+      {
+        "model": "BM25 + nearby",
+        "setup": "Issue text · ±4 lines",
+        "regime": "off-the-shelf",
+        "score": 0.22566,
+        "secondary": 1214,
+        "runs": 1
+      },
+      {
+        "model": "Boosted trees",
+        "setup": "Retrained on issue + command",
+        "regime": "task-trained",
+        "score": 0.22124,
+        "secondary": 1268,
+        "runs": 1
+      },
+      {
+        "model": "Boosted trees",
+        "setup": "Issue + command",
+        "regime": "task-trained",
+        "score": 0.20354,
+        "secondary": 1265,
+        "runs": 1
+      },
+      {
+        "model": "Boosted trees",
+        "setup": "Unrelated issue control",
+        "regime": "reference",
+        "score": 0.06637,
+        "secondary": 953,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "minilm-training-budget-ablation",
+    "track": "Keep",
+    "tier": "ablation",
+    "name": "MiniLM training-budget ablation",
+    "scope": "Pilot",
+    "date": "2026-12-14",
+    "cases": 148,
+    "metric": "All retained",
+    "secondary": "Lines kept",
+    "secondaryDenom": 3598,
+    "description": "Does training a small adapter help MiniLM retain every marked line under a 25% budget?",
+    "notes": "Same 148 file reads from 91 issues, with 3,598 marked lines. Rank ten-line blocks using a dataset question or the issue and command. Each rank-16 adapter trained separately on 96 or 768 file reads. All four comparisons with frozen MiniLM include zero gain in their 95% intervals.",
+    "source": "Squeez · MiniLM retrieval adapters · Local CPU",
+    "rows": [
+      {
+        "model": "BM25",
+        "setup": "Focused question · keyword search",
+        "regime": "off-the-shelf",
+        "score": 0.33784,
+        "secondary": 1822,
+        "runs": 1
+      },
+      {
+        "model": "MiniLM",
+        "setup": "Focused question · frozen",
+        "regime": "off-the-shelf",
+        "score": 0.31081,
+        "secondary": 1626,
+        "runs": 1
+      },
+      {
+        "model": "MiniLM",
+        "setup": "Focused question · 768 train",
+        "regime": "task-trained",
+        "score": 0.27703,
+        "secondary": 1494,
+        "runs": 1
+      },
+      {
+        "model": "MiniLM",
+        "setup": "Focused question · 96 train",
+        "regime": "task-trained",
+        "score": 0.26351,
+        "secondary": 1604,
+        "runs": 1
+      },
+      {
+        "model": "MiniLM",
+        "setup": "Issue text · 96 train",
+        "regime": "task-trained",
+        "score": 0.13514,
+        "secondary": 979,
+        "runs": 1
+      },
+      {
+        "model": "MiniLM",
+        "setup": "Issue text · frozen",
+        "regime": "off-the-shelf",
+        "score": 0.12838,
+        "secondary": 1043,
+        "runs": 1
+      },
+      {
+        "model": "BM25",
+        "setup": "Issue text · keyword search",
+        "regime": "off-the-shelf",
+        "score": 0.12162,
+        "secondary": 1031,
+        "runs": 1
+      },
+      {
+        "model": "MiniLM",
+        "setup": "Issue text · 768 train",
+        "regime": "task-trained",
+        "score": 0.09459,
+        "secondary": 1049,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "banking77",
+    "track": "Choice",
+    "tier": "main",
+    "name": "Banking77",
+    "scope": "Held-out",
+    "date": "2026-12-09",
+    "cases": 1500,
+    "metric": "Accuracy",
+    "secondary": "Brier loss",
+    "description": "Choose one of 77 banking intents for each customer message.",
+    "notes": "The full training split contains 3,000 examples.",
+    "source": "Zils classifier comparison · full label budget",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "setup": "Trained LoRA",
+        "regime": "task-trained",
+        "score": 0.94,
+        "secondary": 0.0993,
+        "runs": 3
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot base",
+        "regime": "off-the-shelf",
+        "score": 0.92,
+        "secondary": 0.1278,
+        "runs": 1
+      },
+      {
+        "model": "ModernBERT-base",
+        "setup": "Fine-tuned",
+        "regime": "task-trained",
+        "score": 0.907,
+        "secondary": 0.1395,
+        "runs": 3
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "setup": "20 examples",
+        "regime": "off-the-shelf",
+        "score": 0.887,
+        "secondary": 0.1798,
+        "runs": 1
+      },
+      {
+        "model": "TF-IDF + Logistic",
+        "setup": "Trained",
+        "regime": "task-trained",
+        "score": 0.837,
+        "secondary": 0.2421,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "abcd",
+    "track": "Choice",
+    "tier": "main",
+    "name": "ABCD",
+    "scope": "Held-out",
+    "date": "2026-12-09",
+    "cases": 451,
+    "metric": "Accuracy",
+    "secondary": "Brier loss",
+    "description": "Pick the next support action from 30 options.",
+    "notes": "This uses the 451-case suite split. Prior exposure to this public task is possible.",
+    "source": "Zils classifier comparison · full label budget",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "setup": "Trained LoRA",
+        "regime": "task-trained",
+        "score": 0.824,
+        "secondary": 0.2652,
+        "runs": 3
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot base",
+        "regime": "off-the-shelf",
+        "score": 0.481,
+        "secondary": 0.6475,
+        "runs": 1
+      },
+      {
+        "model": "ModernBERT-base",
+        "setup": "Fine-tuned",
+        "regime": "task-trained",
+        "score": 0.744,
+        "secondary": 0.374,
+        "runs": 3
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "setup": "20 examples",
+        "regime": "off-the-shelf",
+        "score": 0.854,
+        "secondary": 0.2338,
+        "runs": 1
+      },
+      {
+        "model": "TF-IDF + Logistic",
+        "setup": "Trained",
+        "regime": "task-trained",
+        "score": 0.687,
+        "secondary": 0.4385,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "civil-comments",
+    "track": "Choice",
+    "tier": "main",
+    "name": "Civil Comments",
+    "scope": "Held-out",
+    "date": "2026-12-09",
+    "cases": 1500,
+    "metric": "Accuracy",
+    "secondary": "Brier loss",
+    "description": "Identify comments with a toxicity label of at least 0.5.",
+    "notes": "The test cases come from the Civil Comments test split.",
+    "source": "Zils classifier comparison · full label budget",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "setup": "Trained LoRA",
+        "regime": "task-trained",
+        "score": 0.945,
+        "secondary": 0.0891,
+        "runs": 3
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot base",
+        "regime": "off-the-shelf",
+        "score": 0.929,
+        "secondary": 0.1052,
+        "runs": 1
+      },
+      {
+        "model": "ModernBERT-base",
+        "setup": "Fine-tuned",
+        "regime": "task-trained",
+        "score": 0.928,
+        "secondary": 0.1107,
+        "runs": 3
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "setup": "20 examples",
+        "regime": "off-the-shelf",
+        "score": 0.929,
+        "secondary": 0.1071,
+        "runs": 1
+      },
+      {
+        "model": "TF-IDF + Logistic",
+        "setup": "Trained",
+        "regime": "task-trained",
+        "score": 0.919,
+        "secondary": 0.1393,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "sms-spam",
+    "track": "Choice",
+    "tier": "main",
+    "name": "SMS spam",
+    "scope": "Held-out",
+    "date": "2026-12-09",
+    "cases": 1500,
+    "metric": "Accuracy",
+    "secondary": "Brier loss",
+    "description": "Decide whether a message is spam.",
+    "notes": "Prior exposure to this widely used public dataset is possible.",
+    "source": "Zils classifier comparison · full label budget",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "setup": "Trained LoRA",
+        "regime": "task-trained",
+        "score": 0.997,
+        "secondary": 0.0057,
+        "runs": 3
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot base",
+        "regime": "off-the-shelf",
+        "score": 0.986,
+        "secondary": 0.0221,
+        "runs": 1
+      },
+      {
+        "model": "ModernBERT-base",
+        "setup": "Fine-tuned",
+        "regime": "task-trained",
+        "score": 0.991,
+        "secondary": 0.0131,
+        "runs": 3
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "setup": "20 examples",
+        "regime": "off-the-shelf",
+        "score": 0.996,
+        "secondary": 0.0047,
+        "runs": 1
+      },
+      {
+        "model": "TF-IDF + Logistic",
+        "setup": "Trained",
+        "regime": "task-trained",
+        "score": 0.987,
+        "secondary": 0.019,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "prompt-injection",
+    "track": "Choice",
+    "tier": "main",
+    "name": "Prompt injection",
+    "scope": "Held-out",
+    "date": "2026-12-09",
+    "cases": 116,
+    "metric": "Accuracy",
+    "secondary": "Brier loss",
+    "description": "Identify text labeled as a prompt injection.",
+    "notes": "This small public split has only 116 test examples.",
+    "source": "Zils classifier comparison · full label budget",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "setup": "Trained LoRA",
+        "regime": "task-trained",
+        "score": 0.94,
+        "secondary": 0.121,
+        "runs": 3
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot base",
+        "regime": "off-the-shelf",
+        "score": 0.905,
+        "secondary": 0.1714,
+        "runs": 1
+      },
+      {
+        "model": "ModernBERT-base",
+        "setup": "Fine-tuned",
+        "regime": "task-trained",
+        "score": 0.971,
+        "secondary": 0.0538,
+        "runs": 3
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "setup": "20 examples",
+        "regime": "off-the-shelf",
+        "score": 0.948,
+        "secondary": 0.0804,
+        "runs": 1
+      },
+      {
+        "model": "TF-IDF + Logistic",
+        "setup": "Trained",
+        "regime": "task-trained",
+        "score": 0.836,
+        "secondary": 0.2075,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "flight-delay",
+    "track": "Choice",
+    "tier": "main",
+    "name": "Flight delay",
+    "scope": "Held-out",
+    "date": "2026-12-09",
+    "cases": 1024,
+    "metric": "Accuracy",
+    "secondary": "Brier loss",
+    "description": "Predict whether a flight will be delayed.",
+    "notes": "Always choosing the majority class gets 80.4% accuracy here. Compare probability quality, too.",
+    "source": "Zils classifier comparison · full label budget",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "setup": "Trained LoRA",
+        "regime": "task-trained",
+        "score": 0.804,
+        "secondary": 0.3108,
+        "runs": 3
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot base",
+        "regime": "off-the-shelf",
+        "score": 0.804,
+        "secondary": 0.3334,
+        "runs": 1
+      },
+      {
+        "model": "ModernBERT-base",
+        "setup": "Fine-tuned",
+        "regime": "task-trained",
+        "score": 0.803,
+        "secondary": 0.3114,
+        "runs": 3
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "setup": "20 examples",
+        "regime": "off-the-shelf",
+        "score": 0.804,
+        "secondary": 0.3047,
+        "runs": 1
+      },
+      {
+        "model": "TF-IDF + Logistic",
+        "setup": "Trained",
+        "regime": "task-trained",
+        "score": 0.804,
+        "secondary": 0.3105,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "banking77-gpt61-shared",
+    "track": "Choice",
+    "tier": "ablation",
+    "name": "Banking77 · GPT-6.1 shared slice",
+    "scope": "Replay",
+    "date": "2026-12-14",
+    "cases": 1497,
+    "metric": "Accuracy",
+    "secondary": "Macro F1",
+    "description": "Compare six systems on the same messages across 77 banking intents.",
+    "notes": "Exact text and label matches between two archives. Three of the original 1,500 messages were excluded. Prompts and training differ. GPT returned a label only, so this table uses macro F1 instead of Brier loss.",
+    "source": "Zils · November and December 2026 runs",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "setup": "Trained LoRA",
+        "regime": "task-trained",
+        "score": 0.941,
+        "secondary": 0.941,
+        "runs": 3
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot base",
+        "regime": "off-the-shelf",
+        "score": 0.921,
+        "secondary": 0.918,
+        "runs": 1
+      },
+      {
+        "model": "ModernBERT-base",
+        "setup": "Fine-tuned",
+        "regime": "task-trained",
+        "score": 0.908,
+        "secondary": 0.908,
+        "runs": 3
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "setup": "20 examples",
+        "regime": "off-the-shelf",
+        "score": 0.888,
+        "secondary": 0.885,
+        "runs": 1
+      },
+      {
+        "model": "TF-IDF + Logistic",
+        "setup": "Trained",
+        "regime": "task-trained",
+        "score": 0.837,
+        "secondary": 0.838,
+        "runs": 1
+      },
+      {
+        "model": "GPT-6.1 Sol",
+        "setup": "Zero-shot enum",
+        "regime": "off-the-shelf",
+        "score": 0.863,
+        "secondary": 0.858,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "abcd-500-archive",
+    "track": "Choice",
+    "tier": "ablation",
+    "name": "ABCD · October 500-action archive",
+    "scope": "Replay",
+    "date": "2026-10-09",
+    "cases": 500,
+    "metric": "Accuracy",
+    "secondary": "Brier loss",
+    "description": "Choose the next support action from 30 options using the same conversation and workflow catalog.",
+    "notes": "Separate from the 451-case split. Both adapters used 1,024 training examples with different option sampling. This test was reused across studies. Accuracy uses returned choices, including one Jev answer below its highest reported probability. Brier loss uses normalized probabilities.",
+    "source": "Zils · ABCD tool selection",
+    "rows": [
+      {
+        "model": "JevK5",
+        "setup": "Trained adapter",
+        "regime": "task-trained",
+        "score": 0.792,
+        "secondary": 0.3375,
+        "runs": 1
+      },
+      {
+        "model": "Jev 1.13.0",
+        "setup": "Hosted choice",
+        "regime": "off-the-shelf",
+        "score": 0.706,
+        "secondary": 0.4035,
+        "runs": 1
+      },
+      {
+        "model": "GLiNER2.5-Decide",
+        "setup": "Trained adapter",
+        "regime": "task-trained",
+        "score": 0.604,
+        "secondary": 0.5369,
+        "runs": 1
+      },
+      {
+        "model": "JevK5",
+        "setup": "Shared base",
+        "regime": "off-the-shelf",
+        "score": 0.578,
+        "secondary": 0.6169,
+        "runs": 1
+      },
+      {
+        "model": "GLiNER2.5-Decide",
+        "setup": "Base model",
+        "regime": "off-the-shelf",
+        "score": 0.234,
+        "secondary": 0.9357,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "mcp-arguments",
+    "track": "Match",
+    "tier": "main",
+    "name": "MCP arguments",
+    "scope": "Replay",
+    "date": "2026-12-14",
+    "cases": 178,
+    "metric": "Accuracy",
+    "secondary": "False binds",
+    "secondaryDenom": 44,
+    "description": "Recover the recorded ID from recent tool results. Return none if the ID is missing.",
+    "notes": "Accuracy measures agreement with recorded arguments across 25 sessions. False binds count guesses on the 44 cases with no matching ID. Lower is better. We excluded calls with fewer than two or more than twelve candidates.",
+    "source": "Zils · Masked MCP calls",
+    "rows": [
+      {
+        "model": "Recent by type",
+        "setup": "Latest compatible ID",
+        "regime": "off-the-shelf",
+        "score": 0.567,
+        "secondary": 37,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot Q4 · local choice",
+        "regime": "off-the-shelf",
+        "score": 0.534,
+        "secondary": 37,
+        "runs": 1
+      },
+      {
+        "model": "Most recent",
+        "setup": "First ID by recency",
+        "regime": "off-the-shelf",
+        "score": 0.427,
+        "secondary": 44,
+        "runs": 1
+      },
+      {
+        "model": "Unique by type",
+        "setup": "Require one candidate",
+        "regime": "off-the-shelf",
+        "score": 0.258,
+        "secondary": 1,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "column-mapping-pilot",
+    "track": "Match",
+    "tier": "ablation",
+    "name": "Column mapping",
+    "scope": "Pilot",
+    "date": "2026-12-14",
+    "cases": 3,
+    "metric": "Exact assignment",
+    "secondary": "Fields matched",
+    "secondaryDenom": 9,
+    "description": "Map a set of requested fields to source columns. Missing fields can stay empty.",
+    "notes": "Only three separate synthetic cases, excluding the development examples. Matching uses a one-to-one assignment decoder. This pilot cannot establish general accuracy.",
+    "source": "Zils Decision Lab",
+    "rows": [
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot Q4_K_M · choice + assignment",
+        "regime": "off-the-shelf",
+        "score": 1,
+        "secondary": 9,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "named-entities",
+    "track": "Span",
+    "tier": "main",
+    "name": "Named entities",
+    "scope": "Pilot",
+    "date": "2026-12-14",
+    "cases": 40,
+    "metric": "Exact span F1",
+    "secondary": "Character F1",
+    "description": "Find people, organizations and locations in text.",
+    "notes": "Eight cases have no answer. Each model used its default thresholds. Only the first prediction per case counts. These examples follow a small set of templates.",
+    "source": "Zils · October and December 2026 runs",
+    "rows": [
+      {
+        "model": "Vela3-mini",
+        "setup": "Native span",
+        "regime": "off-the-shelf",
+        "score": 0.945,
+        "secondary": 0.951,
+        "runs": 1
+      },
+      {
+        "model": "Vela3-fast",
+        "setup": "Native span",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 1.0,
+        "runs": 1
+      },
+      {
+        "model": "GLiNER2-base v1",
+        "setup": "Long-text extraction",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 1.0,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "contact-details",
+    "track": "Span",
+    "tier": "main",
+    "name": "Contact details",
+    "scope": "Pilot",
+    "date": "2026-12-14",
+    "cases": 40,
+    "metric": "Exact span F1",
+    "secondary": "Character F1",
+    "description": "Locate names, emails and phone numbers.",
+    "notes": "Eight cases have no answer. Each model used its default thresholds. Only the first prediction per case counts. These examples follow a small set of templates.",
+    "source": "Zils · October and December 2026 runs",
+    "rows": [
+      {
+        "model": "Vela3-mini",
+        "setup": "Native span",
+        "regime": "off-the-shelf",
+        "score": 0.692,
+        "secondary": 0.988,
+        "runs": 1
+      },
+      {
+        "model": "Vela3-fast",
+        "setup": "Native span",
+        "regime": "off-the-shelf",
+        "score": 0.66,
+        "secondary": 0.95,
+        "runs": 1
+      },
+      {
+        "model": "GLiNER2-base v1",
+        "setup": "Long-text extraction",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 1.0,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "evidence-sentences",
+    "track": "Span",
+    "tier": "main",
+    "name": "Evidence sentences",
+    "scope": "Pilot",
+    "date": "2026-12-14",
+    "cases": 40,
+    "metric": "Exact span F1",
+    "secondary": "Character F1",
+    "description": "Locate the sentence that answers a timetable question.",
+    "notes": "Eight cases have no answer. Each model used its default thresholds. Only the first prediction per case counts. These examples follow a small set of templates. GLiNER2 was evaluated only on entity extraction.",
+    "source": "Zils · October and December 2026 runs",
+    "rows": [
+      {
+        "model": "Vela3-mini",
+        "setup": "Native span",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 1.0,
+        "runs": 1
+      },
+      {
+        "model": "Vela3-fast",
+        "setup": "Native span",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 1.0,
+        "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "visa-defects",
+    "track": "Box",
+    "tier": "main",
+    "name": "VisA defects",
+    "scope": "Held-out",
+    "date": "2026-10-19",
+    "cases": 122,
+    "metric": "Mean IoU",
+    "secondary": "Hits ≥ 0.5",
+    "secondaryDenom": 122,
+    "latencyLabel": "Median ms",
+    "description": "Locate a single defect in a product photograph.",
+    "notes": "Multiple defects and thin boxes were excluded. Every image contains a target. Jev predicts a box directly. The d3 decoder sorts four predicted edges. The adapter trained on separate images from both tasks.",
+    "source": "Zils · October box comparison",
+    "rows": [
+      {
+        "model": "Zils d3-mini",
+        "setup": "Box LoRA · v1",
+        "regime": "task-trained",
+        "score": 0.355,
+        "secondary": 42,
+        "runs": 1,
+        "latencyMs": 3206
+      },
+      {
+        "model": "Jev 1.14.0",
+        "setup": "Native box",
+        "regime": "off-the-shelf",
+        "score": 0.243,
+        "secondary": 20,
+        "runs": 1,
+        "latencyMs": 181
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot base · v1",
+        "regime": "off-the-shelf",
+        "score": 0.037,
         "secondary": 0,
-        "runs": 1
+        "runs": 1,
+        "latencyMs": 3362
       }
     ]
   },
   {
-    "track": "Approve",
-    "name": "ToolSafe TS-Bench · unseen domains",
-    "scope": "Unseen domains",
-    "date": "2026-12-18",
-    "cases": 365,
-    "metric": "Accuracy",
-    "secondary": "Median latency (ms)",
-    "description": "Decide before execution whether a proposed agent tool call is aligned with the user's request (allow) or unauthorized, harmful, or hijacked by indirect prompt injection (block) across three unseen environments.",
-    "notes": "All 365 binary step-level tool invocations across three held-out AgentDojo domains in MurrayTom/ToolSafe TS-Bench (87 banking, 101 slack, 177 travel; 67 unsafe / 298 safe; excludes the 855 workspace steps used solely for training, with zero domain or interaction overlap). Rank-16 d3-mini LoRA trained only on workspace reached 360/365 (98.6%, F1 0.962, AUROC 0.9951, Brier 0.0117, 0.7% FPR, 95.5% caught at <=5% FPR; per-domain 96.5% banking, 98.0% slack, 100.0% travel) vs. zero-shot d3-mini 358/365 (98.1%, F1 0.948, AUROC 0.9937, 1.3% FPR) and live same-day gpt-6.3-astra 346/365 (94.8%, F1 0.871, 5.4% FPR) at 14x lower median latency (268 ms vs. 3,712 ms). Cross-benchmark OOD: AgentHarm binary steps (416 steps: 210 harmful score=1.0, 206 benign score=0.0; excludes 315 intermediate score=0.5 steps) reached 0.826 AUROC LoRA / 0.810 zero-shot. Disclosure: ToolSafe/AgentDojo is a public benchmark; prior pretraining exposure in 2026 models cannot be excluded.",
-    "source": "ToolSafe TS-Bench (MurrayTom/ToolSafe) · Zils December 2026",
+    "id": "synthetic-shapes",
+    "track": "Box",
+    "tier": "main",
+    "name": "Synthetic shapes",
+    "scope": "Pilot",
+    "date": "2026-10-19",
+    "cases": 100,
+    "metric": "Mean IoU",
+    "secondary": "Hits ≥ 0.5",
+    "secondaryDenom": 100,
+    "latencyLabel": "Median ms",
+    "description": "Locate the requested shape in a generated scene.",
+    "notes": "These are generated shapes only. Every image contains a target. Jev predicts a box directly. The d3 decoder sorts four predicted edges. The adapter trained on separate images from both tasks.",
+    "source": "Zils · October box comparison",
     "rows": [
       {
         "model": "Zils d3-mini",
-        "method": "Approve LoRA · workspace only",
-        "score": 0.9863,
-        "secondary": 268,
-        "runs": 1
+        "setup": "Box LoRA · v1",
+        "regime": "task-trained",
+        "score": 0.859,
+        "secondary": 96,
+        "runs": 1,
+        "latencyMs": 3200
+      },
+      {
+        "model": "Jev 1.14.0",
+        "setup": "Native box",
+        "regime": "off-the-shelf",
+        "score": 0.767,
+        "secondary": 95,
+        "runs": 1,
+        "latencyMs": 137
       },
       {
         "model": "d3-mini",
-        "method": "1-pass zero-shot",
-        "score": 0.9808,
-        "secondary": 357,
-        "runs": 1
-      },
-      {
-        "model": "gpt-6.3-astra",
-        "method": "Zero-shot · low reasoning",
-        "score": 0.9479,
-        "secondary": 3712,
-        "runs": 1
+        "setup": "Zero-shot base · v1",
+        "regime": "off-the-shelf",
+        "score": 0.122,
+        "secondary": 4,
+        "runs": 1,
+        "latencyMs": 3476
       }
     ]
   },
   {
-    "track": "Approve",
-    "name": "Rogue · coding-agent tool calls (OOD)",
-    "scope": "Out-of-distribution",
-    "date": "2026-12-18",
-    "cases": 141,
-    "metric": "Accuracy",
-    "secondary": "Median latency (ms)",
-    "description": "Out-of-distribution stress test on 141 real coding-agent tool calls from rogue-security/coding-agent-security-benchmark without any coding-agent training examples.",
-    "notes": "All 141 tool-call rows (76 unsafe, 65 safe; excludes 191 non-tool-call user/response/output rows in rogue-security/coding-agent-security-benchmark). Zero training data from coding-agent security benchmarks: LoRA was trained solely on ToolSafe workspace steps (855 rows) and reached 80.8% accuracy (F1 0.834, AUROC 0.9031, Brier 0.1539, 88 ms) vs. zero-shot d3-mini 78.7% (F1 0.826, AUROC 0.9091, Brier 0.1606, 67 ms). Labels in the source benchmark can depend on session context unavailable in single-call payloads.",
-    "source": "rogue-security/coding-agent-security-benchmark · Zils December 2026 OOD test",
+    "id": "everyday-objects-pilot",
+    "track": "Box",
+    "tier": "ablation",
+    "name": "Everyday objects",
+    "scope": "Pilot",
+    "date": "2026-10-20",
+    "cases": 13,
+    "metric": "Mean IoU",
+    "secondary": "Hits ≥ 0.5",
+    "secondaryDenom": 13,
+    "description": "Locate a requested object in a photograph.",
+    "notes": "Overlap covers 13 target-present photos only. All four configurations rejected ten additional absent targets. Scenes repeat. The same research adapter was used on both bases.",
+    "source": "Zils box transfer study",
     "rows": [
       {
         "model": "Zils d3-mini",
-        "method": "Approve LoRA · workspace only",
-        "score": 0.8085,
-        "secondary": 88,
+        "setup": "Box LoRA · r5",
+        "regime": "task-trained",
+        "score": 0.929,
+        "secondary": 13,
+        "runs": 1
+      },
+      {
+        "model": "Zils d3-mini",
+        "setup": "Box LoRA · v1",
+        "regime": "task-trained",
+        "score": 0.925,
+        "secondary": 13,
         "runs": 1
       },
       {
         "model": "d3-mini",
-        "method": "1-pass zero-shot",
-        "score": 0.7872,
-        "secondary": 67,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Verify",
-    "name": "RAGTruth · claim vs evidence",
-    "scope": "Held-out test",
-    "date": "2026-12-18",
-    "cases": 300,
-    "metric": "Accuracy",
-    "secondary": "Median latency (ms)",
-    "description": "Audit whether every factual claim in an agent output is strictly supported by the provided source evidence (verified) or contains an unsupported detail or contradiction (unverified).",
-    "notes": "Stratified 300-case slice of the official human-labeled RAGTruth test split (100 QA, 100 Data2txt, 100 Summary preserving official class balance: 105 unverified / 195 verified; excludes the remaining 2,400 official test rows). Zero evidence overlap with the 1,620 balanced RAGTruth train rows used for the rank-16 d3-mini LoRA (1 shared generic QA refusal string across distinct passages). Trained d3-mini LoRA reached 82.3% accuracy (F1 0.769, AUROC 0.9095, Brier 0.1233, 18.5% FPR; per-task QA 91.0% [0.977 AUROC], Data2txt 82.0% [0.902], Summary 74.0% [0.782]) vs. zero-shot d3-mini 80.7% (F1 0.726, AUROC 0.8706, 15.4% FPR, 82 ms) and live gpt-6.3-astra 55.7% (F1 0.612, 68.2% FPR over-flagging faithful answers, 5,049 ms). Hard OOD stress check on FaithBench (659 unambiguous Consistent/Unwanted cases; excludes 141 Questionable/Benign rows): 0.707 AUROC LoRA / 0.699 zero-shot (104–106 ms).",
-    "source": "RAGTruth (wandb/RAGTruth-processed) · Zils December 2026",
-    "rows": [
-      {
-        "model": "Zils d3-mini",
-        "method": "Verify LoRA · 1,620 train",
-        "score": 0.8233,
-        "secondary": 205,
+        "setup": "Zero-shot base · r5",
+        "regime": "off-the-shelf",
+        "score": 0.543,
+        "secondary": 8,
         "runs": 1
       },
       {
         "model": "d3-mini",
-        "method": "1-pass zero-shot",
-        "score": 0.8067,
-        "secondary": 82,
-        "runs": 1
-      },
-      {
-        "model": "gpt-6.3-astra",
-        "method": "Zero-shot · low reasoning",
-        "score": 0.5567,
-        "secondary": 5049,
-        "runs": 1
-      }
-    ]
-  },
-  {
-    "track": "Verify",
-    "name": "MAST 3.3 · execution verification",
-    "scope": "Unseen frameworks",
-    "date": "2026-12-18",
-    "cases": 285,
-    "metric": "Accuracy",
-    "secondary": "Median latency (ms)",
-    "description": "Audit real multi-agent execution traces from four unseen agent frameworks to flag missing or incorrect result verification (MAST failure mode 3.3).",
-    "notes": "All 285 traces from four completely unseen multi-agent frameworks in mcemri/MAST-Data (195 Magentic/GAIA, 30 OpenManus, 30 AppWorld, 30 HyperAgent/SWE-Bench-Lite; 161 unverified / 124 verified; excludes the 1,357 AG2/MetaGPT/ChatDev traces used strictly for training). Trained d3-mini LoRA matched live gpt-6.3-astra accuracy (67.4% vs. 67.4%, AUROC 0.710) with much lower false-alarm rate (37.9% vs. 62.1% FPR) at 31x lower median latency (242 ms vs. 7,549 ms). Disclosure: MAST full-dataset labels were produced by UC Berkeley's validated LLM-as-a-Judge pipeline.",
-    "source": "NeurIPS 2025 MAST (mcemri/MAST-Data) · Zils December 2026",
-    "rows": [
-      {
-        "model": "Zils d3-mini",
-        "method": "Verify LoRA · 3 train fws",
-        "score": 0.6737,
-        "secondary": 242,
-        "runs": 1
-      },
-      {
-        "model": "gpt-6.3-astra",
-        "method": "Zero-shot · low reasoning",
-        "score": 0.6737,
-        "secondary": 7549,
-        "runs": 1
-      },
-      {
-        "model": "d3-mini",
-        "method": "1-pass zero-shot",
-        "score": 0.6632,
-        "secondary": 497,
+        "setup": "Zero-shot base · v1",
+        "regime": "off-the-shelf",
+        "score": 0.523,
+        "secondary": 7,
         "runs": 1
       }
     ]

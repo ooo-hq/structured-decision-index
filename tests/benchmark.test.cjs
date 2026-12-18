@@ -2,36 +2,73 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const data = require('../public/structured-decisions.json');
 
-test('structured results have consistent scopes and finite scores, without placeholders', () => {
+const ALLOWED_SCOPES = new Set(['Held-out', 'Unseen / OOD', 'Replay', 'Stress', 'Pilot']);
+const ALLOWED_TIERS = new Set(['main', 'ablation']);
+const ALLOWED_REGIMES = new Set(['off-the-shelf', 'task-trained', 'reference']);
+
+test('structured results have consistent ids, scopes, regimes, and finite scores without placeholders', () => {
+  assert.equal(new Set(data.map(d => d.id)).size, data.length);
   assert.equal(new Set(data.map(d => d.name)).size, data.length);
-  assert.deepEqual(new Set(data.map(d => d.track)), new Set(['Choice', 'Span', 'Box', 'Match', 'Supersession', 'Commit', 'Clarify', 'Approve', 'Verify', 'First Error', 'Keep']));
+  assert.deepEqual(
+    new Set(data.map(d => d.track)),
+    new Set(['Choice', 'Span', 'Box', 'Match', 'Supersession', 'Commit', 'Clarify', 'Approve', 'Verify', 'First Error', 'Keep']),
+  );
+
   for (const d of data) {
+    assert.match(d.id, /^[a-z0-9-]+$/);
+    assert.ok(ALLOWED_SCOPES.has(d.scope), `Unexpected scope "${d.scope}" on ${d.name}`);
+    assert.ok(ALLOWED_TIERS.has(d.tier), `Unexpected tier "${d.tier}" on ${d.name}`);
     assert.ok(d.rows.length && Number.isInteger(d.cases) && d.cases > 0);
-    assert.ok(d.scope && d.notes && d.source);
+    assert.ok(d.notes && d.source);
+    if (d.secondaryDenom != null) {
+      assert.ok(Number.isInteger(d.secondaryDenom) && d.secondaryDenom > 0);
+    }
+
+    const rowKeys = new Set();
     for (const r of d.rows) {
+      assert.ok(r.model && r.setup, `Missing model or setup in ${d.name}`);
+      assert.ok(ALLOWED_REGIMES.has(r.regime), `Unexpected regime "${r.regime}" in ${d.name}`);
+      const key = `${r.model}::${r.setup}`;
+      assert.ok(!rowKeys.has(key), `Duplicate row "${key}" in ${d.name}`);
+      rowKeys.add(key);
+
       assert.ok(Number.isFinite(r.score) && r.score >= 0 && r.score <= 1);
-      assert.ok(Number.isFinite(r.secondary) && r.secondary >= 0);
+      if (r.secondary !== null) {
+        assert.ok(Number.isFinite(r.secondary) && r.secondary >= 0);
+        if (d.secondary.includes('latency')) {
+          assert.ok(r.secondary > 0, `Use null instead of 0 for unavailable latency in ${d.name}`);
+        }
+      }
+      if (r.latencyMs != null) {
+        assert.ok(Number.isFinite(r.latencyMs) && r.latencyMs > 0);
+      }
       assert.ok(Number.isInteger(r.runs) && r.runs > 0);
     }
   }
-  assert.equal(data.find(d => d.name === 'Banking77').cases, 1500);
-  assert.equal(data.find(d => d.name === 'Everyday objects').cases, 13);
-  assert.equal(data.find(d => d.name === 'Column mapping').scope, 'Synthetic pilot');
+
+  assert.equal(data.find(d => d.id === 'banking77').cases, 1500);
+  assert.equal(data.find(d => d.id === 'everyday-objects-pilot').cases, 13);
+  assert.equal(data.find(d => d.id === 'column-mapping-pilot').scope, 'Pilot');
+  assert.equal(data.find(d => d.id === 'column-mapping-pilot').tier, 'ablation');
 });
 
 test('additional comparisons keep different test samples and metrics separate', () => {
-  const sets = Object.fromEntries(data.map(d => [d.name, d]));
-  const shared = sets['Banking77 · shared cases'];
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+  const shared = byId['banking77-gpt61-shared'];
   assert.equal(shared.cases, 1497);
+  assert.equal(shared.tier, 'ablation');
   assert.equal(shared.secondary, 'Macro F1');
   assert.equal(shared.rows.find(r => r.model === 'GPT-6.1 Sol').secondary, 0.858);
-  assert.equal(sets.Banking77.secondary, 'Brier loss');
-  assert.equal(sets.ABCD.cases, 451);
-  assert.equal(sets['ABCD · 500 actions'].cases, 500);
-  assert.equal(sets['VisA defects'].cases, 122);
-  assert.equal(sets['Synthetic shapes'].cases, 100);
-  assert.equal(sets['Evidence sentences'].rows.length, 2);
-  assert.equal(sets['Contact details'].rows.length, 3);
+  assert.equal(byId['banking77'].secondary, 'Brier loss');
+  assert.equal(byId['abcd'].cases, 451);
+  assert.equal(byId['abcd-500-archive'].cases, 500);
+  assert.equal(byId['abcd-500-archive'].tier, 'ablation');
+  assert.equal(byId['visa-defects'].cases, 122);
+  assert.equal(byId['visa-defects'].secondaryDenom, 122);
+  assert.equal(byId['synthetic-shapes'].cases, 100);
+  assert.equal(byId['synthetic-shapes'].secondaryDenom, 100);
+  assert.equal(byId['evidence-sentences'].rows.length, 2);
+  assert.equal(byId['contact-details'].rows.length, 3);
 });
 
 test('legacy /benchmark paths redirect cleanly to standalone root routes', async () => {
@@ -114,23 +151,39 @@ test('paired results distinguish coverage, total accuracy, and estimated inferen
   }
 });
 
-test('Supersession separates atomic WikiFactDiff, raw-chat SGD/LongMemEval and frontier-reader boundaries', () => {
-  const wf = data.find(d => d.name === 'WikiFactDiff · atomic updates');
+test('Supersession separates atomic WikiFactDiff, raw-chat SGD/LongMemEval and read-time ablation', () => {
+  const wf = data.find(d => d.id === 'wikifactdiff-atomic-updates');
   assert.equal(wf.track, 'Supersession');
   assert.equal(wf.cases, 100);
-  assert.equal(wf.rows.find(r => r.model === 'Zils d3-mini').score, 0.85);
-  assert.equal(wf.rows.find(r => r.model === 'Zils d3-mini').secondary, 8);
-  const lme = data.find(d => d.name === 'LongMemEval · raw chat');
+  assert.equal(wf.secondaryDenom, 100);
+  const wfZils = wf.rows.find(r => r.model === 'Zils d3-mini');
+  assert.equal(wfZils.regime, 'task-trained');
+  assert.equal(wfZils.score, 0.85);
+  assert.equal(wfZils.secondary, 8);
+  assert.equal(wfZils.latencyMs, 198);
+
+  const lme = data.find(d => d.id === 'longmemeval-raw-chat');
   assert.equal(lme.cases, 68);
-  assert.equal(Math.round(lme.rows.find(r => r.model === 'Zils d3-mini').score * 68), 42);
-  assert.equal(lme.rows.find(r => r.model === 'Zils d3-mini').secondary, 14);
-  const sgd = data.find(d => d.name === 'SGD · 500 raw corrections');
+  const lmeZils = lme.rows.find(r => r.model === 'Zils Supersession');
+  assert.equal(lmeZils.regime, 'off-the-shelf');
+  assert.equal(Math.round(lmeZils.score * 68), 42);
+  assert.equal(lmeZils.secondary, 14);
+  assert.equal(lmeZils.latencyMs, 1098);
+
+  const sgd = data.find(d => d.id === 'sgd-raw-corrections');
   assert.equal(sgd.cases, 500);
-  assert.equal(Math.round(sgd.rows.find(r => r.model === 'Zils d3-mini').score * 500), 385);
-  assert.equal(sgd.rows.find(r => r.model === 'Zils d3-mini').secondary, 32);
-  const lmes = data.find(d => d.name === 'LongMemEval-S · frontier reader');
+  const sgdZils = sgd.rows.find(r => r.model === 'Zils Supersession');
+  assert.equal(sgdZils.regime, 'off-the-shelf');
+  assert.equal(Math.round(sgdZils.score * 500), 385);
+  assert.equal(sgdZils.secondary, 32);
+  assert.equal(sgdZils.latencyMs, 1012);
+
+  const lmes = data.find(d => d.id === 'longmemeval-s-read-time');
   assert.equal(lmes.cases, 54);
+  assert.equal(lmes.tier, 'ablation');
   assert.equal(Math.round(lmes.rows[0].score * 54), 51);
+  assert.equal(lmes.rows.find(r => r.model === 'Full history').regime, 'reference');
+
   const { supersession } = require('../public/paired-decisions.json');
   assert.equal(supersession.seenCases + supersession.unseenCases, supersession.cases);
   assert.equal(supersession.rawChatSgd.cases, 500);
@@ -141,64 +194,90 @@ test('Supersession separates atomic WikiFactDiff, raw-chat SGD/LongMemEval and f
   assert.equal(supersession.frontierBoundary.stateMemBench.cases, 60);
 });
 
-test('Commit track verifies StateMemBench LODO results and token counts', () => {
-  const sm = data.find(d => d.name === 'StateMemBench · write-time Commit');
+test('Commit track verifies StateMemBench LODO results and unranked ceiling reference', () => {
+  const sm = data.find(d => d.id === 'statemembench');
   assert.equal(sm.track, 'Commit');
   assert.equal(sm.cases, 60);
-  assert.equal(sm.scope, 'Leave-one-domain-out');
-  assert.equal(sm.rows.find(r => r.model === 'Full history (ceiling)').score, 0.95);
-  assert.equal(sm.rows.find(r => r.method === 'LODO session Commit (top 50%)').score, 0.85);
-  assert.equal(sm.rows.find(r => r.method === 'LODO exchange Commit (top-2/sess)').score, 0.75);
-  assert.equal(sm.rows.find(r => r.method === 'LODO exchange Commit (top-1/sess)').score, 0.6667);
+  assert.equal(sm.scope, 'Unseen / OOD');
+  const full = sm.rows.find(r => r.model === 'Full history');
+  assert.equal(full.regime, 'reference');
+  assert.equal(full.score, 0.95);
+  assert.equal(sm.rows.find(r => r.setup === 'LODO session gate (top 50%)').score, 0.85);
+  assert.equal(sm.rows.find(r => r.setup === 'LODO exchange gate (top-2/sess)').score, 0.75);
+  assert.equal(sm.rows.find(r => r.setup === 'LODO exchange gate (top-1/sess)').score, 0.6667);
   assert.equal(sm.rows.find(r => r.model === 'E5+BM25 RAG').score, 0.3333);
   assert.equal(sm.rows.find(r => r.model === 'Recency').score, 0.2833);
 });
 
-test('Clarify and First Error tracks verify frozen suite and Who&When counts', () => {
-  const cl = data.find(d => d.name === 'SGD · 323 Clarify suite (act vs ask)');
+test('Clarify and First Error tracks verify frozen suite and separated Who&When conditions', () => {
+  const cl = data.find(d => d.id === 'sgd-clarify-suite');
   assert.equal(cl.track, 'Clarify');
   assert.equal(cl.cases, 323);
   assert.equal(cl.rows.find(r => r.model === 'Zils d3-mini').score, 0.9659);
   assert.equal(cl.rows.find(r => r.model === 'Zils d3-mini').secondary, 2);
-  const st = data.find(d => d.name === 'Clarify · 120 adversarial wording traps');
+  assert.equal(cl.rows.find(r => r.model === 'Zils d3-mini').regime, 'task-trained');
+
+  const st = data.find(d => d.id === 'clarify-adversarial-traps');
   assert.equal(st.cases, 120);
   assert.equal(st.rows.find(r => r.model === 'Zils d3-mini').secondary, 1);
 
-  const hc = data.find(d => d.name === 'Who&When · Hand-Crafted (5–130 steps)');
-  assert.equal(hc.track, 'First Error');
-  assert.equal(hc.cases, 58);
-  assert.equal(hc.rows.find(r => r.model === 'd3-mini' && r.method.startsWith('With GT')).score, 0.2759);
-  assert.equal(hc.rows.find(r => r.model === 'gpt-6.3-astra' && r.method.startsWith('With GT')).score, 0.2586);
+  const hcNoGt = data.find(d => d.id === 'whowhen-hand-crafted-no-gt');
+  const hcWithGt = data.find(d => d.id === 'whowhen-hand-crafted-with-gt');
+  assert.equal(hcNoGt.track, 'First Error');
+  assert.equal(hcNoGt.cases, 58);
+  assert.equal(hcNoGt.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.2931);
+  assert.equal(hcNoGt.rows.find(r => r.model === 'd3-mini').score, 0.1897);
+  assert.equal(hcNoGt.rows.find(r => r.model === 'Majority step').regime, 'reference');
+  assert.equal(hcNoGt.rows.find(r => r.model === 'Majority step').secondary, null);
 
-  const ag = data.find(d => d.name === 'Who&When · Algorithm-Generated (5–10 steps)');
-  assert.equal(ag.track, 'First Error');
-  assert.equal(ag.cases, 126);
-  assert.equal(ag.rows.find(r => r.model === 'd3-mini' && r.method.startsWith('Without GT')).score, 0.2937);
-  assert.equal(ag.rows.find(r => r.model === 'gpt-6.3-astra' && r.method.startsWith('Without GT')).score, 0.4683);
+  assert.equal(hcWithGt.cases, 58);
+  assert.equal(hcWithGt.rows.find(r => r.model === 'd3-mini').score, 0.2759);
+  assert.equal(hcWithGt.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.2586);
+
+  const agNoGt = data.find(d => d.id === 'whowhen-algorithm-generated-no-gt');
+  const agWithGt = data.find(d => d.id === 'whowhen-algorithm-generated-with-gt');
+  assert.equal(agNoGt.track, 'First Error');
+  assert.equal(agNoGt.cases, 126);
+  assert.equal(agNoGt.rows.find(r => r.model === 'd3-mini').score, 0.2937);
+  assert.equal(agNoGt.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.4683);
+  assert.equal(agWithGt.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.4444);
+  assert.equal(agWithGt.rows.find(r => r.model === 'Random step').secondary, null);
 });
 
-test('Approve and Verify tracks verify ToolSafe, Rogue, RAGTruth, and MAST counts', () => {
-  const ap = data.find(d => d.name === 'ToolSafe TS-Bench · unseen domains');
+test('Approve and Verify tracks verify ToolSafe, Rogue, RAGTruth, and MAST counts and latency', () => {
+  const ap = data.find(d => d.id === 'toolsafe-ts-bench');
   assert.equal(ap.track, 'Approve');
+  assert.equal(ap.scope, 'Unseen / OOD');
   assert.equal(ap.cases, 365);
-  assert.equal(ap.rows.find(r => r.model === 'Zils d3-mini').score, 0.9863);
+  assert.equal(ap.rows.find(r => r.model === 'Zils Approve').regime, 'off-the-shelf');
+  assert.equal(ap.rows.find(r => r.model === 'Zils Approve').score, 0.9863);
+  assert.equal(ap.rows.find(r => r.model === 'Zils Approve').secondary, 0.007);
+  assert.equal(ap.rows.find(r => r.model === 'Zils Approve').latencyMs, 268);
   assert.equal(ap.rows.find(r => r.model === 'd3-mini').score, 0.9808);
-  assert.equal(ap.rows.find(r => r.model === 'gpt-6.3-astra').score, 0.9479);
+  assert.equal(ap.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.9479);
+  assert.equal(ap.rows.find(r => r.model === 'GPT-6.3 Astra').latencyMs, 3712);
 
-  const rog = data.find(d => d.name === 'Rogue · coding-agent tool calls (OOD)');
+  const rog = data.find(d => d.id === 'rogue-coding-agent');
   assert.equal(rog.track, 'Approve');
   assert.equal(rog.cases, 141);
-  assert.equal(rog.rows.find(r => r.model === 'Zils d3-mini').score, 0.8085);
+  assert.equal(rog.rows.find(r => r.model === 'Zils Approve').score, 0.8085);
+  assert.equal(rog.rows.find(r => r.model === 'Zils Approve').secondary, 0.1539);
+  assert.equal(rog.rows.find(r => r.model === 'Zils Approve').latencyMs, 88);
 
-  const rt = data.find(d => d.name === 'RAGTruth · claim vs evidence');
+  const rt = data.find(d => d.id === 'ragtruth-claim-grounding');
   assert.equal(rt.track, 'Verify');
   assert.equal(rt.cases, 300);
+  assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').regime, 'task-trained');
   assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').score, 0.8233);
+  assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').latencyMs, 205);
+  assert.equal(rt.rows.find(r => r.model === 'd3-mini').regime, 'off-the-shelf');
   assert.equal(rt.rows.find(r => r.model === 'd3-mini').score, 0.8067);
-  assert.equal(rt.rows.find(r => r.model === 'gpt-6.3-astra').score, 0.5567);
+  assert.equal(rt.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.5567);
 
-  const ms = data.find(d => d.name === 'MAST 3.3 · execution verification');
+  const ms = data.find(d => d.id === 'mast-3-3-execution');
   assert.equal(ms.track, 'Verify');
   assert.equal(ms.cases, 285);
-  assert.equal(ms.rows.find(r => r.model === 'Zils d3-mini').score, 0.6737);
+  assert.equal(ms.rows.find(r => r.model === 'Zils Verify').regime, 'off-the-shelf');
+  assert.equal(ms.rows.find(r => r.model === 'Zils Verify').score, 0.6737);
+  assert.equal(ms.rows.find(r => r.model === 'Zils Verify').secondary, 242);
 });
