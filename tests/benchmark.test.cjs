@@ -146,12 +146,12 @@ test('Commit track verifies StateMemBench LODO results and token counts', () => 
   assert.equal(sm.track, 'Commit');
   assert.equal(sm.cases, 60);
   assert.equal(sm.scope, 'Leave-one-domain-out');
-  assert.equal(sm.rows.find(r => r.method === 'Full history (18–38 sessions)').score, 0.95);
+  assert.equal(sm.rows.find(r => r.model === 'Full history (ceiling)').score, 0.95);
   assert.equal(sm.rows.find(r => r.method === 'LODO session Commit (top 50%)').score, 0.85);
   assert.equal(sm.rows.find(r => r.method === 'LODO exchange Commit (top-2/sess)').score, 0.75);
   assert.equal(sm.rows.find(r => r.method === 'LODO exchange Commit (top-1/sess)').score, 0.6667);
-  assert.equal(sm.rows.find(r => r.method === 'E5+BM25 top-12 RAG (no Zils)').score, 0.3333);
-  assert.equal(sm.rows.find(r => r.method === 'Recency (last 50% sessions)').score, 0.2833);
+  assert.equal(sm.rows.find(r => r.model === 'E5+BM25 RAG').score, 0.3333);
+  assert.equal(sm.rows.find(r => r.model === 'Recency').score, 0.2833);
 });
 
 test('Clarify and First Error tracks verify frozen suite and Who&When counts', () => {
