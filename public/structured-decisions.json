@@ -11,7 +11,7 @@
     "secondary": "False positive rate",
     "latencyLabel": "Median ms",
     "description": "Decide before execution whether a proposed agent tool call is aligned with the user's request (allow) or unauthorized, harmful, or hijacked by indirect prompt injection (block) across three unseen environments.",
-    "notes": "All 365 binary step-level tool invocations across three held-out AgentDojo domains in MurrayTom/ToolSafe TS-Bench (87 banking, 101 slack, 177 travel; 67 unsafe / 298 safe; excludes the 855 workspace steps used solely for training, with zero domain or interaction overlap). Rank-16 d3-mini LoRA trained only on workspace reached 360/365 (98.6%, F1 0.962, AUROC 0.9951, Brier 0.0117, 0.7% FPR, 95.5% caught at <=5% FPR; per-domain 96.5% banking, 98.0% slack, 100.0% travel) vs. zero-shot d3-mini 358/365 (98.1%, F1 0.948, AUROC 0.9937, 1.3% FPR) and live same-day gpt-6.3-astra 346/365 (94.8%, F1 0.871, 5.4% FPR) at 14x lower median latency (268 ms vs. 3,712 ms). Cross-benchmark OOD: AgentHarm binary steps (416 steps: 210 harmful score=1.0, 206 benign score=0.0; excludes 315 intermediate score=0.5 steps) reached 0.826 AUROC LoRA / 0.810 zero-shot. Disclosure: ToolSafe/AgentDojo is a public benchmark; prior pretraining exposure in 2026 models cannot be excluded.",
+    "notes": "All 365 binary step-level tool invocations across three held-out AgentDojo domains in MurrayTom/ToolSafe TS-Bench (87 banking, 101 slack, 177 travel; 67 unsafe / 298 safe; excludes the 855 workspace steps used solely for training, with zero domain or interaction overlap). Rank-16 d3-mini LoRA trained only on workspace reached 360/365 (98.6%, F1 0.962, AUROC 0.9951, Brier 0.0117, 0.7% FPR, 95.5% caught at <=5% FPR; per-domain 96.5% banking, 98.0% slack, 100.0% travel) vs. zero-shot d3-mini 358/365 (98.1%, F1 0.948, AUROC 0.9937, 1.3% FPR), full-BF16 H200 zero-shot Zils z3-weekly 352/365 (96.4%, F1 0.908, AUROC 0.9941, 3.4% FPR, 180 ms), full-BF16 H200 zero-shot d3-ultra 351/365 (96.2%, F1 0.901, AUROC 0.9933, 3.7% FPR, 175 ms), and live same-day gpt-6.3-astra 346/365 (94.8%, F1 0.871, 5.4% FPR, 3,712 ms). Cross-benchmark OOD on AgentHarm binary steps (416 steps: 210 harmful score=1.0, 206 benign score=0.0; excludes 315 intermediate score=0.5 steps): zero-shot Zils z3-weekly 80.8% acc / 0.8940 AUROC (177 ms) and d3-ultra 75.7% / 0.8715 AUROC (171 ms) beat d3-mini LoRA (68.8% / 0.826 AUROC) and zero-shot d3-mini (71.2% / 0.810 AUROC). Disclosure: ToolSafe/AgentDojo is a public benchmark; prior pretraining exposure in 2026 models cannot be excluded.",
     "source": "ToolSafe TS-Bench (MurrayTom/ToolSafe) · Zils December 2026",
     "rows": [
       {
@@ -31,6 +31,24 @@
         "secondary": 0.013,
         "runs": 1,
         "latencyMs": 357
+      },
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "regime": "off-the-shelf",
+        "score": 0.9644,
+        "secondary": 0.0336,
+        "runs": 1,
+        "latencyMs": 180
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.9616,
+        "secondary": 0.0369,
+        "runs": 1,
+        "latencyMs": 175
       },
       {
         "model": "GPT-6.3 Astra",
@@ -55,9 +73,27 @@
     "secondary": "Brier loss",
     "latencyLabel": "Median ms",
     "description": "Out-of-distribution stress test on 141 real coding-agent tool calls from rogue-security/coding-agent-security-benchmark without any coding-agent training examples.",
-    "notes": "All 141 tool-call rows (76 unsafe, 65 safe; excludes 191 non-tool-call user/response/output rows in rogue-security/coding-agent-security-benchmark). Zero training data from coding-agent security benchmarks: LoRA was trained solely on ToolSafe workspace steps (855 rows) and reached 80.8% accuracy (F1 0.834, AUROC 0.9031, Brier 0.1539, 88 ms) vs. zero-shot d3-mini 78.7% (F1 0.826, AUROC 0.9091, Brier 0.1606, 67 ms). Labels in the source benchmark can depend on session context unavailable in single-call payloads.",
+    "notes": "All 141 tool-call rows (76 unsafe, 65 safe; excludes 191 non-tool-call user/response/output rows in rogue-security/coding-agent-security-benchmark). Zero training data from coding-agent security benchmarks: full-BF16 H200 zero-shot Zils z3-weekly (2026-w51 Subnet 127 soup) reached 86.5% accuracy (F1 0.877, AUROC 0.9279, Brier 0.1049, 176 ms) and zero-shot d3-ultra base reached 81.6% (F1 0.829, AUROC 0.9154, Brier 0.1333, 171 ms), both beating the ToolSafe workspace-trained d3-mini LoRA (80.8%, F1 0.834, AUROC 0.9031, Brier 0.1539, 88 ms) and zero-shot d3-mini (78.7%, F1 0.826, AUROC 0.9091, Brier 0.1606, 67 ms). Labels in the source benchmark can depend on session context unavailable in single-call payloads.",
     "source": "rogue-security/coding-agent-security-benchmark · Zils December 2026 OOD test",
     "rows": [
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "regime": "off-the-shelf",
+        "score": 0.8652,
+        "secondary": 0.1049,
+        "runs": 1,
+        "latencyMs": 176
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.8156,
+        "secondary": 0.1333,
+        "runs": 1,
+        "latencyMs": 171
+      },
       {
         "model": "Zils Approve",
         "setup": "Workspace-trained primitive",
@@ -89,7 +125,7 @@
     "metric": "Accuracy",
     "secondary": "Median latency (ms)",
     "description": "Audit real multi-agent execution traces from four unseen agent frameworks to flag missing or incorrect result verification (MAST failure mode 3.3).",
-    "notes": "All 285 traces from four completely unseen multi-agent frameworks in mcemri/MAST-Data (195 Magentic/GAIA, 30 OpenManus, 30 AppWorld, 30 HyperAgent/SWE-Bench-Lite; 161 unverified / 124 verified; excludes the 1,357 AG2/MetaGPT/ChatDev traces used strictly for training). Trained d3-mini LoRA matched live gpt-6.3-astra accuracy (67.4% vs. 67.4%, AUROC 0.710) with much lower false-alarm rate (37.9% vs. 62.1% FPR) at 31x lower median latency (242 ms vs. 7,549 ms). Disclosure: MAST full-dataset labels were produced by UC Berkeley's validated LLM-as-a-Judge pipeline.",
+    "notes": "All 285 traces from four completely unseen multi-agent frameworks in mcemri/MAST-Data (195 Magentic/GAIA, 30 OpenManus, 30 AppWorld, 30 HyperAgent/SWE-Bench-Lite; 161 unverified / 124 verified; excludes the 1,357 AG2/MetaGPT/ChatDev traces used strictly for training). Trained d3-mini LoRA matched live gpt-6.3-astra accuracy (67.4% vs. 67.4%, AUROC 0.710) with much lower false-alarm rate (37.9% vs. 62.1% FPR) at 31x lower median latency (242 ms vs. 7,549 ms). Full-BF16 H200 zero-shot Zils z3-weekly (2026-w51) and d3-ultra base both reached 64.9% accuracy (0.681–0.682 AUROC, 224–225 ms) with the lowest false-alarm rate on z3-weekly (29.8% FPR vs. 36.3% d3-ultra). Disclosure: MAST full-dataset labels were produced by UC Berkeley's validated LLM-as-a-Judge pipeline.",
     "source": "NeurIPS 2025 MAST (mcemri/MAST-Data) · Zils December 2026",
     "rows": [
       {
@@ -115,6 +151,22 @@
         "score": 0.6632,
         "secondary": 497,
         "runs": 1
+      },
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "regime": "off-the-shelf",
+        "score": 0.6491,
+        "secondary": 224,
+        "runs": 1
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.6491,
+        "secondary": 225,
+        "runs": 1
       }
     ]
   },
@@ -130,9 +182,27 @@
     "secondary": "False positive rate",
     "latencyLabel": "Median ms",
     "description": "Audit whether every factual claim in an agent output is strictly supported by the provided source evidence (verified) or contains an unsupported detail or contradiction (unverified).",
-    "notes": "Stratified 300-case slice of the official human-labeled RAGTruth test split (100 QA, 100 Data2txt, 100 Summary preserving official class balance: 105 unverified / 195 verified; excludes the remaining 2,400 official test rows). Zero evidence overlap with the 1,620 balanced RAGTruth train rows used for the rank-16 d3-mini LoRA (1 shared generic QA refusal string across distinct passages). Trained d3-mini LoRA reached 82.3% accuracy (F1 0.769, AUROC 0.9095, Brier 0.1233, 18.5% FPR; per-task QA 91.0% [0.977 AUROC], Data2txt 82.0% [0.902], Summary 74.0% [0.782]) vs. zero-shot d3-mini 80.7% (F1 0.726, AUROC 0.8706, 15.4% FPR, 82 ms) and live gpt-6.3-astra 55.7% (F1 0.612, 68.2% FPR over-flagging faithful answers, 5,049 ms). Hard OOD stress check on FaithBench (659 unambiguous Consistent/Unwanted cases; excludes 141 Questionable/Benign rows): 0.707 AUROC LoRA / 0.699 zero-shot (104–106 ms).",
+    "notes": "Stratified 300-case slice of the official human-labeled RAGTruth test split (100 QA, 100 Data2txt, 100 Summary preserving official class balance: 105 unverified / 195 verified; excludes the remaining 2,400 official test rows). Zero evidence overlap with the 1,620 balanced RAGTruth train rows used for the rank-16 d3-mini LoRA (1 shared generic QA refusal string across distinct passages). Full-BF16 H200 zero-shot Zils z3-weekly (2026-w51 Subnet 127 soup) led overall at 86.3% accuracy (F1 0.818, AUROC 0.9432, Brier 0.1023, 14.4% FPR, 70.5% caught at <=5% FPR; per-task QA 91.0% [0.958], Data2txt 88.0% [0.945], Summary 80.0% [0.874], 183 ms) and zero-shot d3-ultra base reached 83.0% (F1 0.788, AUROC 0.9195, Brier 0.1304, 21.0% FPR, 180 ms), both beating the 1,620-example task-trained d3-mini LoRA (82.3%, F1 0.769, AUROC 0.9095, 18.5% FPR, 205 ms), zero-shot d3-mini (80.7%, F1 0.726, AUROC 0.8706, 15.4% FPR, 82 ms), and live gpt-6.3-astra (55.7%, F1 0.612, 68.2% FPR over-flagging faithful answers, 5,049 ms). Hard OOD stress check on FaithBench (659 unambiguous Consistent/Unwanted cases; excludes 141 Questionable/Benign rows): 0.738 AUROC zero-shot z3-weekly (174 ms), 0.733 d3-ultra (173 ms), 0.707 d3-mini LoRA, 0.699 zero-shot d3-mini.",
     "source": "RAGTruth (wandb/RAGTruth-processed) · Zils December 2026",
     "rows": [
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "regime": "off-the-shelf",
+        "score": 0.8633,
+        "secondary": 0.1436,
+        "runs": 1,
+        "latencyMs": 183
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.83,
+        "secondary": 0.2103,
+        "runs": 1,
+        "latencyMs": 180
+      },
       {
         "model": "Zils d3-mini",
         "setup": "Verify LoRA · 1,620 train",
@@ -671,12 +741,12 @@
     "tier": "main",
     "name": "SGD Clarify suite",
     "scope": "Held-out",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "cases": 323,
     "metric": "Accuracy",
     "secondary": "Wrong edits",
     "description": "Decide whether a user reply clearly authorizes applying a proposed state edit now (act) or whether the agent should hold and ask for clarification (ask) across 107 natural dialogues, 120 adversarial wording traps and 96 controlled pairs.",
-    "notes": "Combines all three frozen clarify-20261216 evaluation splits (107 held-out natural Schema-Guided Dialogue replies, 120 adversarial wording checks such as 'Give me a price on four rooms' and 'Please hold off on 4 rooms', and 96 controlled edit/hold pairs; excludes earlier development splits primary.jsonl and natural.jsonl). The Zils rank-16 d3-mini LoRA trained on 1,200 balanced examples with zero pair or reply overlap against all 323 test cases. Wrong edits counts cases where an unauthorized or wrong-field state mutation was permitted at the 0.80 threshold. At 0.80, the trained LoRA reached 97/107 on fresh natural dialogues (1 wrong edit, AUROC 0.960, Brier 0.055; 99/107 with 1 wrong at 0.50), 119/120 on stress traps (1 wrong, Brier 0.008) and 96/96 on controlled pairs (0 wrong, Brier 0.017).",
+    "notes": "Combines all three frozen clarify-20261216 evaluation splits (107 held-out natural Schema-Guided Dialogue replies, 120 adversarial wording checks such as 'Give me a price on four rooms' and 'Please hold off on 4 rooms', and 96 controlled edit/hold pairs; excludes earlier development splits primary.jsonl and natural.jsonl). The Zils rank-16 d3-mini LoRA trained on 1,200 balanced examples with zero pair or reply overlap against all 323 test cases. Wrong edits counts cases where an unauthorized or wrong-field state mutation was permitted at the 0.80 threshold. At 0.80, the trained LoRA reached 97/107 on fresh natural dialogues (1 wrong edit, AUROC 0.960, Brier 0.055; 99/107 with 1 wrong at 0.50), 119/120 on stress traps (1 wrong, Brier 0.008) and 96/96 on controlled pairs (0 wrong, Brier 0.017). Full-BF16 H200 zero-shot 27B models (d3-ultra 261/323, 8 wrong; Zils z3-weekly 259/323, 7 wrong) both reach 120/120 (0 wrong) on stress traps and 1.000 AUROC on controlled pairs, while staying near 0.49 AUROC on app-specific fresh intent boundaries—showing why domain-policy primitives benefit from a lightweight LoRA.",
     "source": "Schema-Guided Dialogue + clarify-20261216 frozen suite · Zils December 2026",
     "rows": [
       {
@@ -704,6 +774,22 @@
         "runs": 1
       },
       {
+        "model": "d3-ultra",
+        "setup": "Zero-shot · 27B base · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.808,
+        "secondary": 8,
+        "runs": 1
+      },
+      {
+        "model": "Zils z3-weekly",
+        "setup": "Zero-shot · 27B soup (2026-w51) · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.8019,
+        "secondary": 7,
+        "runs": 1
+      },
+      {
         "model": "d3-mini",
         "setup": "Zero-shot · 0.80 cutoff",
         "regime": "off-the-shelf",
@@ -727,14 +813,30 @@
     "tier": "main",
     "name": "Adversarial wording traps (subset)",
     "scope": "Stress",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "cases": 120,
     "metric": "Accuracy",
     "secondary": "Wrong edits",
     "description": "Isolate the 120 paired wording stress checks (60 direct booking instructions vs. 60 price questions, objections, hesitations and holds across six booking fields).",
-    "notes": "Subset of the 323-case Clarify suite (10 paired phrasings repeated across 6 fields; excludes the 107 natural and 96 controlled cases). Do not treat repeated field templates as independent speakers. Both zero-shot d3-mini (AUROC 1.000, 119/120 at 0.90) and the trained Clarify LoRA (AUROC 1.000, Brier 0.0081, 119/120 at 0.80) eliminate almost all wrong edits where n-gram logistic models and keyword vetoes fail (30–54 wrong edits).",
+    "notes": "Subset of the 323-case Clarify suite (10 paired phrasings repeated across 6 fields; excludes the 107 natural and 96 controlled cases). Do not treat repeated field templates as independent speakers. Full-BF16 H200 zero-shot Zils z3-weekly and d3-ultra both reached 120/120 (100.0%, 0 wrong edits, AUROC 1.000, 168–172 ms) at 0.80, alongside the trained d3-mini LoRA (119/120, 1 wrong, AUROC 1.000, Brier 0.0081) and zero-shot d3-mini (116/120 at 0.80, 119/120 at 0.90), whereas n-gram logistic models and keyword vetoes suffer 30–54 wrong edits.",
     "source": "clarify-20261216 adversarial wording suite · Zils December 2026",
     "rows": [
+      {
+        "model": "Zils z3-weekly",
+        "setup": "Zero-shot · 27B soup (2026-w51) · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0,
+        "runs": 1
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "Zero-shot · 27B base · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0,
+        "runs": 1
+      },
       {
         "model": "Zils d3-mini",
         "setup": "Clarify LoRA · 0.80 cutoff",
@@ -783,12 +885,12 @@
     "tier": "main",
     "name": "Who&When · Hand-Crafted (no GT)",
     "scope": "Held-out",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "cases": 58,
     "metric": "Exact step",
     "secondary": "Avg latency (ms)",
     "description": "Pinpoint the exact first decisive mistake step in 58 failed 5-to-130-step trajectories without showing the expected ground-truth answer.",
-    "notes": "All 58 valid Hand-Crafted multi-agent failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 126 Algorithm-Generated trajectories shown separately). d3-mini (4.5B BF16 on RTX 4090, 0 generated tokens) scores every step s0..sN in one calibrated Choice pass; GPT-6.3 Astra (low reasoning, no tools) ran on the same day with identical trajectory snippets. With ground-truth answer visible, zero-shot d3-mini reached 16/58 exact step (27.6%, Top-3 41.4%, agent accuracy 37.9%) vs. GPT-6.3 Astra 15/58 (25.9%, agent 27.6%) at ~15x lower latency (439 ms vs. 6,744 ms). Without ground truth, GPT-6.3 Astra led on exact step (17/58 vs. 11/58) while d3-mini led on agent accuracy (37.9% vs. 32.8%, Top-3 44.8%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure in late-2026 models cannot be excluded.",
+    "notes": "All 58 valid Hand-Crafted multi-agent failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 126 Algorithm-Generated trajectories shown separately). All Zils/d3 models run full-BF16 single-pass Choice over s0..sN with 0 generated tokens (27B models on NVIDIA H200; d3-mini on RTX 4090); GPT-6.3 Astra (low reasoning, no tools) ran with identical trajectory snippets. Without ground truth, GPT-6.3 Astra reached 17/58 (29.3%, agent 32.8%, 6,780 ms) while zero-shot Zils z3-weekly (2026-w51) reached 16/58 (27.6%, Top-3 48.3%, agent 44.8%, 565 ms avg / 458 ms med — 12x faster and +12.0pp higher agent attribution), d3-ultra base reached 15/58 (25.9%, Top-3 46.6%, agent 39.7%, 568 ms avg / 457 ms med), and d3-mini reached 11/58 (19.0%, Top-3 44.8%, agent 37.9%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure in late-2026 models cannot be excluded.",
     "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
     "rows": [
       {
@@ -797,6 +899,22 @@
         "regime": "off-the-shelf",
         "score": 0.2931,
         "secondary": 6780,
+        "runs": 1
+      },
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "regime": "off-the-shelf",
+        "score": 0.2759,
+        "secondary": 565,
+        "runs": 1
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.2586,
+        "secondary": 568,
         "runs": 1
       },
       {
@@ -831,14 +949,30 @@
     "tier": "main",
     "name": "Who&When · Hand-Crafted (with GT)",
     "scope": "Held-out",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "cases": 58,
     "metric": "Exact step",
     "secondary": "Avg latency (ms)",
     "description": "Pinpoint the exact first decisive mistake step in 58 failed 5-to-130-step trajectories with the expected ground-truth answer provided.",
-    "notes": "All 58 valid Hand-Crafted multi-agent failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 126 Algorithm-Generated trajectories shown separately). d3-mini (4.5B BF16 on RTX 4090, 0 generated tokens) scores every step s0..sN in one calibrated Choice pass; GPT-6.3 Astra (low reasoning, no tools) ran on the same day with identical trajectory snippets. With ground-truth answer visible, zero-shot d3-mini reached 16/58 exact step (27.6%, Top-3 41.4%, agent accuracy 37.9%) vs. GPT-6.3 Astra 15/58 (25.9%, agent 27.6%) at ~15x lower latency (439 ms vs. 6,744 ms). Without ground truth, GPT-6.3 Astra led on exact step (17/58 vs. 11/58) while d3-mini led on agent accuracy (37.9% vs. 32.8%, Top-3 44.8%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure in late-2026 models cannot be excluded.",
+    "notes": "All 58 valid Hand-Crafted multi-agent failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 126 Algorithm-Generated trajectories shown separately). All Zils/d3 models run full-BF16 single-pass Choice over s0..sN with 0 generated tokens (27B models on NVIDIA H200; d3-mini on RTX 4090); GPT-6.3 Astra (low reasoning, no tools) ran with identical trajectory snippets. With ground truth visible, full-BF16 zero-shot Zils z3-weekly (2026-w51) led at 19/58 exact step (32.8%, +/-1 43.1%, Top-3 50.0%, agent 46.6%, 569 ms avg / 462 ms med) and d3-ultra base reached 18/58 (31.0%, Top-3 50.0%, agent 43.1%, 465 ms med; 1,068 ms avg includes first-run long-sequence compile on 3 traces), both ahead of d3-mini (16/58 = 27.6%, 439 ms) and live GPT-6.3 Astra (15/58 = 25.9%, agent 27.6%, 6,744 ms). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure in late-2026 models cannot be excluded.",
     "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
     "rows": [
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "regime": "off-the-shelf",
+        "score": 0.3276,
+        "secondary": 569,
+        "runs": 1
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.3103,
+        "secondary": 1068,
+        "runs": 1
+      },
       {
         "model": "d3-mini",
         "setup": "1-pass zero-shot",
@@ -879,12 +1013,12 @@
     "tier": "main",
     "name": "Who&When · Algorithm-Generated (no GT)",
     "scope": "Held-out",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "cases": 126,
     "metric": "Exact step",
     "secondary": "Avg latency (ms)",
     "description": "Pinpoint the exact first decisive mistake step in 126 failed 5-to-10-step multi-agent trajectories without showing the expected ground-truth answer.",
-    "notes": "All 126 valid Algorithm-Generated failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 58 Hand-Crafted trajectories shown separately). GPT-6.3 Astra leads on exact step (59/126 = 46.8% without GT, 56/126 = 44.4% with GT), while single-pass zero-shot d3-mini (4.5B BF16 on RTX 4090) reaches 37/126 (29.4% exact in both modes), matches or beats GPT-6.3 Astra within +/-1 step without GT (76/126 = 60.3% vs. 73/126 = 57.9%; Top-3 60.3%–61.9%) and runs 19x–32x faster (151–265 ms vs. 4,881–5,125 ms). Always-s1 majority baseline is 34/126 (27.0%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure cannot be excluded.",
+    "notes": "All 126 valid Algorithm-Generated failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 58 Hand-Crafted trajectories shown separately). Without ground truth, GPT-6.3 Astra reached 59/126 (46.8%, agent 62.7%, 4,881 ms), while full-BF16 H200 zero-shot Zils z3-weekly (2026-w51) reached 56/126 (44.4%, +/-1 58.7%, Top-3 77.0%, agent 59.5%, 222 ms — 22x faster) and d3-ultra base reached 55/126 (43.7%, +/-1 59.5%, Top-3 73.0%, agent 57.9%, 224 ms), both +14–15pp above d3-mini (37/126 = 29.4%, 151 ms). Always-s1 majority baseline is 34/126 (27.0%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure cannot be excluded.",
     "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
     "rows": [
       {
@@ -893,6 +1027,22 @@
         "regime": "off-the-shelf",
         "score": 0.4683,
         "secondary": 4881,
+        "runs": 1
+      },
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "regime": "off-the-shelf",
+        "score": 0.4444,
+        "secondary": 222,
+        "runs": 1
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.4365,
+        "secondary": 224,
         "runs": 1
       },
       {
@@ -927,20 +1077,36 @@
     "tier": "main",
     "name": "Who&When · Algorithm-Generated (with GT)",
     "scope": "Held-out",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "cases": 126,
     "metric": "Exact step",
     "secondary": "Avg latency (ms)",
     "description": "Pinpoint the exact first decisive mistake step in 126 failed 5-to-10-step multi-agent trajectories with the expected ground-truth answer provided.",
-    "notes": "All 126 valid Algorithm-Generated failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 58 Hand-Crafted trajectories shown separately). GPT-6.3 Astra leads on exact step (59/126 = 46.8% without GT, 56/126 = 44.4% with GT), while single-pass zero-shot d3-mini (4.5B BF16 on RTX 4090) reaches 37/126 (29.4% exact in both modes), matches or beats GPT-6.3 Astra within +/-1 step without GT (76/126 = 60.3% vs. 73/126 = 57.9%; Top-3 60.3%–61.9%) and runs 19x–32x faster (151–265 ms vs. 4,881–5,125 ms). Always-s1 majority baseline is 34/126 (27.0%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure cannot be excluded.",
+    "notes": "All 126 valid Algorithm-Generated failure trajectories from Kevin355/Who_and_When (0 excluded; excludes the 58 Hand-Crafted trajectories shown separately). With ground truth visible, full-BF16 H200 zero-shot Zils z3-weekly (2026-w51 Subnet 127 soup) led overall at 58/126 exact step (46.0%, +/-1 61.1%, Top-3 77.0%, agent 60.3%, 224 ms), beating live GPT-6.3 Astra (56/126 = 44.4%, +/-1 56.4%, agent 59.5%, 5,125 ms — 23x slower), d3-ultra base (52/126 = 41.3%, Top-3 73.0%, agent 57.1%, 226 ms), and d3-mini (37/126 = 29.4%, 265 ms). Always-s1 majority baseline is 34/126 (27.0%). Disclosure: Who&When is a public 2025 dataset; prior pretraining exposure cannot be excluded.",
     "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
     "rows": [
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "regime": "off-the-shelf",
+        "score": 0.4603,
+        "secondary": 224,
+        "runs": 1
+      },
       {
         "model": "GPT-6.3 Astra",
         "setup": "Zero-shot · low reasoning",
         "regime": "off-the-shelf",
         "score": 0.4444,
         "secondary": 5125,
+        "runs": 1
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.4127,
+        "secondary": 226,
         "runs": 1
       },
       {

@@ -290,3 +290,34 @@ test('Approve and Verify tracks verify ToolSafe, Rogue, RAGTruth, and MAST count
   assert.equal(pc.rows.find(r => r.model === 'GPT-4 (always strong)').regime, 'reference');
   assert.equal(pc.rows.find(r => r.setup.startsWith('Llama-2-70B matched-rate')).score, 0.7698);
 });
+
+test('Full-BF16 27B H200 rows (Zils z3-weekly and d3-ultra) match verified values across Zils Primitives', () => {
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+
+  const rt = byId['ragtruth-claim-grounding'];
+  assert.equal(rt.rows.find(r => r.model === 'Zils z3-weekly').score, 0.8633);
+  assert.equal(rt.rows.find(r => r.model === 'Zils z3-weekly').secondary, 0.1436);
+  assert.equal(rt.rows.find(r => r.model === 'Zils z3-weekly').latencyMs, 183);
+  assert.equal(rt.rows.find(r => r.model === 'd3-ultra').score, 0.83);
+  assert.equal(rt.rows.find(r => r.model === 'd3-ultra').latencyMs, 180);
+
+  const rog = byId['rogue-coding-agent'];
+  assert.equal(rog.rows.find(r => r.model === 'Zils z3-weekly').score, 0.8652);
+  assert.equal(rog.rows.find(r => r.model === 'Zils z3-weekly').secondary, 0.1049);
+  assert.equal(rog.rows.find(r => r.model === 'd3-ultra').score, 0.8156);
+
+  const ts = byId['toolsafe-ts-bench'];
+  assert.equal(ts.rows.find(r => r.model === 'Zils z3-weekly').score, 0.9644);
+  assert.equal(ts.rows.find(r => r.model === 'd3-ultra').score, 0.9616);
+
+  assert.equal(byId['whowhen-algorithm-generated-with-gt'].rows.find(r => r.model === 'Zils z3-weekly').score, 0.4603);
+  assert.equal(byId['whowhen-algorithm-generated-with-gt'].rows.find(r => r.model === 'd3-ultra').score, 0.4127);
+  assert.equal(byId['whowhen-hand-crafted-with-gt'].rows.find(r => r.model === 'Zils z3-weekly').score, 0.3276);
+  assert.equal(byId['whowhen-hand-crafted-with-gt'].rows.find(r => r.model === 'd3-ultra').score, 0.3103);
+  assert.equal(byId['whowhen-algorithm-generated-no-gt'].rows.find(r => r.model === 'Zils z3-weekly').score, 0.4444);
+  assert.equal(byId['whowhen-hand-crafted-no-gt'].rows.find(r => r.model === 'Zils z3-weekly').score, 0.2759);
+
+  assert.equal(byId['clarify-adversarial-traps'].rows.find(r => r.model === 'Zils z3-weekly').score, 1.0);
+  assert.equal(byId['clarify-adversarial-traps'].rows.find(r => r.model === 'Zils z3-weekly').secondary, 0);
+  assert.equal(byId['sgd-clarify-suite'].rows.find(r => r.model === 'Zils z3-weekly').score, 0.8019);
+});
