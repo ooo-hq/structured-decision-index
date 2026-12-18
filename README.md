@@ -10,7 +10,7 @@ Every row is explicitly tagged as **`off-the-shelf`** (zero target-domain traini
 
 **Zils Primitives**
 - **Approve** — pre-execution tool-call authorization (`ToolSafe TS-Bench` unseen domains & `Rogue` coding-agent calls, `Zils Approve` & `d3-mini` vs. `GPT-6.3 Astra`)
-- **Verify** — execution-trace & claim-vs-evidence verification (`MAST 3.3` unseen frameworks & `RAGTruth` official test, `Zils Verify` & `d3-mini` vs. `GPT-6.3 Astra`)
+- **Verify** — execution-trace & claim-vs-evidence verification (`MAST 3.3` unseen frameworks, `RAGTruth` official test, and `RAGTruth` 450-prompt human-labeled paired cascades vs. cost-matched random coin)
 - **Commit** — write-time memory gating (`StateMemBench` leave-one-domain-out session & exchange Commit vs. RAG and recency)
 - **Supersession** — write-time belief revision (`SGD` 500 raw corrections, `WikiFactDiff`, `LongMemEval` raw chat, plus `LongMemEval-S` read-time ablation)
 - **Clarify** — act-vs-ask safety gating (`SGD Clarify suite` & adversarial wording traps)

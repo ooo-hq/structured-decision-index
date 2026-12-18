@@ -280,4 +280,13 @@ test('Approve and Verify tracks verify ToolSafe, Rogue, RAGTruth, and MAST count
   assert.equal(ms.rows.find(r => r.model === 'Zils Verify').regime, 'off-the-shelf');
   assert.equal(ms.rows.find(r => r.model === 'Zils Verify').score, 0.6737);
   assert.equal(ms.rows.find(r => r.model === 'Zils Verify').secondary, 242);
+
+  const pc = data.find(d => d.id === 'ragtruth-paired-cascade');
+  assert.equal(pc.track, 'Verify');
+  assert.equal(pc.scope, 'Replay');
+  assert.equal(pc.cases, 450);
+  assert.equal(pc.rows.find(r => r.setup.startsWith('GPT-3.5 → Verify LoRA')).score, 0.9267);
+  assert.equal(pc.rows.find(r => r.setup.startsWith('Llama-2-70B → Verify LoRA')).score, 0.8867);
+  assert.equal(pc.rows.find(r => r.model === 'GPT-4 (always strong)').regime, 'reference');
+  assert.equal(pc.rows.find(r => r.setup.startsWith('Llama-2-70B matched-rate')).score, 0.7698);
 });
