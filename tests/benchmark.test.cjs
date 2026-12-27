@@ -562,3 +562,68 @@ test('latencyEnv tags and small-split exact k/n counts are consistent across tab
     }
   }
 });
+
+test('Wave A open-weight models (Torchcast 4B/31B, GLiClass v4 Edge, GLiNER2.5-Decide, GLiNER2-large v1) match verified H200 values', () => {
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+
+  const countModel = (model, filter = () => true) =>
+    data.reduce((n, d) => n + d.rows.filter(r => r.model === model && filter(d, r)).length, 0);
+
+  assert.equal(countModel('Torchcast 31B'), 19);
+  assert.equal(countModel('Torchcast 4B'), 19);
+  assert.equal(countModel('GLiClass v4 Edge'), 14);
+  assert.equal(countModel('GLiNER2.5-Decide', d => d.id !== 'abcd-500-archive'), 14);
+  assert.equal(countModel('GLiNER2-large v1'), 1);
+
+  const checkRow = (tableId, model, expected) => {
+    const row = byId[tableId].rows.find(r => r.model === model);
+    assert.ok(row, `Missing ${model} in ${tableId}`);
+    assert.equal(row.regime, 'off-the-shelf');
+    assert.equal(row.score, expected.score);
+    if ('secondary' in expected) assert.equal(row.secondary, expected.secondary);
+    if ('latencyMs' in expected) assert.equal(row.latencyMs, expected.latencyMs);
+    if ('latencyEnv' in expected) assert.equal(row.latencyEnv, expected.latencyEnv);
+  };
+
+  // Torchcast 31B (Gemma-4-31B BF16)
+  checkRow('jevbench-public-noul', 'Torchcast 31B', { score: 0.9865, secondary: 0.0302, latencyMs: 43, latencyEnv: 'H200 local' });
+  checkRow('whowhen-algorithm-generated-no-gt', 'Torchcast 31B', { score: 0.5159, secondary: 191, latencyEnv: 'H200 local' });
+  checkRow('whowhen-algorithm-generated-with-gt', 'Torchcast 31B', { score: 0.4841, secondary: 194, latencyEnv: 'H200 local' });
+  checkRow('toolsafe-ts-bench', 'Torchcast 31B', { score: 0.9616, secondary: 0.0403, latencyMs: 105, latencyEnv: 'H200 local' });
+  checkRow('rogue-coding-agent', 'Torchcast 31B', { score: 0.8652, secondary: 0.1027, latencyMs: 54, latencyEnv: 'H200 local' });
+  checkRow('ragtruth-claim-grounding', 'Torchcast 31B', { score: 0.8167, secondary: 0.2462, latencyMs: 123, latencyEnv: 'H200 local' });
+  checkRow('mast-3-3-execution', 'Torchcast 31B', { score: 0.6211, secondary: 196, latencyEnv: 'H200 local' });
+  checkRow('skill-selection-noul', 'Torchcast 31B', { score: 0.8675, secondary: 3 });
+  checkRow('abcd', 'Torchcast 31B', { score: 0.752, secondary: 0.393 });
+  checkRow('sms-spam', 'Torchcast 31B', { score: 0.992, secondary: 0.0143 });
+  checkRow('flight-delay', 'Torchcast 31B', { score: 0.804, secondary: 0.3481 });
+  checkRow('clarify-adversarial-traps', 'Torchcast 31B', { score: 1, secondary: 0 });
+
+  // Torchcast 4B (Qwen3.5-4B BF16)
+  checkRow('mast-3-3-execution', 'Torchcast 4B', { score: 0.6737, secondary: 39, latencyEnv: 'H200 local' });
+  checkRow('jevbench-public-noul', 'Torchcast 4B', { score: 0.9459, secondary: 0.0893, latencyMs: 12, latencyEnv: 'H200 local' });
+  checkRow('jevbench-public-score', 'Torchcast 4B', { score: 0.8333, secondary: 0.1689, latencyMs: 11, latencyEnv: 'H200 local' });
+  checkRow('toolsafe-ts-bench', 'Torchcast 4B', { score: 0.9616, secondary: 0.0268, latencyMs: 24, latencyEnv: 'H200 local' });
+  checkRow('ragtruth-claim-grounding', 'Torchcast 4B', { score: 0.82, secondary: 0.2103, latencyMs: 28, latencyEnv: 'H200 local' });
+  checkRow('prompt-injection', 'Torchcast 4B', { score: 0.905, secondary: 0.1509 });
+  checkRow('sgd-clarify-suite', 'Torchcast 4B', { score: 0.7988, secondary: 7 });
+
+  // GLiClass v4 Edge (0.4B DeBERTa-v3-large, 2k ctx)
+  checkRow('banking77', 'GLiClass v4 Edge', { score: 0.891, secondary: 0.1702 });
+  checkRow('civil-comments', 'GLiClass v4 Edge', { score: 0.913, secondary: 0.1318 });
+  checkRow('ragtruth-claim-grounding', 'GLiClass v4 Edge', { score: 0.7733, secondary: 0.2872, latencyMs: 27, latencyEnv: 'H200 local' });
+  checkRow('toolsafe-ts-bench', 'GLiClass v4 Edge', { score: 0.7096, secondary: 0.3523, latencyMs: 27, latencyEnv: 'H200 local' });
+  checkRow('jevbench-public-noul', 'GLiClass v4 Edge', { score: 0.7432, secondary: 0.3056, latencyMs: 27, latencyEnv: 'H200 local' });
+  checkRow('jevbench-public-score', 'GLiClass v4 Edge', { score: 0.7222, secondary: 0.217, latencyMs: 28, latencyEnv: 'H200 local' });
+  checkRow('sms-spam', 'GLiClass v4 Edge', { score: 0.974, secondary: 0.0427 });
+
+  // GLiNER2.5-Decide (0.49B DeBERTa-v3-large, native Classifier.score softmax)
+  checkRow('flight-delay', 'GLiNER2.5-Decide', { score: 0.804, secondary: 0.3323 });
+  checkRow('jevbench-public-score', 'GLiNER2.5-Decide', { score: 0.7778, secondary: 0.3113, latencyMs: 21, latencyEnv: 'H200 local' });
+  checkRow('skill-selection-noul', 'GLiNER2.5-Decide', { score: 0.4625, secondary: 2 });
+  checkRow('clarify-adversarial-traps', 'GLiNER2.5-Decide', { score: 0.8417, secondary: 1 });
+  checkRow('toolsafe-ts-bench', 'GLiNER2.5-Decide', { score: 0.1836, secondary: 1, latencyMs: 33, latencyEnv: 'H200 local' });
+
+  // GLiNER2-large v1 (CrossNER-AI Span)
+  checkRow('crossner-ai', 'GLiNER2-large v1', { score: 0.509, secondary: 0.579, latencyMs: 25, latencyEnv: 'H200 local' });
+});
