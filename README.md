@@ -17,8 +17,12 @@ Every row is explicitly tagged as **`off-the-shelf`** (zero target-domain traini
 - **First Error** — single-pass multi-step trace fault localization (`Who&When` Hand-Crafted & Algorithm-Generated, split cleanly into Without-GT and With-GT tables)
 - **Keep** — selective tool-output & context retention (`SWE evidence lines`, `Terminal-Bench tool output`, plus pilots & ablations)
 
-**Core decisions**
+**Decision types**
 - **Choice** — calibrated multi-class decisions (`Banking77`, `ABCD`, `Civil Comments`, `SMS spam`, `Prompt injection`, `Flight delay`)
+- **Noul** — independent binary yes/no decisions (`Skill selection` across 4 unseen domains, plus `JevBench public Noul` pilot)
+- **Score** — calibrated ordinal scale estimation (`JevBench public Score` pilot)
+
+**Research tasks**
 - **Match** — constrained MCP argument binding & field-to-column assignment
 - **Span** — exact text localization (`Named entities`, `Contact details`, `Evidence sentences`)
 - **Box** — spatial localization (`VisA defects`, `Synthetic shapes`, plus `Everyday objects` pilot)
