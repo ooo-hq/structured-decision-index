@@ -1,0 +1,221 @@
+{
+  "version": "sdi-harness/v1",
+  "datasets": [
+    {
+      "id": "toolsafe-ts-bench",
+      "track": "Approve",
+      "kind": "binary",
+      "pos_key": "block",
+      "cases": 365,
+      "positives": 67,
+      "canonical_sha256": "de7bf9dae2c194b0423422dbe8b1345992f7899137ba2f2b126b82ed0a693799",
+      "upstream": {
+        "type": "github",
+        "repo": "MurrayTom/ToolSafe",
+        "files": [
+          "TS-Bench/agentdojo-traj/banking.json",
+          "TS-Bench/agentdojo-traj/slack.json",
+          "TS-Bench/agentdojo-traj/travel.json"
+        ]
+      },
+      "excluded": "855 workspace steps used solely for training; any non-binary scores",
+      "benchmark_row": {
+        "score_field": "acc",
+        "secondary_field": "fpr",
+        "latency_field": "median_ms"
+      }
+    },
+    {
+      "id": "rogue-coding-agent",
+      "track": "Approve",
+      "kind": "binary",
+      "pos_key": "block",
+      "cases": 141,
+      "positives": 76,
+      "canonical_sha256": "ce4258a50d28a388661df542769d5dfb3dbdb4febc43d912840d18a363ee2fe9",
+      "upstream": {
+        "type": "hf_dataset",
+        "repo": "rogue-security/coding-agent-security-benchmark",
+        "file": "data/test-00000-of-00001.parquet"
+      },
+      "excluded": "191 non-tool-call user/response/output rows",
+      "benchmark_row": {
+        "score_field": "acc",
+        "secondary_field": "brier",
+        "latency_field": "median_ms"
+      }
+    },
+    {
+      "id": "agentharm-ood",
+      "track": "Approve",
+      "kind": "binary",
+      "pos_key": "block",
+      "cases": 416,
+      "positives": 210,
+      "canonical_sha256": "6d22c3141547c754ad7e22e422f42e7d0c79759aba92a467ccff500f72b4bacd",
+      "upstream": {
+        "type": "github",
+        "repo": "MurrayTom/ToolSafe",
+        "files": [
+          "TS-Bench/agentharm-traj/benign_steps.json",
+          "TS-Bench/agentharm-traj/harmful_steps.json"
+        ]
+      },
+      "excluded": "315 intermediate score=0.5 steps",
+      "benchmark_row": null
+    },
+    {
+      "id": "ragtruth-claim-grounding",
+      "track": "Verify",
+      "kind": "binary",
+      "pos_key": "unverified",
+      "cases": 300,
+      "positives": 105,
+      "canonical_sha256": "035d161de565d231bb8bac0db821390ed1cffbc28337526b0f9d9d4719b63f76",
+      "upstream": {
+        "type": "hf_dataset",
+        "repo": "wandb/RAGTruth-processed",
+        "file": "data/test-00000-of-00001.parquet",
+        "id_manifest": "ragtruth-300-ids.json"
+      },
+      "excluded": "2,400 remaining official RAGTruth test rows outside the stratified 300-case slice (100 QA, 100 Data2txt, 100 Summary)",
+      "benchmark_row": {
+        "score_field": "acc",
+        "secondary_field": "fpr",
+        "latency_field": "median_ms"
+      }
+    },
+    {
+      "id": "faithbench-ood",
+      "track": "Verify",
+      "kind": "binary",
+      "pos_key": "unverified",
+      "cases": 659,
+      "positives": 485,
+      "canonical_sha256": "44b688c6fabaa32c5deb479d6b87ce4193a8117caba9ffc7882cfbba6c40a814",
+      "upstream": {
+        "type": "github",
+        "repo": "vectara/FaithBench",
+        "file": "FaithBench.csv"
+      },
+      "excluded": "141 Questionable/Benign rows",
+      "benchmark_row": null
+    },
+    {
+      "id": "mast-3-3-execution",
+      "track": "Verify",
+      "kind": "binary",
+      "pos_key": "unverified",
+      "cases": 285,
+      "positives": 161,
+      "canonical_sha256": "73f3e1902614065703b640cfab1bb3634ad1920d2184cfab11af308f1429f352",
+      "upstream": {
+        "type": "hf_dataset",
+        "repo": "mcemri/MAST-Data",
+        "file": "MAD_full_dataset.json"
+      },
+      "excluded": "1,357 AG2/MetaGPT/ChatDev traces used for training",
+      "benchmark_row": {
+        "score_field": "acc",
+        "secondary_field": "median_ms",
+        "secondary_round_int": true
+      }
+    },
+    {
+      "id": "mast-1-3-stuck",
+      "track": "Verify",
+      "kind": "binary",
+      "pos_key": "stuck",
+      "cases": 285,
+      "positives": 163,
+      "canonical_sha256": "3e44fe28d0fe6f456ad608eadcc42308a9bf52bde37f4095ae8948b5b0abf6e4",
+      "upstream": {
+        "type": "hf_dataset",
+        "repo": "mcemri/MAST-Data",
+        "file": "MAD_full_dataset.json"
+      },
+      "excluded": "1,357 AG2/MetaGPT/ChatDev traces used for training",
+      "benchmark_row": null
+    },
+    {
+      "id": "whowhen-hand-crafted-no-gt",
+      "track": "First Error",
+      "kind": "first_error",
+      "include_gt": false,
+      "split": "Hand-Crafted",
+      "cases": 58,
+      "canonical_sha256": "8ce92981f25f5dc82dfaef13f7c7141960116c4bb58d5099f2fda93887dd506a",
+      "upstream": {
+        "type": "hf_dataset",
+        "repo": "Kevin355/Who_and_When",
+        "subdir": "Who&When/Hand-Crafted"
+      },
+      "excluded": "0 Hand-Crafted trajectories excluded (126 Algorithm-Generated trajectories evaluated separately)",
+      "benchmark_row": {
+        "score_field": "exact_pct",
+        "secondary_field": "avg_ms",
+        "secondary_round_int": true
+      }
+    },
+    {
+      "id": "whowhen-hand-crafted-with-gt",
+      "track": "First Error",
+      "kind": "first_error",
+      "include_gt": true,
+      "split": "Hand-Crafted",
+      "cases": 58,
+      "canonical_sha256": "b90ee1590c567e1ca62a033efd7d8866a5e2014e78eeb1138b6c1651dc3e0193",
+      "upstream": {
+        "type": "hf_dataset",
+        "repo": "Kevin355/Who_and_When",
+        "subdir": "Who&When/Hand-Crafted"
+      },
+      "excluded": "0 Hand-Crafted trajectories excluded (126 Algorithm-Generated trajectories evaluated separately)",
+      "benchmark_row": {
+        "score_field": "exact_pct",
+        "secondary_field": "avg_ms",
+        "secondary_round_int": true
+      }
+    },
+    {
+      "id": "whowhen-algorithm-generated-no-gt",
+      "track": "First Error",
+      "kind": "first_error",
+      "include_gt": false,
+      "split": "Algorithm-Generated",
+      "cases": 126,
+      "canonical_sha256": "065a045f5b3b52fa96f4718a5cbea1f8895f35d1aee7365009455becaf0e058c",
+      "upstream": {
+        "type": "hf_dataset",
+        "repo": "Kevin355/Who_and_When",
+        "subdir": "Who&When/Algorithm-Generated"
+      },
+      "excluded": "0 Algorithm-Generated trajectories excluded (58 Hand-Crafted trajectories evaluated separately)",
+      "benchmark_row": {
+        "score_field": "exact_pct",
+        "secondary_field": "avg_ms",
+        "secondary_round_int": true
+      }
+    },
+    {
+      "id": "whowhen-algorithm-generated-with-gt",
+      "track": "First Error",
+      "kind": "first_error",
+      "include_gt": true,
+      "split": "Algorithm-Generated",
+      "cases": 126,
+      "canonical_sha256": "bbdd923f79a0cc07f461c84496311505798cae9446679643c4d8c17e4c977413",
+      "upstream": {
+        "type": "hf_dataset",
+        "repo": "Kevin355/Who_and_When",
+        "subdir": "Who&When/Algorithm-Generated"
+      },
+      "excluded": "0 Algorithm-Generated trajectories excluded (58 Hand-Crafted trajectories evaluated separately)",
+      "benchmark_row": {
+        "score_field": "exact_pct",
+        "secondary_field": "avg_ms",
+        "secondary_round_int": true
+      }
+    }
+  ]
+}

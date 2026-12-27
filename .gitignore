@@ -6,3 +6,8 @@ out/
 *.log
 *.tsbuildinfo
 next-env.d.ts
+__pycache__/
+*.pyc
+*.egg-info/
+harness/.cache/
+harness/runs/
