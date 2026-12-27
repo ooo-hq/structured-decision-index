@@ -6,6 +6,15 @@ We accept pull requests adding:
 2. **New reproducible tracks or stress tests** (e.g., harder unseen-domain approval, verification, or belief-revision benchmarks).
 3. **Corrections, independent recounts, and methodology audits.**
 
+## Reproducible evaluation harness
+
+For the public-dataset Zils Primitives tracks (`Approve`, `Verify`, `First Error`), run the included [`harness/`](harness/README.md) package to fetch the exact SHA-256-verified frozen splits, run your model (`systemone`, `openai`, or local `hf-decide`), and export a submission manifest:
+
+```bash
+cd harness && pip install -e ".[prepare]"
+python -m sdi_harness prepare --all --main-only
+```
+
 ## Reporting rules (enforced in review & CI)
 
 - **Matched cases and conditions only:** Every row in a table must cover the exact same case IDs and prompt/context condition (for example, With-GT and Without-GT runs stay in separate tables). State what any subset excludes in the same sentence as the count.

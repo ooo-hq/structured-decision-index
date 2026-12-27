@@ -31,7 +31,7 @@ Every row is explicitly tagged as **`off-the-shelf`** (zero target-domain traini
 
 External submissions are welcome. Every PR is validated automatically in CI (`npm test`, `npm run types:check`, `npm run build`).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [submissions/README.md](submissions/README.md) for the schema, disclosure rules (exact denominators, excluded items, supervision regime, cost/latency methodology), and verification checklist.
+Use the reproducible evaluation harness in [harness/](harness/README.md) to prepare the SHA-256-verified public splits, run your model, and export a submission manifest. See [CONTRIBUTING.md](CONTRIBUTING.md) and [submissions/README.md](submissions/README.md) for the schema, disclosure rules (exact denominators, excluded items, supervision regime, cost/latency methodology), and verification checklist.
 
 ## Local development
 
