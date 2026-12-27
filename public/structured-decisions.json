@@ -2385,9 +2385,66 @@
     ]
   },
   {
-    "id": "named-entities",
+    "id": "crossner-ai",
     "track": "Span",
     "tier": "main",
+    "name": "CrossNER-AI · domain entities",
+    "scope": "Unseen / OOD",
+    "date": "2026-12-27",
+    "cases": 431,
+    "metric": "Exact span F1",
+    "secondary": "Character F1",
+    "latencyLabel": "Median ms",
+    "description": "Extract domain-specific named entities across 14 AI-domain types from 431 real Wikipedia sentences with exact character offsets.",
+    "notes": "All 431 official CrossNER-AI test sentences (1,809 expert-annotated spans across 14 entity types, 1 empty sentence, 0 excluded; official tokens joined with single spaces for exact offset alignment; standard expansion 'programlang' -> 'programming language' applied identically to all models). All four open-weight models ran zero-shot on the same NVIDIA H200 GPU with shipped default thresholds (27 Dec 2026): Vela3-mini (@4fc4768d, default cached self-definitions generated from label names via frozen d3-mini) led at 68.8% exact span F1 (70.4% P / 67.2% R, 74.0% char F1, 87 ms), ahead of MOBIUS-1 (@e8a96166, 30B BF16 built-in span ext: 59.6% exact F1, 52.4% P / 69.1% R, 63.6% char F1, 320 ms), Vela3-fast (@fa60e3aa, 0.4B encoder: 59.0% exact F1, 65.0% P / 54.1% R, 64.9% char F1, 23 ms — 14x faster than MOBIUS-1), and GLiNER2-base v1 (@f9634218, 0.2B @0.50: 48.9% exact F1, 41.8% P / 58.8% R, 55.5% char F1, 15 ms). Disclosure: CrossNER is a public 2021 Wikipedia benchmark; prior pretraining exposure in 2026 models cannot be excluded, and generic type names (e.g., person, organisation, location) occur in NER training mixtures.",
+    "source": "CrossNER-AI (Liu et al., AAAI 2021 · eesuhn/crossner-ai) · Zils December 2026 H200 study",
+    "rows": [
+      {
+        "model": "Vela3-mini",
+        "setup": "Native span · 4.5B · cached self-defs",
+        "regime": "off-the-shelf",
+        "score": 0.688,
+        "secondary": 0.74,
+        "runs": 1,
+        "latencyMs": 87,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "MOBIUS-1",
+        "setup": "Built-in span ext · 30B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.596,
+        "secondary": 0.636,
+        "runs": 1,
+        "latencyMs": 320,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Vela3-fast",
+        "setup": "Native span · 0.4B UltraBERT",
+        "regime": "off-the-shelf",
+        "score": 0.59,
+        "secondary": 0.649,
+        "runs": 1,
+        "latencyMs": 23,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "GLiNER2-base v1",
+        "setup": "Zero-shot · 0.2B · 0.50 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.489,
+        "secondary": 0.555,
+        "runs": 1,
+        "latencyMs": 15,
+        "latencyEnv": "H200 local"
+      }
+    ]
+  },
+  {
+    "id": "named-entities",
+    "track": "Span",
+    "tier": "ablation",
     "name": "Named entities",
     "scope": "Pilot",
     "date": "2026-12-14",
@@ -2435,7 +2492,7 @@
   {
     "id": "contact-details",
     "track": "Span",
-    "tier": "main",
+    "tier": "ablation",
     "name": "Contact details",
     "scope": "Pilot",
     "date": "2026-12-14",
@@ -2483,7 +2540,7 @@
   {
     "id": "evidence-sentences",
     "track": "Span",
-    "tier": "main",
+    "tier": "ablation",
     "name": "Evidence sentences",
     "scope": "Pilot",
     "date": "2026-12-14",

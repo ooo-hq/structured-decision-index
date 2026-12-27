@@ -412,6 +412,29 @@ test('Full-BF16 H200 vllm-sr/mobius-1 rows match verified values across Zils Pri
   assert.equal(eo.score, 0.961);
   assert.equal(eo.secondary, 13);
 
+  const cnai = byId['crossner-ai'];
+  assert.equal(cnai.track, 'Span');
+  assert.equal(cnai.tier, 'main');
+  assert.equal(cnai.scope, 'Unseen / OOD');
+  assert.equal(cnai.cases, 431);
+  assert.equal(cnai.rows.find(r => r.model === 'Vela3-mini').score, 0.688);
+  assert.equal(cnai.rows.find(r => r.model === 'Vela3-mini').secondary, 0.74);
+  assert.equal(cnai.rows.find(r => r.model === 'Vela3-mini').latencyMs, 87);
+  assert.equal(cnai.rows.find(r => r.model === 'Vela3-mini').latencyEnv, 'H200 local');
+  assert.equal(cnai.rows.find(r => r.model === 'MOBIUS-1').score, 0.596);
+  assert.equal(cnai.rows.find(r => r.model === 'MOBIUS-1').secondary, 0.636);
+  assert.equal(cnai.rows.find(r => r.model === 'MOBIUS-1').latencyMs, 320);
+  assert.equal(cnai.rows.find(r => r.model === 'Vela3-fast').score, 0.59);
+  assert.equal(cnai.rows.find(r => r.model === 'Vela3-fast').secondary, 0.649);
+  assert.equal(cnai.rows.find(r => r.model === 'Vela3-fast').latencyMs, 23);
+  assert.equal(cnai.rows.find(r => r.model === 'GLiNER2-base v1').score, 0.489);
+  assert.equal(cnai.rows.find(r => r.model === 'GLiNER2-base v1').secondary, 0.555);
+  assert.equal(cnai.rows.find(r => r.model === 'GLiNER2-base v1').latencyMs, 15);
+
+  assert.equal(byId['named-entities'].tier, 'ablation');
+  assert.equal(byId['contact-details'].tier, 'ablation');
+  assert.equal(byId['evidence-sentences'].tier, 'ablation');
+
   const b77 = byId['banking77'].rows.find(r => r.model === 'MOBIUS-1');
   assert.equal(b77.regime, 'off-the-shelf');
   assert.equal(b77.score, 0.941);
