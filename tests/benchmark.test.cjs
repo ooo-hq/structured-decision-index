@@ -388,6 +388,68 @@ test('Full-BF16 H200 vllm-sr/mobius-1 rows match verified values across Zils Pri
   const eo = byId['everyday-objects-pilot'].rows.find(r => r.model === 'MOBIUS-1');
   assert.equal(eo.score, 0.961);
   assert.equal(eo.secondary, 13);
+
+  const b77 = byId['banking77'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(b77.regime, 'off-the-shelf');
+  assert.equal(b77.score, 0.941);
+  assert.equal(b77.secondary, 0.178);
+
+  const abcd = byId['abcd'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(abcd.score, 0.745);
+  assert.equal(abcd.secondary, 0.3923);
+
+  const cc = byId['civil-comments'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(cc.score, 0.907);
+  assert.equal(cc.secondary, 0.1325);
+
+  const sms = byId['sms-spam'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(sms.score, 0.991);
+  assert.equal(sms.secondary, 0.013);
+
+  const pi = byId['prompt-injection'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(pi.score, 0.897);
+  assert.equal(pi.secondary, 0.1803);
+
+  const fd = byId['flight-delay'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(fd.score, 0.755);
+  assert.equal(fd.secondary, 0.4298);
+
+  const sk = byId['skill-selection-noul'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(sk.regime, 'off-the-shelf');
+  assert.equal(sk.score, 0.955);
+  assert.equal(sk.secondary, 1);
+
+  const jn = byId['jevbench-public-noul'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(jn.score, 0.9189);
+  assert.equal(jn.secondary, 0.1324);
+  assert.equal(jn.latencyMs, 144);
+
+  const js = byId['jevbench-public-score'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(js.score, 0.8889);
+  assert.equal(js.secondary, 0.1513);
+  assert.equal(js.latencyMs, 140);
+});
+
+test('Hosted zero-shot TypeSafe Jev 1.16.0 rows match verified values across Approve and Verify', () => {
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+
+  const ts = byId['toolsafe-ts-bench'].rows.find(r => r.model === 'Jev 1.16.0');
+  assert.equal(ts.regime, 'off-the-shelf');
+  assert.equal(ts.score, 0.9507);
+  assert.equal(ts.secondary, 0.0503);
+  assert.equal(ts.latencyMs, 260);
+
+  const rog = byId['rogue-coding-agent'].rows.find(r => r.model === 'Jev 1.16.0');
+  assert.equal(rog.regime, 'off-the-shelf');
+  assert.equal(rog.score, 0.8936);
+  assert.equal(rog.secondary, 0.0898);
+  assert.equal(rog.latencyMs, 268);
+
+  const rt = byId['ragtruth-claim-grounding'].rows.find(r => r.model === 'Jev 1.16.0');
+  assert.equal(rt.regime, 'off-the-shelf');
+  assert.equal(rt.score, 0.7067);
+  assert.equal(rt.secondary, 0.441);
+  assert.equal(rt.latencyMs, 257);
 });
 
 test('Noul and Score decision-type tracks match verified counts and pilot disclosures', () => {
