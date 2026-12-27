@@ -11,6 +11,7 @@ import {
   Check,
   ChevronDown,
   Crosshair,
+  Gauge,
   GitCompareArrows,
   ListChecks,
   ListFilter,
@@ -19,6 +20,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   TextSelect,
+  ToggleRight,
   type LucideIcon,
 } from 'lucide-react';
 import rawData from '@/public/structured-decisions.json';
@@ -28,6 +30,7 @@ type ScopeBadge = 'Held-out' | 'Unseen / OOD' | 'Replay' | 'Stress' | 'Pilot';
 type RowRegime = 'off-the-shelf' | 'task-trained' | 'reference';
 type RegimeFilter = 'all' | 'off-the-shelf' | 'task-trained';
 type SortKey = 'score' | 'secondary' | 'latencyMs';
+type LayerId = 'primitives' | 'types' | 'research';
 
 interface BenchmarkRow {
   model: string;
@@ -63,38 +66,63 @@ interface Track {
   label: string;
   slug: string;
   icon: LucideIcon;
+  layer: LayerId;
 }
 
-const trackGroups: { heading: string; tracks: Track[] }[] = [
+interface TrackLayer {
+  id: LayerId;
+  heading: string;
+  subtitle: string;
+  tracks: Track[];
+}
+
+const trackLayers: TrackLayer[] = [
   {
+    id: 'primitives',
     heading: 'Zils Primitives',
+    subtitle: 'Recurring agent control jobs compiled onto Zils decision types.',
     tracks: [
-      { label: 'Approve', slug: 'approve', icon: ShieldCheck },
-      { label: 'Verify', slug: 'verify', icon: BadgeCheck },
-      { label: 'Commit', slug: 'commit', icon: BookmarkCheck },
-      { label: 'Supersession', slug: 'supersession', icon: Replace },
-      { label: 'Clarify', slug: 'clarify', icon: ShieldAlert },
-      { label: 'First Error', slug: 'first-error', icon: Crosshair },
-      { label: 'Keep', slug: 'keep', icon: ListFilter },
+      { label: 'Approve', slug: 'approve', icon: ShieldCheck, layer: 'primitives' },
+      { label: 'Verify', slug: 'verify', icon: BadgeCheck, layer: 'primitives' },
+      { label: 'Commit', slug: 'commit', icon: BookmarkCheck, layer: 'primitives' },
+      { label: 'Supersession', slug: 'supersession', icon: Replace, layer: 'primitives' },
+      { label: 'Clarify', slug: 'clarify', icon: ShieldAlert, layer: 'primitives' },
+      { label: 'First Error', slug: 'first-error', icon: Crosshair, layer: 'primitives' },
+      { label: 'Keep', slug: 'keep', icon: ListFilter, layer: 'primitives' },
     ],
   },
   {
-    heading: 'Core decisions',
+    id: 'types',
+    heading: 'Decision Types',
+    subtitle: 'Low-level API formats — Choice (pick one), Noul (yes/no), Score (ordered scale) — that primitives build on.',
     tracks: [
-      { label: 'Choice', slug: 'choice', icon: ListChecks },
-      { label: 'Match', slug: 'match', icon: GitCompareArrows },
-      { label: 'Span', slug: 'span', icon: TextSelect },
-      { label: 'Box', slug: 'box', icon: Scan },
+      { label: 'Choice', slug: 'choice', icon: ListChecks, layer: 'types' },
+      { label: 'Noul', slug: 'noul', icon: ToggleRight, layer: 'types' },
+      { label: 'Score', slug: 'score', icon: Gauge, layer: 'types' },
+    ],
+  },
+  {
+    id: 'research',
+    heading: 'Research tracks',
+    subtitle: 'Exploratory benchmarks for argument binding and localization — outside the core Zils catalog.',
+    tracks: [
+      { label: 'Match', slug: 'match', icon: GitCompareArrows, layer: 'research' },
+      { label: 'Span', slug: 'span', icon: TextSelect, layer: 'research' },
+      { label: 'Box', slug: 'box', icon: Scan, layer: 'research' },
     ],
   },
 ];
 
-const allTracks: Track[] = trackGroups.flatMap(g => g.tracks);
-const defaultTrack: Track = trackGroups[0].tracks[0];
+const allTracks: Track[] = trackLayers.flatMap(g => g.tracks);
+const defaultTrack: Track = trackLayers[0].tracks[0];
+const primaryLayers = trackLayers.filter(l => l.id !== 'research');
+const researchLayer = trackLayers.find(l => l.id === 'research')!;
 
 const LOWER_IS_BETTER = new Set([
   'Brier loss',
+  'Mean error (levels)',
   'False positive rate',
+  'False triggers',
   'Escalation rate',
   'False binds',
   'Input tokens',
@@ -116,6 +144,7 @@ const PERCENT_METRICS = new Set([
   'Grounded rate',
   'Escalation rate',
   'Exact step',
+  'Exact set',
   'All retained',
   'Tests pass',
   'Exact target',
@@ -136,7 +165,7 @@ function formatValue(metric: string, value: number | null | undefined) {
     return value.toLocaleString('en-US') + ' ms';
   }
   if (metric === 'Brier loss') return value.toFixed(4);
-  if (metric === 'Mean IoU') return value.toFixed(3);
+  if (metric === 'Mean IoU' || metric === 'Mean error (levels)') return value.toFixed(3);
   if (PERCENT_METRICS.has(metric) || metric.endsWith('F1')) {
     return (value * 100).toFixed(1) + '%';
   }
@@ -490,35 +519,69 @@ export function Results() {
     window.history.replaceState(null, '', nextUrl);
   }, [track.slug, selected, effectiveRegime]);
 
+  const activeLayer = trackLayers.find(l => l.id === track.layer) ?? trackLayers[0];
+
+  const selectLayer = (layer: TrackLayer) => {
+    if (layer.id === activeLayer.id) return;
+    setTrack(layer.tracks[0]);
+    setDatasetId('');
+    setRegimeFilter('all');
+  };
+
   const secondaryLower = lowerIsBetter(selected.secondary);
 
   return (
     <section className={s.results} aria-label="Results by task">
-      <div className={s.trackGroups}>
-        {trackGroups.map(group => (
-          <div key={group.heading} className={s.tracks} role="group" aria-label={group.heading}>
-            <span className={s.trackGroupLabel}>{group.heading}</span>
-            {group.tracks.map(t => {
-              const count = data.filter(d => d.track === t.label).length;
-              return (
-                <button
-                  key={t.label}
-                  type="button"
-                  aria-pressed={t.label === track.label}
-                  onClick={() => {
-                    setTrack(t);
-                    setDatasetId('');
-                    setRegimeFilter('all');
-                  }}
-                >
-                  <t.icon size={16} aria-hidden="true" />
-                  <span>{t.label}</span>
-                  <span className={s.trackCount}>{count}</span>
-                </button>
-              );
-            })}
+      <div className={s.layerHeader}>
+        <div className={s.layerBar}>
+          <div className={s.layerTabs} role="group" aria-label="Product layer">
+            {primaryLayers.map(layer => (
+              <button
+                key={layer.id}
+                type="button"
+                aria-pressed={layer.id === activeLayer.id}
+                onClick={() => selectLayer(layer)}
+              >
+                <span>{layer.heading}</span>
+                <span className={s.layerCount}>{layer.tracks.length}</span>
+              </button>
+            ))}
           </div>
-        ))}
+          <button
+            type="button"
+            className={s.researchToggle}
+            aria-pressed={activeLayer.id === 'research'}
+            onClick={() => selectLayer(researchLayer)}
+          >
+            <span>{researchLayer.heading}</span>
+            <span className={s.researchMeta}>Match · Span · Box</span>
+          </button>
+        </div>
+        <p className={s.layerLead} aria-live="polite">
+          {activeLayer.subtitle}
+        </p>
+      </div>
+
+      <div className={s.tracks} role="group" aria-label={activeLayer.heading}>
+        {activeLayer.tracks.map(t => {
+          const count = data.filter(d => d.track === t.label).length;
+          return (
+            <button
+              key={t.label}
+              type="button"
+              aria-pressed={t.label === track.label}
+              onClick={() => {
+                setTrack(t);
+                setDatasetId('');
+                setRegimeFilter('all');
+              }}
+            >
+              <t.icon size={16} aria-hidden="true" />
+              <span>{t.label}</span>
+              <span className={s.trackCount}>{count}</span>
+            </button>
+          );
+        })}
       </div>
 
       {selected && (

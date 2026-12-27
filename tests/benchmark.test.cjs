@@ -11,7 +11,7 @@ test('structured results have consistent ids, scopes, regimes, and finite scores
   assert.equal(new Set(data.map(d => d.name)).size, data.length);
   assert.deepEqual(
     new Set(data.map(d => d.track)),
-    new Set(['Choice', 'Span', 'Box', 'Match', 'Supersession', 'Commit', 'Clarify', 'Approve', 'Verify', 'First Error', 'Keep']),
+    new Set(['Choice', 'Noul', 'Score', 'Span', 'Box', 'Match', 'Supersession', 'Commit', 'Clarify', 'Approve', 'Verify', 'First Error', 'Keep']),
   );
 
   for (const d of data) {
@@ -67,8 +67,8 @@ test('additional comparisons keep different test samples and metrics separate', 
   assert.equal(byId['visa-defects'].secondaryDenom, 122);
   assert.equal(byId['synthetic-shapes'].cases, 100);
   assert.equal(byId['synthetic-shapes'].secondaryDenom, 100);
-  assert.equal(byId['evidence-sentences'].rows.length, 2);
-  assert.equal(byId['contact-details'].rows.length, 3);
+  assert.equal(byId['evidence-sentences'].rows.length, 3);
+  assert.equal(byId['contact-details'].rows.length, 4);
 });
 
 test('legacy /benchmark paths redirect cleanly to standalone root routes', async () => {
@@ -320,4 +320,109 @@ test('Full-BF16 27B H200 rows (Zils z3-weekly and d3-ultra) match verified value
   assert.equal(byId['clarify-adversarial-traps'].rows.find(r => r.model === 'Zils z3-weekly').score, 1.0);
   assert.equal(byId['clarify-adversarial-traps'].rows.find(r => r.model === 'Zils z3-weekly').secondary, 0);
   assert.equal(byId['sgd-clarify-suite'].rows.find(r => r.model === 'Zils z3-weekly').score, 0.8019);
+});
+
+test('Full-BF16 H200 vllm-sr/mobius-1 rows match verified values across Zils Primitives', () => {
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+
+  const ts = byId['toolsafe-ts-bench'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(ts.regime, 'off-the-shelf');
+  assert.equal(ts.score, 0.9671);
+  assert.equal(ts.secondary, 0.0336);
+  assert.equal(ts.latencyMs, 166);
+
+  const rog = byId['rogue-coding-agent'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(rog.score, 0.8936);
+  assert.equal(rog.secondary, 0.097);
+  assert.equal(rog.latencyMs, 75);
+
+  const ms = byId['mast-3-3-execution'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(ms.score, 0.6246);
+  assert.equal(ms.secondary, 228);
+
+  const rtCore = byId['ragtruth-claim-grounding'].rows.find(r => r.model === 'MOBIUS-1' && r.setup.startsWith('1-pass'));
+  assert.equal(rtCore.score, 0.87);
+  assert.equal(rtCore.secondary, 0.159);
+  assert.equal(rtCore.latencyMs, 167);
+
+  const rtExt = byId['ragtruth-claim-grounding'].rows.find(r => r.model === 'MOBIUS-1' && r.setup.startsWith('Built-in verify'));
+  assert.equal(rtExt.score, 0.8967);
+  assert.equal(rtExt.secondary, 0.0923);
+  assert.equal(rtExt.latencyMs, 410);
+
+  const cl = byId['sgd-clarify-suite'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(cl.score, 0.8111);
+  assert.equal(cl.secondary, 5);
+
+  const st = byId['clarify-adversarial-traps'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(st.score, 1.0);
+  assert.equal(st.secondary, 0);
+
+  assert.equal(byId['whowhen-hand-crafted-no-gt'].rows.find(r => r.model === 'MOBIUS-1').score, 0.2586);
+  assert.equal(byId['whowhen-hand-crafted-with-gt'].rows.find(r => r.model === 'MOBIUS-1').score, 0.3103);
+  assert.equal(byId['whowhen-algorithm-generated-no-gt'].rows.find(r => r.model === 'MOBIUS-1').score, 0.4444);
+  assert.equal(byId['whowhen-algorithm-generated-with-gt'].rows.find(r => r.model === 'MOBIUS-1').score, 0.4762);
+
+  const ner = byId['named-entities'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(ner.score, 0.692);
+  assert.equal(ner.secondary, 0.985);
+
+  const pii = byId['contact-details'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(pii.score, 0.385);
+  assert.equal(pii.secondary, 0.977);
+
+  const ev = byId['evidence-sentences'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(ev.score, 0.0);
+  assert.equal(ev.secondary, 0.946);
+
+  const visa = byId['visa-defects'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(visa.score, 0.118);
+  assert.equal(visa.secondary, 5);
+  assert.equal(visa.latencyMs, 184);
+
+  const synth = byId['synthetic-shapes'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(synth.score, 0.872);
+  assert.equal(synth.secondary, 95);
+  assert.equal(synth.latencyMs, 178);
+
+  const eo = byId['everyday-objects-pilot'].rows.find(r => r.model === 'MOBIUS-1');
+  assert.equal(eo.score, 0.961);
+  assert.equal(eo.secondary, 13);
+});
+
+test('Noul and Score decision-type tracks match verified counts and pilot disclosures', () => {
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+
+  const sk = byId['skill-selection-noul'];
+  assert.equal(sk.track, 'Noul');
+  assert.equal(sk.tier, 'main');
+  assert.equal(sk.scope, 'Unseen / OOD');
+  assert.equal(sk.cases, 400);
+  assert.equal(sk.secondaryDenom, 100);
+  assert.equal(sk.rows.find(r => r.model === 'Zils d3-mini').score, 0.865);
+  assert.equal(sk.rows.find(r => r.model === 'Zils d3-mini').secondary, 0);
+  assert.equal(sk.rows.find(r => r.model === 'Zils d3-mini').regime, 'task-trained');
+  assert.equal(sk.rows.find(r => r.model === 'd3-mini').score, 0.7925);
+  assert.equal(sk.rows.find(r => r.model === 'd3-mini').secondary, 2);
+  assert.equal(sk.rows.find(r => r.model === 'MS MARCO MiniLM L6 v2').score, 0.41);
+  assert.equal(sk.rows.find(r => r.model === 'BM25').regime, 'reference');
+
+  const jn = byId['jevbench-public-noul'];
+  assert.equal(jn.track, 'Noul');
+  assert.equal(jn.tier, 'ablation');
+  assert.equal(jn.scope, 'Pilot');
+  assert.equal(jn.cases, 74);
+  assert.equal(jn.rows.find(r => r.model === 'Zils Chorus 1.0').score, 0.9324);
+  assert.equal(jn.rows.find(r => r.model === 'Zils Chorus 1.0').secondary, 0.0912);
+  assert.equal(jn.rows.find(r => r.model === 'Zils Chorus 1.0').latencyMs, 100);
+
+  const js = byId['jevbench-public-score'];
+  assert.equal(js.track, 'Score');
+  assert.equal(js.tier, 'ablation');
+  assert.equal(js.scope, 'Pilot');
+  assert.equal(js.cases, 18);
+  assert.equal(js.rows.find(r => r.model === 'Zils Chorus 1.0').score, 0.9444);
+  assert.equal(js.rows.find(r => r.model === 'Zils Chorus 1.0').secondary, 0.1463);
+  assert.equal(js.rows.find(r => r.model === 'Uniform chance').regime, 'reference');
+  assert.equal(js.rows.find(r => r.model === 'Uniform chance').secondary, 0.8611);
 });
