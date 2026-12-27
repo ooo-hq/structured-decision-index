@@ -57,7 +57,7 @@ export default function BenchmarkPage() {
         <div className={s.methodsHead}>
           <h2>Methodology</h2>
           <p>
-            Each table compares runs on matched cases and conditions. Rows are labeled <strong>Off-the-shelf</strong> (zero target-domain training, including shipped Zils Primitives and frontier LLMs), <strong>Task-trained</strong> (trained on that dataset’s split), or <strong>Reference</strong> (unranked controls and baselines). No overall score combines these tasks.
+            Each table compares runs on matched cases and conditions. Rows are labeled <strong>Off-the-shelf</strong> (zero target-domain training, including shipped Zils Primitives and frontier LLMs), <strong>Task-trained</strong> (trained on that dataset’s split), or <strong>Reference</strong> (unranked controls and baselines). Latency badges distinguish in-process GPU timings (H200 / B300 / 4090 local) from Hosted API wall times, and splits under 150 cases display exact k/n counts alongside percentages. No overall score combines these tasks.
           </p>
         </div>
         <div className={s.methodsList}>

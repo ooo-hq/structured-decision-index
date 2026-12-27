@@ -29,6 +29,7 @@ import s from './benchmark.module.css';
 type ScopeBadge = 'Held-out' | 'Unseen / OOD' | 'Replay' | 'Stress' | 'Pilot';
 type RowRegime = 'off-the-shelf' | 'task-trained' | 'reference';
 type RegimeFilter = 'all' | 'off-the-shelf' | 'task-trained';
+type LatencyEnv = 'H200 local' | 'B300 local' | '4090 local' | 'Hosted API';
 type SortKey = 'score' | 'secondary' | 'latencyMs';
 type LayerId = 'primitives' | 'types' | 'research';
 
@@ -39,6 +40,7 @@ interface BenchmarkRow {
   score: number;
   secondary: number | null;
   latencyMs?: number | null;
+  latencyEnv?: LatencyEnv | null;
   runs: number;
 }
 
@@ -152,6 +154,45 @@ const PERCENT_METRICS = new Set([
   'Exact assignment',
   'False positive rate',
 ]);
+
+const COUNT_METRICS = new Set([
+  'Accuracy',
+  'QA accuracy',
+  'Grounded rate',
+  'Exact step',
+  'Exact set',
+  'All retained',
+  'Tests pass',
+  'Exact target',
+  'Correct notes',
+  'Exact assignment',
+]);
+
+const SMALL_SPLIT_THRESHOLD = 150;
+
+function formatSmallSplitCount(dataset: Dataset, row: BenchmarkRow): string | null {
+  if (dataset.cases >= SMALL_SPLIT_THRESHOLD) return null;
+  if (!COUNT_METRICS.has(dataset.metric) || row.runs !== 1) return null;
+  if (row.regime === 'reference' && (row.model === 'Random step' || row.model === 'Uniform chance')) {
+    return null;
+  }
+  const exact = row.score * dataset.cases;
+  const rounded = Math.round(exact);
+  if (Math.abs(exact - rounded) > 0.06) return null;
+  return `${rounded}/${dataset.cases}`;
+}
+
+function renderLatencyValue(metric: string, value: number | null | undefined, env?: LatencyEnv | null) {
+  if (value == null) return '—';
+  const formatted = formatValue(metric, value);
+  if (!env) return formatted;
+  return (
+    <span className={s.latencyCell}>
+      <span>{formatted}</span>
+      <span className={env === 'Hosted API' ? s.envApi : s.envLocal}>{env}</span>
+    </span>
+  );
+}
 
 function formatValue(metric: string, value: number | null | undefined) {
   if (value == null) return '—';
@@ -332,8 +373,13 @@ function Table({
     );
   };
 
-  const renderSecondary = (value: number | null) => {
+  const secondaryIsLatency = dataset.secondary.toLowerCase().includes('latency');
+
+  const renderSecondary = (value: number | null, env?: LatencyEnv | null) => {
     if (value == null) return '—';
+    if (secondaryIsLatency) {
+      return renderLatencyValue(dataset.secondary, value, env);
+    }
     const formatted = formatValue(dataset.secondary, value);
     if (dataset.secondaryDenom != null) {
       return (
@@ -375,6 +421,7 @@ function Table({
           const highlightScore = isTop && sort.key === 'score';
           const highlightSecondary = isTop && sort.key === 'secondary';
           const highlightLatency = isTop && sort.key === 'latencyMs';
+          const countLabel = formatSmallSplitCount(dataset, row);
 
           return (
             <tr key={`${row.model}::${row.setup}`}>
@@ -400,17 +447,20 @@ function Table({
                       style={{ width: row.score * 100 + '%' }}
                     />
                   </div>
-                  <b className={highlightScore ? s.valTop : undefined}>
-                    {formatValue(dataset.metric, row.score)}
-                  </b>
+                  <span className={s.scoreVal}>
+                    <b className={highlightScore ? s.valTop : undefined}>
+                      {formatValue(dataset.metric, row.score)}
+                    </b>
+                    {countLabel && <span className={s.scoreCount}>{countLabel}</span>}
+                  </span>
                 </div>
               </td>
               <td className={highlightSecondary ? s.valTop : undefined}>
-                {renderSecondary(row.secondary)}
+                {renderSecondary(row.secondary, row.latencyEnv)}
               </td>
               {hasLatency && (
                 <td className={highlightLatency ? s.valTop : undefined}>
-                  {formatValue(latencyHeading, row.latencyMs)}
+                  {renderLatencyValue(latencyHeading, row.latencyMs, row.latencyEnv)}
                 </td>
               )}
               <td>{row.runs}</td>
@@ -423,35 +473,41 @@ function Table({
             <tr className={s.refDivider}>
               <td colSpan={colCount}>Reference controls &amp; baselines (unranked)</td>
             </tr>
-            {references.map(row => (
-              <tr key={`${row.model}::${row.setup}`} className={s.refRow}>
-                <td>—</td>
-                <th scope="row">
-                  <div className={s.modelName}>{row.model}</div>
-                  <span className={s.mobileSetup}>
-                    <em className={s.regimeRef}>Reference</em>
-                    {row.setup}
-                  </span>
-                </th>
-                <td>
-                  <div className={s.setupCell}>
-                    <span className={s.regimeRef}>Reference</span>
-                    <span className={s.setupText}>{row.setup}</span>
-                  </div>
-                </td>
-                <td>
-                  <div className={s.score}>
-                    <div aria-hidden="true">
-                      <i className={s.barRef} style={{ width: row.score * 100 + '%' }} />
+            {references.map(row => {
+              const countLabel = formatSmallSplitCount(dataset, row);
+              return (
+                <tr key={`${row.model}::${row.setup}`} className={s.refRow}>
+                  <td>—</td>
+                  <th scope="row">
+                    <div className={s.modelName}>{row.model}</div>
+                    <span className={s.mobileSetup}>
+                      <em className={s.regimeRef}>Reference</em>
+                      {row.setup}
+                    </span>
+                  </th>
+                  <td>
+                    <div className={s.setupCell}>
+                      <span className={s.regimeRef}>Reference</span>
+                      <span className={s.setupText}>{row.setup}</span>
                     </div>
-                    <b>{formatValue(dataset.metric, row.score)}</b>
-                  </div>
-                </td>
-                <td>{renderSecondary(row.secondary)}</td>
-                {hasLatency && <td>{formatValue(latencyHeading, row.latencyMs)}</td>}
-                <td>{row.runs}</td>
-              </tr>
-            ))}
+                  </td>
+                  <td>
+                    <div className={s.score}>
+                      <div aria-hidden="true">
+                        <i className={s.barRef} style={{ width: row.score * 100 + '%' }} />
+                      </div>
+                      <span className={s.scoreVal}>
+                        <b>{formatValue(dataset.metric, row.score)}</b>
+                        {countLabel && <span className={s.scoreCount}>{countLabel}</span>}
+                      </span>
+                    </div>
+                  </td>
+                  <td>{renderSecondary(row.secondary, row.latencyEnv)}</td>
+                  {hasLatency && <td>{renderLatencyValue(latencyHeading, row.latencyMs, row.latencyEnv)}</td>}
+                  <td>{row.runs}</td>
+                </tr>
+              );
+            })}
           </>
         )}
       </tbody>
@@ -529,6 +585,9 @@ export function Results() {
   };
 
   const secondaryLower = lowerIsBetter(selected.secondary);
+  const hasLocalLatency = selected.rows.some(r => r.latencyEnv && r.latencyEnv !== 'Hosted API');
+  const hasApiLatency = selected.rows.some(r => r.latencyEnv === 'Hosted API');
+  const mixedLatencyEnvs = hasLocalLatency && hasApiLatency;
 
   return (
     <section className={s.results} aria-label="Results by task">
@@ -650,7 +709,9 @@ export function Results() {
           <div className={s.notes}>
             <p>
               {selected.notes}{' '}
-              {secondaryLower && `Lower ${selected.secondary.toLowerCase()} is better.`}
+              {secondaryLower && `Lower ${selected.secondary.toLowerCase()} is better. `}
+              {mixedLatencyEnvs &&
+                'Latency badges distinguish in-process GPU timings from Hosted API wall times.'}
             </p>
             <p className={s.sourceNote}>{selected.source}</p>
           </div>

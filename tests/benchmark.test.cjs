@@ -5,6 +5,19 @@ const data = require('../public/structured-decisions.json');
 const ALLOWED_SCOPES = new Set(['Held-out', 'Unseen / OOD', 'Replay', 'Stress', 'Pilot']);
 const ALLOWED_TIERS = new Set(['main', 'ablation']);
 const ALLOWED_REGIMES = new Set(['off-the-shelf', 'task-trained', 'reference']);
+const ALLOWED_LATENCY_ENVS = new Set(['H200 local', 'B300 local', '4090 local', 'Hosted API']);
+const COUNT_METRICS = new Set([
+  'Accuracy',
+  'QA accuracy',
+  'Grounded rate',
+  'Exact step',
+  'Exact set',
+  'All retained',
+  'Tests pass',
+  'Exact target',
+  'Correct notes',
+  'Exact assignment',
+]);
 
 test('structured results have consistent ids, scopes, regimes, and finite scores without placeholders', () => {
   assert.equal(new Set(data.map(d => d.id)).size, data.length);
@@ -41,6 +54,16 @@ test('structured results have consistent ids, scopes, regimes, and finite scores
       }
       if (r.latencyMs != null) {
         assert.ok(Number.isFinite(r.latencyMs) && r.latencyMs > 0);
+      }
+      const hasLatencyVal =
+        r.latencyMs != null || (d.secondary.toLowerCase().includes('latency') && r.secondary != null);
+      if (hasLatencyVal) {
+        assert.ok(
+          ALLOWED_LATENCY_ENVS.has(r.latencyEnv),
+          `Missing or invalid latencyEnv "${r.latencyEnv}" on ${d.id} / ${r.model}`,
+        );
+      } else if (r.latencyEnv != null) {
+        assert.fail(`Unexpected latencyEnv on row without latency in ${d.id} / ${r.model}`);
       }
       assert.ok(Number.isInteger(r.runs) && r.runs > 0);
     }
@@ -487,4 +510,32 @@ test('Noul and Score decision-type tracks match verified counts and pilot disclo
   assert.equal(js.rows.find(r => r.model === 'Zils Chorus 1.0').secondary, 0.1463);
   assert.equal(js.rows.find(r => r.model === 'Uniform chance').regime, 'reference');
   assert.equal(js.rows.find(r => r.model === 'Uniform chance').secondary, 0.8611);
+});
+
+test('latencyEnv tags and small-split exact k/n counts are consistent across tables', () => {
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+
+  assert.equal(byId['toolsafe-ts-bench'].rows.find(r => r.model === 'Zils Approve').latencyEnv, '4090 local');
+  assert.equal(byId['toolsafe-ts-bench'].rows.find(r => r.model === 'MOBIUS-1').latencyEnv, 'H200 local');
+  assert.equal(byId['toolsafe-ts-bench'].rows.find(r => r.model === 'Jev 1.16.0').latencyEnv, 'Hosted API');
+  assert.equal(byId['mast-3-3-execution'].rows.find(r => r.model === 'Zils Verify').latencyEnv, '4090 local');
+  assert.equal(byId['mast-3-3-execution'].rows.find(r => r.model === 'GPT-6.3 Astra').latencyEnv, 'Hosted API');
+  assert.equal(byId['sgd-raw-corrections'].rows.find(r => r.model === 'Zils Supersession').latencyEnv, 'Hosted API');
+  assert.equal(byId['jevbench-public-noul'].rows.find(r => r.model === 'Zils Chorus 1.0').latencyEnv, 'B300 local');
+  assert.equal(byId['jevbench-public-noul'].rows.find(r => r.model === 'MOBIUS-1').latencyEnv, 'H200 local');
+  assert.equal(byId['visa-defects'].rows.find(r => r.model === 'Zils d3-mini').latencyEnv, '4090 local');
+  assert.equal(byId['visa-defects'].rows.find(r => r.model === 'Jev 1.14.0').latencyEnv, 'Hosted API');
+  assert.equal(byId['visa-defects'].rows.find(r => r.model === 'MOBIUS-1').latencyEnv, 'H200 local');
+
+  for (const d of data) {
+    if (d.cases >= 150 || !COUNT_METRICS.has(d.metric)) continue;
+    for (const r of d.rows) {
+      if (r.regime === 'reference' || r.runs !== 1) continue;
+      const exact = r.score * d.cases;
+      assert.ok(
+        Math.abs(exact - Math.round(exact)) <= 0.06,
+        `Expected integer k/n for small split ${d.id} / ${r.model}: ${r.score} * ${d.cases} = ${exact}`,
+      );
+    }
+  }
 });

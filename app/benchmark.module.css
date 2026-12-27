@@ -738,9 +738,53 @@
   background: var(--zils) !important;
 }
 
+.scoreVal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 6.5ch;
+  line-height: 1.25;
+}
+
 .score b {
   font-weight: 600;
-  min-width: 6ch;
+}
+
+.scoreCount {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.latencyCell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  line-height: 1.2;
+}
+
+.envLocal,
+.envApi {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.envLocal {
+  color: var(--slate);
+  background: var(--ledger);
+  border: 1px solid var(--rule);
+}
+
+.envApi {
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
 }
 
 .valTop {
