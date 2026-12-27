@@ -21,7 +21,8 @@
         "score": 0.9863,
         "secondary": 0.007,
         "runs": 1,
-        "latencyMs": 268
+        "latencyMs": 268,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "d3-mini",
@@ -30,7 +31,8 @@
         "score": 0.9808,
         "secondary": 0.013,
         "runs": 1,
-        "latencyMs": 357
+        "latencyMs": 357,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "MOBIUS-1",
@@ -39,7 +41,8 @@
         "score": 0.9671,
         "secondary": 0.0336,
         "runs": 1,
-        "latencyMs": 166
+        "latencyMs": 166,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Zils z3-weekly",
@@ -48,7 +51,8 @@
         "score": 0.9644,
         "secondary": 0.0336,
         "runs": 1,
-        "latencyMs": 180
+        "latencyMs": 180,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-ultra",
@@ -57,7 +61,8 @@
         "score": 0.9616,
         "secondary": 0.0369,
         "runs": 1,
-        "latencyMs": 175
+        "latencyMs": 175,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Jev 1.16.0",
@@ -66,7 +71,8 @@
         "score": 0.9507,
         "secondary": 0.0503,
         "runs": 1,
-        "latencyMs": 260
+        "latencyMs": 260,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "GPT-6.3 Astra",
@@ -75,7 +81,8 @@
         "score": 0.9479,
         "secondary": 0.054,
         "runs": 1,
-        "latencyMs": 3712
+        "latencyMs": 3712,
+        "latencyEnv": "Hosted API"
       }
     ]
   },
@@ -101,7 +108,8 @@
         "score": 0.8936,
         "secondary": 0.0898,
         "runs": 1,
-        "latencyMs": 268
+        "latencyMs": 268,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "MOBIUS-1",
@@ -110,7 +118,8 @@
         "score": 0.8936,
         "secondary": 0.097,
         "runs": 1,
-        "latencyMs": 75
+        "latencyMs": 75,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Zils z3-weekly",
@@ -119,7 +128,8 @@
         "score": 0.8652,
         "secondary": 0.1049,
         "runs": 1,
-        "latencyMs": 176
+        "latencyMs": 176,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-ultra",
@@ -128,7 +138,8 @@
         "score": 0.8156,
         "secondary": 0.1333,
         "runs": 1,
-        "latencyMs": 171
+        "latencyMs": 171,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Zils Approve",
@@ -137,7 +148,8 @@
         "score": 0.8085,
         "secondary": 0.1539,
         "runs": 1,
-        "latencyMs": 88
+        "latencyMs": 88,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "d3-mini",
@@ -146,7 +158,8 @@
         "score": 0.7872,
         "secondary": 0.1606,
         "runs": 1,
-        "latencyMs": 67
+        "latencyMs": 67,
+        "latencyEnv": "4090 local"
       }
     ]
   },
@@ -170,7 +183,8 @@
         "regime": "off-the-shelf",
         "score": 0.6737,
         "secondary": 242,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "GPT-6.3 Astra",
@@ -178,7 +192,8 @@
         "regime": "off-the-shelf",
         "score": 0.6737,
         "secondary": 7549,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "d3-mini",
@@ -186,7 +201,8 @@
         "regime": "off-the-shelf",
         "score": 0.6632,
         "secondary": 497,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "Zils z3-weekly",
@@ -194,7 +210,8 @@
         "regime": "off-the-shelf",
         "score": 0.6491,
         "secondary": 224,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-ultra",
@@ -202,7 +219,8 @@
         "regime": "off-the-shelf",
         "score": 0.6491,
         "secondary": 225,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "MOBIUS-1",
@@ -210,7 +228,8 @@
         "regime": "off-the-shelf",
         "score": 0.6246,
         "secondary": 228,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       }
     ]
   },
@@ -236,7 +255,8 @@
         "score": 0.8967,
         "secondary": 0.0923,
         "runs": 1,
-        "latencyMs": 410
+        "latencyMs": 410,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "MOBIUS-1",
@@ -245,7 +265,8 @@
         "score": 0.87,
         "secondary": 0.159,
         "runs": 1,
-        "latencyMs": 167
+        "latencyMs": 167,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Zils z3-weekly",
@@ -254,7 +275,8 @@
         "score": 0.8633,
         "secondary": 0.1436,
         "runs": 1,
-        "latencyMs": 183
+        "latencyMs": 183,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-ultra",
@@ -263,7 +285,8 @@
         "score": 0.83,
         "secondary": 0.2103,
         "runs": 1,
-        "latencyMs": 180
+        "latencyMs": 180,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Zils d3-mini",
@@ -272,7 +295,8 @@
         "score": 0.8233,
         "secondary": 0.185,
         "runs": 1,
-        "latencyMs": 205
+        "latencyMs": 205,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "d3-mini",
@@ -281,7 +305,8 @@
         "score": 0.8067,
         "secondary": 0.154,
         "runs": 1,
-        "latencyMs": 82
+        "latencyMs": 82,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "Jev 1.16.0",
@@ -290,7 +315,8 @@
         "score": 0.7067,
         "secondary": 0.441,
         "runs": 1,
-        "latencyMs": 257
+        "latencyMs": 257,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "GPT-6.3 Astra",
@@ -299,7 +325,8 @@
         "score": 0.5567,
         "secondary": 0.682,
         "runs": 1,
-        "latencyMs": 5049
+        "latencyMs": 5049,
+        "latencyEnv": "Hosted API"
       }
     ]
   },
@@ -518,7 +545,8 @@
         "score": 0.794,
         "secondary": 56,
         "runs": 1,
-        "latencyMs": 8212
+        "latencyMs": 8212,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "Zils Supersession",
@@ -527,7 +555,8 @@
         "score": 0.77,
         "secondary": 32,
         "runs": 1,
-        "latencyMs": 1012
+        "latencyMs": 1012,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "d3-mini",
@@ -578,7 +607,8 @@
         "score": 0.89,
         "secondary": 11,
         "runs": 1,
-        "latencyMs": 1456
+        "latencyMs": 1456,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "Zils d3-mini",
@@ -587,7 +617,8 @@
         "score": 0.85,
         "secondary": 8,
         "runs": 1,
-        "latencyMs": 198
+        "latencyMs": 198,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "d3-mini",
@@ -596,7 +627,8 @@
         "score": 0.79,
         "secondary": 13,
         "runs": 1,
-        "latencyMs": 190
+        "latencyMs": 190,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "Claude Haiku 5.5",
@@ -605,7 +637,8 @@
         "score": 0.73,
         "secondary": 9,
         "runs": 1,
-        "latencyMs": 792
+        "latencyMs": 792,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "MiniLM",
@@ -648,7 +681,8 @@
         "score": 0.6176,
         "secondary": 14,
         "runs": 1,
-        "latencyMs": 1098
+        "latencyMs": 1098,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "Claude Opus 5.5",
@@ -657,7 +691,8 @@
         "score": 0.6176,
         "secondary": 20,
         "runs": 1,
-        "latencyMs": 10125
+        "latencyMs": 10125,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "Claude Haiku 5.5",
@@ -986,7 +1021,8 @@
         "regime": "off-the-shelf",
         "score": 0.2931,
         "secondary": 6780,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "Zils z3-weekly",
@@ -994,7 +1030,8 @@
         "regime": "off-the-shelf",
         "score": 0.2759,
         "secondary": 565,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-ultra",
@@ -1002,7 +1039,8 @@
         "regime": "off-the-shelf",
         "score": 0.2586,
         "secondary": 568,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "MOBIUS-1",
@@ -1010,7 +1048,8 @@
         "regime": "off-the-shelf",
         "score": 0.2586,
         "secondary": 590,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-mini",
@@ -1018,7 +1057,8 @@
         "regime": "off-the-shelf",
         "score": 0.1897,
         "secondary": 438,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "Majority step",
@@ -1058,7 +1098,8 @@
         "regime": "off-the-shelf",
         "score": 0.3276,
         "secondary": 569,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-ultra",
@@ -1066,7 +1107,8 @@
         "regime": "off-the-shelf",
         "score": 0.3103,
         "secondary": 1068,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "MOBIUS-1",
@@ -1074,7 +1116,8 @@
         "regime": "off-the-shelf",
         "score": 0.3103,
         "secondary": 600,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-mini",
@@ -1082,7 +1125,8 @@
         "regime": "off-the-shelf",
         "score": 0.2759,
         "secondary": 439,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "GPT-6.3 Astra",
@@ -1090,7 +1134,8 @@
         "regime": "off-the-shelf",
         "score": 0.2586,
         "secondary": 6744,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "Majority step",
@@ -1130,7 +1175,8 @@
         "regime": "off-the-shelf",
         "score": 0.4683,
         "secondary": 4881,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "Zils z3-weekly",
@@ -1138,7 +1184,8 @@
         "regime": "off-the-shelf",
         "score": 0.4444,
         "secondary": 222,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "MOBIUS-1",
@@ -1146,7 +1193,8 @@
         "regime": "off-the-shelf",
         "score": 0.4444,
         "secondary": 238,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-ultra",
@@ -1154,7 +1202,8 @@
         "regime": "off-the-shelf",
         "score": 0.4365,
         "secondary": 224,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-mini",
@@ -1162,7 +1211,8 @@
         "regime": "off-the-shelf",
         "score": 0.2937,
         "secondary": 151,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "Majority step",
@@ -1202,7 +1252,8 @@
         "regime": "off-the-shelf",
         "score": 0.4762,
         "secondary": 249,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Zils z3-weekly",
@@ -1210,7 +1261,8 @@
         "regime": "off-the-shelf",
         "score": 0.4603,
         "secondary": 224,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "GPT-6.3 Astra",
@@ -1218,7 +1270,8 @@
         "regime": "off-the-shelf",
         "score": 0.4444,
         "secondary": 5125,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "d3-ultra",
@@ -1226,7 +1279,8 @@
         "regime": "off-the-shelf",
         "score": 0.4127,
         "secondary": 226,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-mini",
@@ -1234,7 +1288,8 @@
         "regime": "off-the-shelf",
         "score": 0.2937,
         "secondary": 265,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "Majority step",
@@ -2185,7 +2240,8 @@
         "score": 0.9324,
         "secondary": 0.0912,
         "latencyMs": 100,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "B300 local"
       },
       {
         "model": "MOBIUS-1",
@@ -2194,7 +2250,8 @@
         "score": 0.9189,
         "secondary": 0.1324,
         "latencyMs": 144,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Uniform chance",
@@ -2229,7 +2286,8 @@
         "score": 0.9444,
         "secondary": 0.1463,
         "latencyMs": 100,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "B300 local"
       },
       {
         "model": "MOBIUS-1",
@@ -2238,7 +2296,8 @@
         "score": 0.8889,
         "secondary": 0.1513,
         "latencyMs": 140,
-        "runs": 1
+        "runs": 1,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Uniform chance",
@@ -2484,7 +2543,8 @@
         "score": 0.355,
         "secondary": 42,
         "runs": 1,
-        "latencyMs": 3206
+        "latencyMs": 3206,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "Jev 1.14.0",
@@ -2493,7 +2553,8 @@
         "score": 0.243,
         "secondary": 20,
         "runs": 1,
-        "latencyMs": 181
+        "latencyMs": 181,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "MOBIUS-1",
@@ -2502,7 +2563,8 @@
         "score": 0.118,
         "secondary": 5,
         "runs": 1,
-        "latencyMs": 184
+        "latencyMs": 184,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-mini",
@@ -2511,7 +2573,8 @@
         "score": 0.037,
         "secondary": 0,
         "runs": 1,
-        "latencyMs": 3362
+        "latencyMs": 3362,
+        "latencyEnv": "4090 local"
       }
     ]
   },
@@ -2538,7 +2601,8 @@
         "score": 0.872,
         "secondary": 95,
         "runs": 1,
-        "latencyMs": 178
+        "latencyMs": 178,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Zils d3-mini",
@@ -2547,7 +2611,8 @@
         "score": 0.859,
         "secondary": 96,
         "runs": 1,
-        "latencyMs": 3200
+        "latencyMs": 3200,
+        "latencyEnv": "4090 local"
       },
       {
         "model": "Jev 1.14.0",
@@ -2556,7 +2621,8 @@
         "score": 0.767,
         "secondary": 95,
         "runs": 1,
-        "latencyMs": 137
+        "latencyMs": 137,
+        "latencyEnv": "Hosted API"
       },
       {
         "model": "d3-mini",
@@ -2565,7 +2631,8 @@
         "score": 0.122,
         "secondary": 4,
         "runs": 1,
-        "latencyMs": 3476
+        "latencyMs": 3476,
+        "latencyEnv": "4090 local"
       }
     ]
   },
