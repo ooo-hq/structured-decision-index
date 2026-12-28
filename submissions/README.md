@@ -17,6 +17,8 @@ Place reproducibility manifests and verification notes for submitted runs in `su
   "score": 0.77,
   "secondary": 32,
   "latencyMs": 1012,
+  "latencyEnv": "H200 local | B300 local | 4090 local | Hosted API",
+  "runs": 1,
   "estimated_usd_total": 0.023,
   "reproduce_url": "https://github.com/...",
   "notes": "Prompting, decoding constraints, temperature, hardware/endpoint"

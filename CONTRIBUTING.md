@@ -21,12 +21,14 @@ python -m sdi_harness prepare --all --main-only
 - **Explicit training regime:** Every row must set `regime` to `off-the-shelf` (zero target-domain/split training), `task-trained` (trained on the dataset's split), or `reference` (unranked ceilings, controls, or chance baselines).
 - **Standardized scope badges:** Every dataset must use one of `Held-out`, `Unseen / OOD`, `Replay`, `Stress`, or `Pilot`, and set `tier` to `main` or `ablation`.
 - **No fabricated or interpolated numbers:** Every reported score, false-link count, latency, and cost must come from recorded outputs. Use `null` (never `0`) when latency is unavailable or not applicable.
+- **Explicit latency environment tags:** Every row reporting `latencyMs` or a latency secondary metric must set `latencyEnv` to one of `"H200 local"`, `"B300 local"`, `"4090 local"`, or `"Hosted API"`. Single-run count-based splits with `n < 150` must match exact integer `k/n` ratios.
 - **Report failures and losses:** Publish absent-target false links, false positive rates, drift rates, and negative boundary results alongside accuracy.
 - **Separate accuracy, cost, and latency:** Never collapse different metrics into an arbitrary composite score without showing per-track raw counts.
 - **Pass CI locally before opening a PR:**
 
 ```bash
 npm test
+python3 -m unittest discover -s harness/tests -v
 npm run types:check
 npm run build
 ```
