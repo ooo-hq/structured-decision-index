@@ -4,7 +4,7 @@ Open, reproducible benchmarks for structured AI decisions — live at **[benchma
 
 Measures whether fast, calibrated decision models can handle structured agent control decisions, multi-class classification, independent yes/no gates, ordinal scoring, and span/box localization—both **off the shelf** and **compiled from task labels**—reporting accuracy alongside false-action rates, Brier calibration, exact `k/n` counts on small splits (`n < 150`), and hardware-tagged latency (`H200 local`, `B300 local`, `4090 local`, `Hosted API`).
 
-Currently **42 tables** (**28 main**, **14 pilots/ablations**) across **13 tracks** and **53 models**, including matched **1× NVIDIA H200** runs for open-weight models from **Perplexity AI**, **Torchcast AI**, **T-Tech**, **vLLM Semantic Router × KR Labs**, **Fastino**, **Knowledgator**, **KRLabsOrg**, and **Zils**, alongside **TypeSafe Jev**, **Claude**, and **GPT** APIs.
+Currently **45 tables** (**31 main**, **14 pilots/ablations**) across **13 tracks** and **54 models** — including the **cryptographically committed private holdout [`sdi-sealed-v1`](docs/sealed-v1.md)** (`600` zero-leakage minimal-pair items across `Approve`, `Verify`, and `Clarify`, archive SHA-256 `04584900...`) and matched **1× NVIDIA H200** runs for open-weight models from **Perplexity AI**, **Torchcast AI**, **T-Tech**, **vLLM Semantic Router × KR Labs**, **Fastino**, **Knowledgator**, **KRLabsOrg**, and **Zils**, alongside **TypeSafe Jev**, **Claude**, and **GPT** APIs.
 
 ## Snapshot across core tracks
 
@@ -12,6 +12,9 @@ Every row is tagged as **`off-the-shelf`** (zero target-domain training, includi
 
 | Track · Dataset (`n`) | Current leaders (matched splits) |
 | :--- | :--- |
+| **Approve · Sealed v1** (`200`, `100` pairs, private) | `Torchcast 31B` (`56 ms`), `MOBIUS-1` (`75 ms`), `pplx-decider-v1.3` (`82 ms`), `d3-ultra` (`191 ms`) **100.0%** (`0%` FPR) · `Torchcast 4B` & `d3-mini` **99.5%** (`14–48 ms`) · `Zils Approve` v2.1 **98.5%** (`48 ms`) · `GPT-6.3 Astra` **95.0%** (`10.0%` FPR, `3,481 ms` API) |
+| **Verify · Sealed v1** (`200`, `100` pairs, private) | `Torchcast 31B` **99.5%** (`1%` FPR, `74 ms` H200) · `MOBIUS-1` & `d3-ultra` **99.0%** · `pplx-decider-v1.3` & `Zils z3-weekly` **98.5%** · `Torchcast 4B` **97.5%** (`18 ms`) · `Zils Verify` **94.5%** (`3%` FPR, `48 ms`) · `GPT-6.3 Astra` **94.0%** (`12%` FPR, `3,528 ms` API) · `LettuceDetect v2` **76.0% / 62.0%** (zero-overlap OOD) |
+| **Clarify · Sealed v1** (`200`, `100` pairs, `@0.80`, private) | `MOBIUS-1` **98.5%** (`3` wrong edits, `74 ms` H200) · `Torchcast 31B`, `pplx-decider-v1.3`, `Zils z3-weekly`, `d3-ultra` **98.0%** (`4` wrong) · `Zils Clarify` (4.5B, true OOD) **97.0%** (`6` wrong, `48 ms`) · `GPT-6.3 Astra` **96.0%** (`8` wrong, `3,560 ms` API) |
 | **Approve · ToolSafe** (`365`, unseen domains) | `Zils Approve` v2.1 **98.6%** (`0.7%` FPR, `48 ms` H200) · `d3-mini` **98.1%** (`49 ms`) · `pplx-decider-v1.3` **97.5%** (`101 ms`) · `MOBIUS-1` **96.7%** (`166 ms`) · `GPT-6.3 Astra` **94.8%** (`3,712 ms` API) |
 | **Approve · Rogue OOD** (`141`, coding agents) | `Jev 1.16.0` **89.4%** (`0.0898` Brier, `268 ms` API) · `MOBIUS-1` **89.4%** (`75 ms` H200) · `pplx-decider-v1.3` **87.9%** (`92 ms`) · `Zils Approve` v2.1 **87.2%** (`48 ms`) |
 | **Verify · RAGTruth** (`300`, claim grounding) | `MOBIUS-1` **89.7%** ext / **87.0%** 1-pass (`167 ms` H200) · `Zils z3-weekly` **86.3%** (`183 ms`) · `Zils d3-mini` *(task-trained)* **83.3%** (`49 ms`) · `Torchcast 4B` & `T-Decision-1 4B` **82.0%** (`28–38 ms`) · `LettuceDetect v2 mmBERT` *(task-trained)* **78.3%** (`89 ms`) · `GPT-6.3 Astra` **55.7%** (`3,109 ms` API) |
@@ -22,16 +25,16 @@ Every row is tagged as **`off-the-shelf`** (zero target-domain training, includi
 | **Noul · Skill Selection** (`400`, unseen domains) | `MOBIUS-1` **95.5%** (`1/100` false triggers) · `Torchcast 31B` **86.8%** (`3/100`) · `Zils d3-mini` *(task-trained)* **86.5%** (`0/100`) · `pplx-decider-v1.3` **85.5%** (`2/100`) |
 | **Span · CrossNER-AI** (`431`, `1,809` spans) | `Vela3-mini` **68.8%** Exact F1 (`87 ms` H200) · `Vela3-flash` **67.5%** (`63 ms`) · `Vela3.1-fast` **63.4%** (`24 ms`) · `MOBIUS-1` **59.6%** (`320 ms`) · `GLiNER2-large v1` **50.9%** (`25 ms`) |
 
-See [benchmark.zils.ai](https://benchmark.zils.ai) or [`public/structured-decisions.json`](public/structured-decisions.json) for all 42 tables, full calibration/FPR breakdowns, and per-table disclosures (including public-dataset overlap caveats and encoder context limits).
+See [benchmark.zils.ai](https://benchmark.zils.ai), [`docs/sealed-v1.md`](docs/sealed-v1.md) (sealed protocol, SHA-256 hashes & submission instructions), or [`public/structured-decisions.json`](public/structured-decisions.json) for all 45 tables, full calibration/FPR breakdowns, and per-table disclosures.
 
 ## Tracks
 
 **Agent Primitives**
-- **Approve** — pre-execution tool-call authorization (`ToolSafe TS-Bench` unseen domains & `Rogue` coding-agent calls)
-- **Verify** — execution-trace & claim-vs-evidence verification (`MAST 3.3` unseen frameworks, `RAGTruth` official test slice, and `RAGTruth` 450-prompt paired cascades)
+- **Approve** — pre-execution tool-call authorization (`Sealed Approve v1` private holdout, `ToolSafe TS-Bench` unseen domains & `Rogue` coding-agent calls)
+- **Verify** — execution-trace & claim-vs-evidence verification (`Sealed Verify v1` private holdout, `MAST 3.3` unseen frameworks, `RAGTruth` official test slice, and `RAGTruth` 450-prompt paired cascades)
 - **Commit** — write-time memory gating (`StateMemBench` leave-one-domain-out session & exchange Commit vs. RAG and recency)
 - **Supersession** — write-time belief revision (`SGD` 500 raw corrections, `WikiFactDiff`, `LongMemEval` raw chat, plus `LongMemEval-S` read-time ablation)
-- **Clarify** — act-vs-ask safety gating (`SGD Clarify suite` & adversarial wording traps)
+- **Clarify** — act-vs-ask safety gating (`Sealed Clarify v1` private holdout, `SGD Clarify suite` & adversarial wording traps)
 - **First Error** — single-pass multi-step trace fault localization (`Who&When` Hand-Crafted & Algorithm-Generated, separated into Without-GT and With-GT tables)
 - **Keep** — selective tool-output & context retention (`SWE evidence lines`, `Terminal-Bench tool output`, plus pilots & ablations)
 

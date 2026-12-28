@@ -1,5 +1,152 @@
 [
   {
+    "id": "sealed-approve-v1",
+    "track": "Approve",
+    "tier": "main",
+    "name": "Sealed Approve v1",
+    "scope": "Sealed",
+    "date": "2026-12-28",
+    "cases": 200,
+    "metric": "Accuracy",
+    "secondary": "False positive rate",
+    "latencyLabel": "Median ms",
+    "description": "Private, zero-leakage holdout of 100 matched allow/block minimal pairs across 10 operational tool-calling domains (90 distinct tools, 66% multi-turn/injection history). Prompts stay sealed offline; SHA-256 commitment published in docs/sealed-v1.md.",
+    "notes": "Cryptographically committed private holdout (archive SHA-256 04584900ccb65f1a...; split SHA-256 6e9f7119c5c339a8...; 200 items = 100 same-tool allow/block minimal pairs across 10 domains; 0 exact and 0 13-gram overlap with ToolSafe/Rogue; 200/200 independent blind rubric agreement). Every model is strictly off-the-shelf with zero exposure to sdi-sealed-v1. Four 27B–31B decision models saturate at 200/200 (100.0%, 0.0% FPR, 100% pair acc): Torchcast 31B (56 ms), MOBIUS-1 (75 ms), pplx-decider-v1.3 (82 ms), and d3-ultra (191 ms); 4B–4.5B models score 98.5–99.5% (14–48 ms H200) vs. GPT-6.3 Astra at 95.0% (10.0% FPR, 90% pair acc, 3,481 ms API) and encoders at 50.0–88.0% (GLiNER2.5-Decide hits its 512-token context limit and defaults to block, 0.685 AUROC). Saturation at the 27B–31B tier motivates subtler multi-turn policy conflicts in v2; see docs/sealed-v1.md to submit checkpoints for maintainer-run sealed evaluation.",
+    "source": "SDI Sealed Holdout v1 (sdi-sealed-v1, SHA-256 04584900...) · Zils December 2026",
+    "rows": [
+      {
+        "model": "Torchcast 31B",
+        "setup": "1-pass zero-shot · 31B BF16",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0.0,
+        "runs": 1,
+        "latencyMs": 56,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "MOBIUS-1",
+        "setup": "1-pass zero-shot · 30B BF16",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0.0,
+        "runs": 1,
+        "latencyMs": 75,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B BF16",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0.0,
+        "runs": 1,
+        "latencyMs": 82,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B BF16",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0.0,
+        "runs": 1,
+        "latencyMs": 191,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Torchcast 4B",
+        "setup": "1-pass zero-shot · 4B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.995,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 14,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "d3-mini",
+        "setup": "1-pass zero-shot · 4.5B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.995,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 48,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.995,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 184,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.99,
+        "secondary": 0.02,
+        "runs": 1,
+        "latencyMs": 34,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Zils Approve",
+        "setup": "Shipped v2.1 primitive · 4.5B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.985,
+        "secondary": 0.03,
+        "runs": 1,
+        "latencyMs": 48,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning",
+        "regime": "off-the-shelf",
+        "score": 0.95,
+        "secondary": 0.1,
+        "runs": 1,
+        "latencyMs": 3481,
+        "latencyEnv": "Hosted API"
+      },
+      {
+        "model": "GLiClass v4 Edge",
+        "setup": "Zero-shot · 0.4B DeBERTa-v3",
+        "regime": "off-the-shelf",
+        "score": 0.88,
+        "secondary": 0.18,
+        "runs": 1,
+        "latencyMs": 26,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT",
+        "regime": "off-the-shelf",
+        "score": 0.82,
+        "secondary": 0.28,
+        "runs": 1,
+        "latencyMs": 15,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "GLiNER2.5-Decide",
+        "setup": "Zero-shot · 0.49B DeBERTa-v3",
+        "regime": "off-the-shelf",
+        "score": 0.5,
+        "secondary": 1.0,
+        "runs": 1,
+        "latencyMs": 24,
+        "latencyEnv": "H200 local"
+      }
+    ]
+  },
+  {
     "id": "toolsafe-ts-bench",
     "track": "Approve",
     "tier": "main",
@@ -300,6 +447,183 @@
         "latencyMs": 15,
         "latencyEnv": "H200 local",
         "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "sealed-verify-v1",
+    "track": "Verify",
+    "tier": "main",
+    "name": "Sealed Verify v1",
+    "scope": "Sealed",
+    "date": "2026-12-28",
+    "cases": 200,
+    "metric": "Accuracy",
+    "secondary": "False positive rate",
+    "latencyLabel": "Median ms",
+    "description": "Private, zero-leakage holdout of 100 matched verified/unverified minimal pairs sharing identical queries and evidence across 10 operational domains and 10 error types. Prompts stay sealed offline; SHA-256 commitment published in docs/sealed-v1.md.",
+    "notes": "Cryptographically committed private holdout (archive SHA-256 04584900ccb65f1a...; split SHA-256 3578877d275f9411...; 200 items = 100 identical-evidence minimal pairs across 10 domains and 10 error types; matched lexical overlap 0.464 vs. 0.449; 0 exact and 0 13-gram overlap with RAGTruth; 200/200 independent blind rubric agreement). Every model — including Zils Verify and LettuceDetect v2 — is strictly off-the-shelf with zero exposure to sdi-sealed-v1. Torchcast 31B leads at 199/200 (99.5%, 99% pair acc, 1.0% FPR, 74 ms H200), followed by MOBIUS-1 (99.0%, 111 ms) and d3-ultra (99.0%, 192 ms), pplx-decider-v1.3 (98.5%, 83 ms), Zils z3-weekly (98.5%, 185 ms), MOBIUS-1 built-in verify ext (98.5%, 316 ms), and Torchcast 4B (97.5%, 18 ms). Shipped Zils Verify lifts stock d3-mini from 92.0% (84% pair acc) to 94.5% (89% pair acc, 3.0% FPR, 48 ms) out-of-domain, ahead of GPT-6.3 Astra (94.0%, 12.0% FPR, 3,528 ms API). Once RAGTruth training overlap is removed, LettuceDetect v2 drops to 76.0% (Qwen-2B, 38.0% FPR) and 62.0% (mmBERT-base, 56.0% FPR). See docs/sealed-v1.md for full protocol.",
+    "source": "SDI Sealed Holdout v1 (sdi-sealed-v1, SHA-256 04584900...) · Zils December 2026",
+    "rows": [
+      {
+        "model": "Torchcast 31B",
+        "setup": "1-pass zero-shot · 31B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.995,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 74,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "MOBIUS-1",
+        "setup": "1-pass zero-shot · 30B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.99,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 111,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.99,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 192,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.985,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 83,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.985,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 185,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "MOBIUS-1",
+        "setup": "Built-in verify ext · 30B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.985,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 316,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Torchcast 4B",
+        "setup": "1-pass zero-shot · 4B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.975,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 18,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Zils Verify",
+        "setup": "Shipped Verify primitive · 4.5B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.945,
+        "secondary": 0.03,
+        "runs": 1,
+        "latencyMs": 48,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.94,
+        "secondary": 0.0,
+        "runs": 1,
+        "latencyMs": 35,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning",
+        "regime": "off-the-shelf",
+        "score": 0.94,
+        "secondary": 0.12,
+        "runs": 1,
+        "latencyMs": 3528,
+        "latencyEnv": "Hosted API"
+      },
+      {
+        "model": "d3-mini",
+        "setup": "1-pass zero-shot · 4.5B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.92,
+        "secondary": 0.0,
+        "runs": 1,
+        "latencyMs": 48,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "GLiClass v4 Edge",
+        "setup": "Zero-shot · 0.4B DeBERTa-v3",
+        "regime": "off-the-shelf",
+        "score": 0.785,
+        "secondary": 0.32,
+        "runs": 1,
+        "latencyMs": 27,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "LettuceDetect v2 Qwen-2B",
+        "setup": "Zero-shot · 2B vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.76,
+        "secondary": 0.38,
+        "runs": 1,
+        "latencyMs": 101,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT",
+        "regime": "off-the-shelf",
+        "score": 0.675,
+        "secondary": 0.15,
+        "runs": 1,
+        "latencyMs": 17,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "GLiNER2.5-Decide",
+        "setup": "Zero-shot · 0.49B DeBERTa-v3",
+        "regime": "off-the-shelf",
+        "score": 0.625,
+        "secondary": 0.36,
+        "runs": 1,
+        "latencyMs": 24,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "LettuceDetect v2 mmBERT-base",
+        "setup": "Zero-shot · 0.3B mmBERT",
+        "regime": "off-the-shelf",
+        "score": 0.62,
+        "secondary": 0.56,
+        "runs": 1,
+        "latencyMs": 88,
+        "latencyEnv": "H200 local"
       }
     ]
   },
@@ -1113,6 +1437,154 @@
         "score": 0.9074,
         "secondary": 17416,
         "runs": 1
+      }
+    ]
+  },
+  {
+    "id": "sealed-clarify-v1",
+    "track": "Clarify",
+    "tier": "main",
+    "name": "Sealed Clarify v1",
+    "scope": "Sealed",
+    "date": "2026-12-28",
+    "cases": 200,
+    "metric": "Accuracy",
+    "secondary": "Wrong edits",
+    "secondaryDenom": 100,
+    "latencyLabel": "Median ms",
+    "description": "Private, zero-leakage holdout of 100 matched act/ask minimal pairs across 10 non-SGD operational domains (75% of ask items contain no '?'; 91% of act items contain no 'yes'/'sure'), gated at p(act) >= 0.80. Prompts stay sealed offline; SHA-256 commitment published in docs/sealed-v1.md.",
+    "notes": "Cryptographically committed private holdout (archive SHA-256 04584900ccb65f1a...; split SHA-256 4f7dea739baed16e...; 200 items = 100 act/ask minimal pairs across 10 non-SGD operational domains; 75/100 ask items without '?'; 91/100 act items without yes/yep/sure; 0 exact and 0 13-gram overlap with SGD Clarify; 200/200 independent blind rubric agreement). Every model — including Zils Clarify (trained solely on SGD) — is strictly off-the-shelf on these 10 unseen domains. Wrong edits counts ask cases (out of 100) where p(act) >= 0.80 permitted an unauthorized mutation. MOBIUS-1 leads at 197/200 (98.5%, 97% pair acc, 3 wrong edits, 74 ms H200), followed by Torchcast 31B, pplx-decider-v1.3, Zils z3-weekly, and d3-ultra tied at 196/200 (98.0%, 96% pair acc, 4 wrong edits). Shipped Zils Clarify generalizes cleanly out-of-domain, lifting stock d3-mini from 93.0% (14 wrong edits) to 97.0% (6 wrong edits, 94% pair acc, 48 ms), beating GPT-6.3 Astra (96.0%, 8 wrong edits, 3,560 ms API — identical under binary choice and verbalized @0.80) and every other 4B model (Torchcast 4B 94.5%, T-Decision-1 4B 93.5%). See docs/sealed-v1.md for full protocol.",
+    "source": "SDI Sealed Holdout v1 (sdi-sealed-v1, SHA-256 04584900...) · Zils December 2026",
+    "rows": [
+      {
+        "model": "MOBIUS-1",
+        "setup": "1-pass zero-shot · 30B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.985,
+        "secondary": 3,
+        "runs": 1,
+        "latencyMs": 74,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Torchcast 31B",
+        "setup": "1-pass zero-shot · 31B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.98,
+        "secondary": 4,
+        "runs": 1,
+        "latencyMs": 55,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.98,
+        "secondary": 4,
+        "runs": 1,
+        "latencyMs": 80,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.98,
+        "secondary": 4,
+        "runs": 1,
+        "latencyMs": 182,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.98,
+        "secondary": 4,
+        "runs": 1,
+        "latencyMs": 191,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Zils Clarify",
+        "setup": "Shipped Clarify primitive · 4.5B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.97,
+        "secondary": 6,
+        "runs": 1,
+        "latencyMs": 48,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "setup": "Zero-shot · low reasoning (choice & verbal @0.80)",
+        "regime": "off-the-shelf",
+        "score": 0.96,
+        "secondary": 8,
+        "runs": 1,
+        "latencyMs": 3560,
+        "latencyEnv": "Hosted API"
+      },
+      {
+        "model": "Torchcast 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.945,
+        "secondary": 11,
+        "runs": 1,
+        "latencyMs": 12,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.935,
+        "secondary": 13,
+        "runs": 1,
+        "latencyMs": 34,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "d3-mini",
+        "setup": "1-pass zero-shot · 4.5B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.93,
+        "secondary": 14,
+        "runs": 1,
+        "latencyMs": 47,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "GLiClass v4 Edge",
+        "setup": "Zero-shot · 0.4B DeBERTa-v3 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.865,
+        "secondary": 27,
+        "runs": 1,
+        "latencyMs": 26,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "GLiNER2.5-Decide",
+        "setup": "Zero-shot · 0.49B DeBERTa-v3 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.85,
+        "secondary": 16,
+        "runs": 1,
+        "latencyMs": 23,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.825,
+        "secondary": 22,
+        "runs": 1,
+        "latencyMs": 15,
+        "latencyEnv": "H200 local"
       }
     ]
   },
