@@ -396,7 +396,8 @@ function Table({
   const colCount = hasLatency ? 7 : 6;
 
   return (
-    <table className={hasLatency ? `${s.table} ${s.tableWide}` : s.table}>
+    <div className={s.tableWrap}>
+      <table className={s.table}>
       <caption className="sr-only">
         {dataset.name} results, {dataset.scope}
       </caption>
@@ -437,7 +438,7 @@ function Table({
               <td>
                 <div className={s.setupCell}>
                   <span className={regimeClass(row.regime)}>{regimeLabel(row.regime)}</span>
-                  <span className={s.setupText}>{row.setup}</span>
+                  <span className={s.setupText} title={row.setup}>{row.setup}</span>
                 </div>
               </td>
               <td>
@@ -489,7 +490,7 @@ function Table({
                   <td>
                     <div className={s.setupCell}>
                       <span className={s.regimeRef}>Reference</span>
-                      <span className={s.setupText}>{row.setup}</span>
+                      <span className={s.setupText} title={row.setup}>{row.setup}</span>
                     </div>
                   </td>
                   <td>
@@ -512,7 +513,8 @@ function Table({
           </>
         )}
       </tbody>
-    </table>
+      </table>
+    </div>
   );
 }
 

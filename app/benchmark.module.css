@@ -519,13 +519,18 @@
 }
 
 /* Ledger table */
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 20px;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
-  font-size: 14.5px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -540,7 +545,9 @@
 .table td,
 .table th {
   text-align: right;
-  padding: 14px 16px;
+  padding: 10px 12px;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
 .table th {
@@ -557,37 +564,32 @@
 }
 
 .table thead th {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  padding-block: 11px;
+  padding-block: 10px;
 }
 
 .table tr:not(.refDivider) > :first-child {
   text-align: center;
   color: var(--muted);
-  width: 5%;
+  width: 1%;
+  padding-inline: 10px;
 }
 
-.table tr:not(.refDivider) > :nth-child(4) {
-  width: 30%;
+.table tr:not(.refDivider) > :nth-child(2) {
+  width: 1%;
 }
 
-.table tr:not(.refDivider) > :nth-child(5) {
-  width: 17%;
-}
-
-.tableWide tr:not(.refDivider) > :nth-child(4) {
-  width: 24%;
-}
-
-.tableWide tr:not(.refDivider) > :nth-child(5),
-.tableWide tr:not(.refDivider) > :nth-child(6) {
-  width: 14%;
+.table tr:not(.refDivider) > :nth-child(4),
+.table tr:not(.refDivider) > :nth-child(5),
+.table tr:not(.refDivider) > :nth-child(6),
+.table tr:not(.refDivider) > :nth-child(7) {
+  width: 1%;
 }
 
 .table tbody td {
   font-family: var(--mono);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink);
 }
 
@@ -599,20 +601,23 @@
 .modelName {
   font-weight: 600;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .setupCell {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 8px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  max-width: 100%;
 }
 
 .setupText {
   color: var(--slate);
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 400;
+  white-space: nowrap;
 }
 
 .regimeOff,
@@ -723,15 +728,16 @@
 }
 
 .score {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 14px;
+  gap: 10px;
 }
 
 .score div {
-  flex: 1;
-  height: 10px;
+  flex: 0 0 84px;
+  width: 84px;
+  height: 7px;
   background: var(--rule);
 }
 
@@ -747,10 +753,13 @@
 
 .scoreVal {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  min-width: 6.5ch;
-  line-height: 1.25;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 5.5ch;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .score b {
@@ -766,10 +775,12 @@
 
 .latencyCell {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .envLocal,
@@ -944,15 +955,23 @@
   .table tr:not(.refDivider) > :nth-child(3) {
     display: none;
   }
+  .table tr:not(.refDivider) > :nth-child(2) {
+    width: auto;
+    white-space: normal;
+  }
+  .modelName {
+    white-space: normal;
+  }
   .mobileSetup {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 5px 6px;
+    white-space: normal;
   }
   .table td,
   .table th {
-    padding: 12px 10px;
+    padding: 10px 8px;
   }
   .methods {
     grid-template-columns: 1fr;
