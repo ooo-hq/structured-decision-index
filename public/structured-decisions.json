@@ -15,6 +15,16 @@
     "source": "SDI Sealed Holdout v1 (sdi-sealed-v1, SHA-256 04584900...) · Zils December 2026",
     "rows": [
       {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B BF16",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0.0,
+        "runs": 1,
+        "latencyMs": 26,
+        "latencyEnv": "H200 local"
+      },
+      {
         "model": "Torchcast 31B",
         "setup": "1-pass zero-shot · 31B BF16",
         "regime": "off-the-shelf",
@@ -55,6 +65,16 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.995,
+        "secondary": 0.0,
+        "runs": 1,
+        "latencyMs": 40,
+        "latencyEnv": "H200 local"
+      },
+      {
         "model": "Torchcast 4B",
         "setup": "1-pass zero-shot · 4B BF16",
         "regime": "off-the-shelf",
@@ -82,6 +102,16 @@
         "secondary": 0.01,
         "runs": 1,
         "latencyMs": 184,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.995,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 199,
         "latencyEnv": "H200 local"
       },
       {
@@ -182,6 +212,16 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.9753,
+        "secondary": 0.0201,
+        "latencyMs": 101,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "MOBIUS-1",
         "setup": "1-pass zero-shot · 30B BF16",
         "regime": "off-the-shelf",
@@ -192,6 +232,16 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.9644,
+        "secondary": 0.0336,
+        "latencyMs": 65,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "Zils z3-weekly",
         "setup": "1-pass zero-shot · 27B soup (2026-w51)",
         "regime": "off-the-shelf",
@@ -200,6 +250,26 @@
         "runs": 1,
         "latencyMs": 180,
         "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Torchcast 4B",
+        "setup": "1-pass zero-shot · 4B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.9616,
+        "secondary": 0.0268,
+        "runs": 1,
+        "latencyMs": 24,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.9616,
+        "secondary": 0.0369,
+        "latencyMs": 37,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "d3-ultra",
@@ -222,14 +292,24 @@
         "latencyEnv": "H200 local"
       },
       {
-        "model": "Torchcast 4B",
-        "setup": "1-pass zero-shot · 4B BF16",
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
         "regime": "off-the-shelf",
-        "score": 0.9616,
-        "secondary": 0.0268,
-        "runs": 1,
-        "latencyMs": 24,
-        "latencyEnv": "H200 local"
+        "score": 0.9562,
+        "secondary": 0.047,
+        "latencyMs": 203,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.9534,
+        "secondary": 0.0537,
+        "latencyMs": 72,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "Jev 1.16.0",
@@ -252,6 +332,16 @@
         "latencyEnv": "Hosted API"
       },
       {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.7151,
+        "secondary": 0.302,
+        "latencyMs": 20,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "GLiClass v4 Edge",
         "setup": "Zero-shot · 0.4B DeBERTa · 2k ctx",
         "regime": "off-the-shelf",
@@ -270,36 +360,6 @@
         "runs": 1,
         "latencyMs": 33,
         "latencyEnv": "H200 local"
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.9753,
-        "secondary": 0.0201,
-        "latencyMs": 101,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.9616,
-        "secondary": 0.0369,
-        "latencyMs": 37,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "Vela3.1-fast",
-        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
-        "regime": "off-the-shelf",
-        "score": 0.7151,
-        "secondary": 0.302,
-        "latencyMs": 20,
-        "latencyEnv": "H200 local",
-        "runs": 1
       }
     ]
   },
@@ -339,13 +399,33 @@
         "latencyEnv": "H200 local"
       },
       {
-        "model": "Zils z3-weekly",
-        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
         "regime": "off-the-shelf",
-        "score": 0.8652,
-        "secondary": 0.1049,
+        "score": 0.8794,
+        "secondary": 0.0966,
+        "latencyMs": 92,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8723,
+        "secondary": 0.0986,
+        "latencyMs": 197,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Zils Approve",
+        "setup": "Shipped v2.1 primitive · 4.5B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8723,
+        "secondary": 0.1022,
         "runs": 1,
-        "latencyMs": 176,
+        "latencyMs": 48,
         "latencyEnv": "H200 local"
       },
       {
@@ -359,6 +439,26 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Zils z3-weekly",
+        "setup": "1-pass zero-shot · 27B soup (2026-w51)",
+        "regime": "off-the-shelf",
+        "score": 0.8652,
+        "secondary": 0.1049,
+        "runs": 1,
+        "latencyMs": 176,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.844,
+        "secondary": 0.1178,
+        "latencyMs": 34,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "Torchcast 4B",
         "setup": "1-pass zero-shot · 4B BF16",
         "regime": "off-the-shelf",
@@ -369,6 +469,26 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8298,
+        "secondary": 0.1294,
+        "latencyMs": 26,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8227,
+        "secondary": 0.1326,
+        "latencyMs": 43,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "d3-ultra",
         "setup": "1-pass zero-shot · 27B base",
         "regime": "off-the-shelf",
@@ -376,16 +496,6 @@
         "secondary": 0.1333,
         "runs": 1,
         "latencyMs": 171,
-        "latencyEnv": "H200 local"
-      },
-      {
-        "model": "Zils Approve",
-        "setup": "Shipped v2.1 primitive · 4.5B BF16",
-        "regime": "off-the-shelf",
-        "score": 0.8723,
-        "secondary": 0.1022,
-        "runs": 1,
-        "latencyMs": 48,
         "latencyEnv": "H200 local"
       },
       {
@@ -409,36 +519,6 @@
         "latencyEnv": "H200 local"
       },
       {
-        "model": "GLiNER2.5-Decide",
-        "setup": "Zero-shot · 0.49B DeBERTa · softmax",
-        "regime": "off-the-shelf",
-        "score": 0.539,
-        "secondary": 0.4434,
-        "runs": 1,
-        "latencyMs": 22,
-        "latencyEnv": "H200 local"
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.8794,
-        "secondary": 0.0966,
-        "latencyMs": 92,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.844,
-        "secondary": 0.1178,
-        "latencyMs": 34,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
         "model": "Vela3.1-fast",
         "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
         "regime": "off-the-shelf",
@@ -447,6 +527,16 @@
         "latencyMs": 15,
         "latencyEnv": "H200 local",
         "runs": 1
+      },
+      {
+        "model": "GLiNER2.5-Decide",
+        "setup": "Zero-shot · 0.49B DeBERTa · softmax",
+        "regime": "off-the-shelf",
+        "score": 0.539,
+        "secondary": 0.4434,
+        "runs": 1,
+        "latencyMs": 22,
+        "latencyEnv": "H200 local"
       }
     ]
   },
@@ -473,6 +563,16 @@
         "secondary": 0.01,
         "runs": 1,
         "latencyMs": 74,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.995,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 198,
         "latencyEnv": "H200 local"
       },
       {
@@ -533,6 +633,26 @@
         "secondary": 0.01,
         "runs": 1,
         "latencyMs": 18,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.975,
+        "secondary": 0.01,
+        "runs": 1,
+        "latencyMs": 64,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.975,
+        "secondary": 0.02,
+        "runs": 1,
+        "latencyMs": 61,
         "latencyEnv": "H200 local"
       },
       {
@@ -642,6 +762,15 @@
     "source": "NeurIPS 2025 MAST (mcemri/MAST-Data) · Zils December 2026",
     "rows": [
       {
+        "model": "Torchcast 4B",
+        "setup": "1-pass zero-shot · 4B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.6737,
+        "secondary": 39,
+        "runs": 1,
+        "latencyEnv": "H200 local"
+      },
+      {
         "model": "Zils Verify",
         "setup": "3-framework primitive",
         "regime": "off-the-shelf",
@@ -660,13 +789,13 @@
         "latencyEnv": "Hosted API"
       },
       {
-        "model": "Torchcast 4B",
-        "setup": "1-pass zero-shot · 4B BF16",
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
         "regime": "off-the-shelf",
-        "score": 0.6737,
-        "secondary": 39,
-        "runs": 1,
-        "latencyEnv": "H200 local"
+        "score": 0.6632,
+        "secondary": 40,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "d3-mini",
@@ -696,6 +825,42 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.6456,
+        "secondary": 164,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.6421,
+        "secondary": 86,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.6386,
+        "secondary": 247,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.6316,
+        "secondary": 69,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "MOBIUS-1",
         "setup": "1-pass zero-shot · 30B BF16",
         "regime": "off-the-shelf",
@@ -712,24 +877,6 @@
         "secondary": 196,
         "runs": 1,
         "latencyEnv": "H200 local"
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.6456,
-        "secondary": 164,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.6632,
-        "secondary": 40,
-        "latencyEnv": "H200 local",
-        "runs": 1
       },
       {
         "model": "Vela3.1-fast",
@@ -788,6 +935,26 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Zils d3-mini",
+        "setup": "Verify LoRA (shipped zils-verify) · 4.5B",
+        "regime": "task-trained",
+        "score": 0.8333,
+        "secondary": 0.1692,
+        "runs": 1,
+        "latencyMs": 49,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8333,
+        "secondary": 0.2154,
+        "latencyMs": 209,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "d3-ultra",
         "setup": "1-pass zero-shot · 27B base",
         "regime": "off-the-shelf",
@@ -798,14 +965,14 @@
         "latencyEnv": "H200 local"
       },
       {
-        "model": "Zils d3-mini",
-        "setup": "Verify LoRA (shipped zils-verify) · 4.5B",
-        "regime": "task-trained",
-        "score": 0.8333,
-        "secondary": 0.1692,
-        "runs": 1,
-        "latencyMs": 49,
-        "latencyEnv": "H200 local"
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.82,
+        "secondary": 0.2051,
+        "latencyMs": 38,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "Torchcast 4B",
@@ -818,6 +985,26 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.82,
+        "secondary": 0.2256,
+        "latencyMs": 40,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8167,
+        "secondary": 0.2359,
+        "latencyMs": 42,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "Torchcast 31B",
         "setup": "1-pass zero-shot · 31B Gemma-4 BF16",
         "regime": "off-the-shelf",
@@ -826,6 +1013,16 @@
         "runs": 1,
         "latencyMs": 123,
         "latencyEnv": "H200 local"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.81,
+        "secondary": 0.2462,
+        "latencyMs": 110,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "d3-mini",
@@ -838,6 +1035,16 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "LettuceDetect v2 mmBERT-base",
+        "setup": "Token span classifier · mmBERT-base",
+        "regime": "task-trained",
+        "score": 0.7833,
+        "secondary": 0.2462,
+        "latencyMs": 89,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "GLiClass v4 Edge",
         "setup": "Zero-shot · 0.4B DeBERTa · 2k ctx",
         "regime": "off-the-shelf",
@@ -846,6 +1053,26 @@
         "runs": 1,
         "latencyMs": 27,
         "latencyEnv": "H200 local"
+      },
+      {
+        "model": "LettuceDetect v2 Qwen-2B",
+        "setup": "Generative span JSON · 2B BF16 · vLLM",
+        "regime": "task-trained",
+        "score": 0.7567,
+        "secondary": 0.3026,
+        "latencyMs": 73,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.7467,
+        "secondary": 0.1897,
+        "latencyMs": 25,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "Jev 1.16.0",
@@ -876,56 +1103,6 @@
         "runs": 1,
         "latencyMs": 36,
         "latencyEnv": "H200 local"
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.81,
-        "secondary": 0.2462,
-        "latencyMs": 110,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.82,
-        "secondary": 0.2051,
-        "latencyMs": 38,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "Vela3.1-fast",
-        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
-        "regime": "off-the-shelf",
-        "score": 0.7467,
-        "secondary": 0.1897,
-        "latencyMs": 25,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "LettuceDetect v2 mmBERT-base",
-        "setup": "Token span classifier · mmBERT-base",
-        "regime": "task-trained",
-        "score": 0.7833,
-        "secondary": 0.2462,
-        "latencyMs": 89,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "LettuceDetect v2 Qwen-2B",
-        "setup": "Generative span JSON · 2B BF16 · vLLM",
-        "regime": "task-trained",
-        "score": 0.7567,
-        "secondary": 0.3026,
-        "latencyMs": 73,
-        "latencyEnv": "H200 local",
-        "runs": 1
       }
     ]
   },
@@ -1457,6 +1634,16 @@
     "source": "SDI Sealed Holdout v1 (sdi-sealed-v1, SHA-256 04584900...) · Zils December 2026",
     "rows": [
       {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.99,
+        "secondary": 2,
+        "runs": 1,
+        "latencyMs": 193,
+        "latencyEnv": "H200 local"
+      },
+      {
         "model": "MOBIUS-1",
         "setup": "1-pass zero-shot · 30B BF16 · 0.80 cutoff",
         "regime": "off-the-shelf",
@@ -1527,6 +1714,16 @@
         "latencyEnv": "Hosted API"
       },
       {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.95,
+        "secondary": 10,
+        "runs": 1,
+        "latencyMs": 36,
+        "latencyEnv": "H200 local"
+      },
+      {
         "model": "Torchcast 4B",
         "setup": "1-pass zero-shot · 4B BF16 · 0.80 cutoff",
         "regime": "off-the-shelf",
@@ -1544,6 +1741,16 @@
         "secondary": 13,
         "runs": 1,
         "latencyMs": 34,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.93,
+        "secondary": 14,
+        "runs": 1,
+        "latencyMs": 25,
         "latencyEnv": "H200 local"
       },
       {
@@ -1635,6 +1842,22 @@
         "runs": 1
       },
       {
+        "model": "SenseNova-Decision-4B",
+        "setup": "Zero-shot · 4.5B Qwen3.5 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.8111,
+        "secondary": 9,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "Zero-shot · 4B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.8111,
+        "secondary": 10,
+        "runs": 1
+      },
+      {
         "model": "d3-ultra",
         "setup": "Zero-shot · 27B base · 0.80 cutoff",
         "regime": "off-the-shelf",
@@ -1651,11 +1874,11 @@
         "runs": 1
       },
       {
-        "model": "Torchcast 31B",
-        "setup": "Zero-shot · 31B Gemma-4 · 0.80 cutoff",
+        "model": "Mammoth-1 27B",
+        "setup": "Zero-shot · 27B Qwen3.5 · 0.80 cutoff",
         "regime": "off-the-shelf",
-        "score": 0.7988,
-        "secondary": 8,
+        "score": 0.8019,
+        "secondary": 10,
         "runs": 1
       },
       {
@@ -1667,11 +1890,43 @@
         "runs": 1
       },
       {
+        "model": "Torchcast 31B",
+        "setup": "Zero-shot · 31B Gemma-4 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.7988,
+        "secondary": 8,
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "Zero-shot · 27B Qwen3.8 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.7988,
+        "secondary": 9,
+        "runs": 1
+      },
+      {
         "model": "d3-mini",
         "setup": "Zero-shot · 0.80 cutoff",
         "regime": "off-the-shelf",
         "score": 0.7895,
         "secondary": 12,
+        "runs": 1
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "Zero-shot · 8.5B Ministral-3 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.7895,
+        "secondary": 16,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.7771,
+        "secondary": 14,
         "runs": 1
       },
       {
@@ -1696,30 +1951,6 @@
         "regime": "off-the-shelf",
         "score": 0.6533,
         "secondary": 2,
-        "runs": 1
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "Zero-shot · 27B Qwen3.8 · 0.80 cutoff",
-        "regime": "off-the-shelf",
-        "score": 0.7988,
-        "secondary": 9,
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "Zero-shot · 4B BF16 · 0.80 cutoff",
-        "regime": "off-the-shelf",
-        "score": 0.8111,
-        "secondary": 10,
-        "runs": 1
-      },
-      {
-        "model": "Vela3.1-fast",
-        "setup": "Zero-shot · 0.38B UltraBERT · 0.80 cutoff",
-        "regime": "off-the-shelf",
-        "score": 0.7771,
-        "secondary": 14,
         "runs": 1
       }
     ]
@@ -1779,6 +2010,38 @@
         "runs": 1
       },
       {
+        "model": "pplx-decider-v1.3",
+        "setup": "Zero-shot · 27B Qwen3.8 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0,
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "Zero-shot · 4.5B Qwen3.5 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0,
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "Zero-shot · 27B Qwen3.5 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0,
+        "runs": 1
+      },
+      {
         "model": "Zils d3-mini",
         "setup": "Clarify LoRA · 0.80 cutoff",
         "regime": "task-trained",
@@ -1787,11 +2050,27 @@
         "runs": 1
       },
       {
+        "model": "T-Decision-1 4B",
+        "setup": "Zero-shot · 4B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.9833,
+        "secondary": 2,
+        "runs": 1
+      },
+      {
         "model": "d3-mini",
         "setup": "Zero-shot · 0.80 cutoff",
         "regime": "off-the-shelf",
         "score": 0.9667,
         "secondary": 4,
+        "runs": 1
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "Zero-shot · 8.5B Ministral-3 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.9583,
+        "secondary": 5,
         "runs": 1
       },
       {
@@ -1833,30 +2112,6 @@
         "score": 0.55,
         "secondary": 54,
         "runs": 1
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "Zero-shot · 27B Qwen3.8 · 0.80 cutoff",
-        "regime": "off-the-shelf",
-        "score": 1.0,
-        "secondary": 0,
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "Zero-shot · 4B BF16 · 0.80 cutoff",
-        "regime": "off-the-shelf",
-        "score": 0.9833,
-        "secondary": 2,
-        "runs": 1
-      },
-      {
-        "model": "Vela3.1-fast",
-        "setup": "Zero-shot · 0.38B UltraBERT · 0.80 cutoff",
-        "regime": "off-the-shelf",
-        "score": 1.0,
-        "secondary": 0,
-        "runs": 1
       }
     ]
   },
@@ -1882,6 +2137,24 @@
         "secondary": 6780,
         "runs": 1,
         "latencyEnv": "Hosted API"
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.2759,
+        "secondary": 446,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.2759,
+        "secondary": 507,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "Zils z3-weekly",
@@ -1911,13 +2184,22 @@
         "latencyEnv": "H200 local"
       },
       {
-        "model": "Torchcast 31B",
-        "setup": "1-pass zero-shot · 31B Gemma-4 BF16",
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.2241,
+        "secondary": 199,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
         "regime": "off-the-shelf",
         "score": 0.2069,
-        "secondary": 1971,
-        "runs": 1,
-        "latencyEnv": "H200 local"
+        "secondary": 117,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "Torchcast 4B",
@@ -1925,6 +2207,24 @@
         "regime": "off-the-shelf",
         "score": 0.2069,
         "secondary": 351,
+        "runs": 1,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.2069,
+        "secondary": 489,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Torchcast 31B",
+        "setup": "1-pass zero-shot · 31B Gemma-4 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.2069,
+        "secondary": 1971,
         "runs": 1,
         "latencyEnv": "H200 local"
       },
@@ -1954,24 +2254,6 @@
         "runs": 1
       },
       {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.2069,
-        "secondary": 489,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.2759,
-        "secondary": 446,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
         "model": "Vela3.1-fast",
         "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
         "regime": "off-the-shelf",
@@ -1997,20 +2279,20 @@
     "source": "ICML 2025 Who&When (Kevin355/Who_and_When) · Zils December 2026 zero-shot study",
     "rows": [
       {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.3276,
+        "secondary": 489,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "Zils z3-weekly",
         "setup": "1-pass zero-shot · 27B soup (2026-w51)",
         "regime": "off-the-shelf",
         "score": 0.3276,
         "secondary": 569,
-        "runs": 1,
-        "latencyEnv": "H200 local"
-      },
-      {
-        "model": "d3-ultra",
-        "setup": "1-pass zero-shot · 27B base",
-        "regime": "off-the-shelf",
-        "score": 0.3103,
-        "secondary": 1068,
         "runs": 1,
         "latencyEnv": "H200 local"
       },
@@ -2024,11 +2306,47 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.3103,
+        "secondary": 1068,
+        "runs": 1,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.2759,
+        "secondary": 474,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.2759,
+        "secondary": 743,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "d3-mini",
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
         "score": 0.2586,
         "secondary": 124,
+        "runs": 1,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Torchcast 4B",
+        "setup": "1-pass zero-shot · 4B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.2586,
+        "secondary": 361,
         "runs": 1,
         "latencyEnv": "H200 local"
       },
@@ -2042,13 +2360,22 @@
         "latencyEnv": "Hosted API"
       },
       {
-        "model": "Torchcast 4B",
-        "setup": "1-pass zero-shot · 4B BF16",
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
         "regime": "off-the-shelf",
-        "score": 0.2586,
-        "secondary": 361,
-        "runs": 1,
-        "latencyEnv": "H200 local"
+        "score": 0.2414,
+        "secondary": 199,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.2241,
+        "secondary": 171,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "Torchcast 31B",
@@ -2073,24 +2400,6 @@
         "regime": "reference",
         "score": 0.0416,
         "secondary": null,
-        "runs": 1
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.3276,
-        "secondary": 489,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.2759,
-        "secondary": 474,
-        "latencyEnv": "H200 local",
         "runs": 1
       },
       {
@@ -2128,6 +2437,15 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.4683,
+        "secondary": 235,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "GPT-6.3 Astra",
         "setup": "Zero-shot · low reasoning",
         "regime": "off-the-shelf",
@@ -2135,6 +2453,24 @@
         "secondary": 4881,
         "runs": 1,
         "latencyEnv": "Hosted API"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.4603,
+        "secondary": 160,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.4524,
+        "secondary": 59,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "Zils z3-weekly",
@@ -2173,6 +2509,24 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.3968,
+        "secondary": 70,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.381,
+        "secondary": 54,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "d3-mini",
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
@@ -2190,38 +2544,20 @@
         "runs": 1
       },
       {
-        "model": "Random step",
-        "setup": "Uniform 1/N",
-        "regime": "reference",
-        "score": 0.1197,
-        "secondary": null,
-        "runs": 1
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.4603,
-        "secondary": 160,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.381,
-        "secondary": 54,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
         "model": "Vela3.1-fast",
         "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
         "regime": "off-the-shelf",
         "score": 0.246,
         "secondary": 36,
         "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Random step",
+        "setup": "Uniform 1/N",
+        "regime": "reference",
+        "score": 0.1197,
+        "secondary": null,
         "runs": 1
       }
     ]
@@ -2268,6 +2604,15 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.4444,
+        "secondary": 237,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "GPT-6.3 Astra",
         "setup": "Zero-shot · low reasoning",
         "regime": "off-the-shelf",
@@ -2275,49 +2620,6 @@
         "secondary": 5125,
         "runs": 1,
         "latencyEnv": "Hosted API"
-      },
-      {
-        "model": "d3-ultra",
-        "setup": "1-pass zero-shot · 27B base",
-        "regime": "off-the-shelf",
-        "score": 0.4127,
-        "secondary": 226,
-        "runs": 1,
-        "latencyEnv": "H200 local"
-      },
-      {
-        "model": "Torchcast 4B",
-        "setup": "1-pass zero-shot · 4B BF16",
-        "regime": "off-the-shelf",
-        "score": 0.3889,
-        "secondary": 40,
-        "runs": 1,
-        "latencyEnv": "H200 local"
-      },
-      {
-        "model": "d3-mini",
-        "setup": "1-pass zero-shot",
-        "regime": "off-the-shelf",
-        "score": 0.2937,
-        "secondary": 52,
-        "runs": 1,
-        "latencyEnv": "H200 local"
-      },
-      {
-        "model": "Majority step",
-        "setup": "Always s1",
-        "regime": "reference",
-        "score": 0.2698,
-        "secondary": null,
-        "runs": 1
-      },
-      {
-        "model": "Random step",
-        "setup": "Uniform 1/N",
-        "regime": "reference",
-        "score": 0.1197,
-        "secondary": null,
-        "runs": 1
       },
       {
         "model": "pplx-decider-v1.3",
@@ -2338,12 +2640,73 @@
         "runs": 1
       },
       {
+        "model": "d3-ultra",
+        "setup": "1-pass zero-shot · 27B base",
+        "regime": "off-the-shelf",
+        "score": 0.4127,
+        "secondary": 226,
+        "runs": 1,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.4048,
+        "secondary": 62,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Torchcast 4B",
+        "setup": "1-pass zero-shot · 4B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.3889,
+        "secondary": 40,
+        "runs": 1,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.3889,
+        "secondary": 75,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "setup": "1-pass zero-shot",
+        "regime": "off-the-shelf",
+        "score": 0.2937,
+        "secondary": 52,
+        "runs": 1,
+        "latencyEnv": "H200 local"
+      },
+      {
         "model": "Vela3.1-fast",
         "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
         "regime": "off-the-shelf",
         "score": 0.2778,
         "secondary": 37,
         "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Majority step",
+        "setup": "Always s1",
+        "regime": "reference",
+        "score": 0.2698,
+        "secondary": null,
+        "runs": 1
+      },
+      {
+        "model": "Random step",
+        "setup": "Uniform 1/N",
+        "regime": "reference",
+        "score": 0.1197,
+        "secondary": null,
         "runs": 1
       }
     ]
@@ -2711,6 +3074,14 @@
     "source": "Zils classifier comparison · full label budget",
     "rows": [
       {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.941,
+        "secondary": 0.0908,
+        "runs": 1
+      },
+      {
         "model": "MOBIUS-1",
         "setup": "1-pass zero-shot · 30B BF16",
         "regime": "off-the-shelf",
@@ -2727,11 +3098,43 @@
         "runs": 3
       },
       {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.939,
+        "secondary": 0.0941,
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.939,
+        "secondary": 0.0941,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.929,
+        "secondary": 0.114,
+        "runs": 1
+      },
+      {
         "model": "d3-mini",
         "setup": "Zero-shot base",
         "regime": "off-the-shelf",
         "score": 0.92,
         "secondary": 0.1278,
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.913,
+        "secondary": 0.134,
         "runs": 1
       },
       {
@@ -2741,6 +3144,14 @@
         "score": 0.907,
         "secondary": 0.1395,
         "runs": 3
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.905,
+        "secondary": 0.1587,
+        "runs": 1
       },
       {
         "model": "GLiClass v4 Edge",
@@ -2789,30 +3200,6 @@
         "score": 0.698,
         "secondary": 0.4743,
         "runs": 1
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.913,
-        "secondary": 0.134,
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.939,
-        "secondary": 0.0941,
-        "runs": 1
-      },
-      {
-        "model": "Vela3.1-fast",
-        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
-        "regime": "off-the-shelf",
-        "score": 0.929,
-        "secondary": 0.114,
-        "runs": 1
       }
     ]
   },
@@ -2847,6 +3234,14 @@
         "runs": 3
       },
       {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.783,
+        "secondary": 0.3503,
+        "runs": 1
+      },
+      {
         "model": "Torchcast 31B",
         "setup": "1-pass zero-shot · 31B Gemma-4 BF16",
         "regime": "off-the-shelf",
@@ -2871,11 +3266,43 @@
         "runs": 3
       },
       {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.736,
+        "secondary": 0.3876,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.732,
+        "secondary": 0.3859,
+        "runs": 1
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.718,
+        "secondary": 0.4198,
+        "runs": 1
+      },
+      {
         "model": "TF-IDF + Logistic",
         "setup": "Trained",
         "regime": "task-trained",
         "score": 0.687,
         "secondary": 0.4385,
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.639,
+        "secondary": 0.5479,
         "runs": 1
       },
       {
@@ -2911,22 +3338,6 @@
         "runs": 1
       },
       {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.783,
-        "secondary": 0.3503,
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.732,
-        "secondary": 0.3859,
-        "runs": 1
-      },
-      {
         "model": "Vela3.1-fast",
         "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
         "regime": "off-the-shelf",
@@ -2959,6 +3370,30 @@
         "runs": 3
       },
       {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.941,
+        "secondary": 0.0952,
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.94,
+        "secondary": 0.0819,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.931,
+        "secondary": 0.1028,
+        "runs": 1
+      },
+      {
         "model": "d3-mini",
         "setup": "Zero-shot base",
         "regime": "off-the-shelf",
@@ -2981,6 +3416,22 @@
         "score": 0.928,
         "secondary": 0.1107,
         "runs": 3
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.927,
+        "secondary": 0.1081,
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.927,
+        "secondary": 0.1084,
+        "runs": 1
       },
       {
         "model": "TF-IDF + Logistic",
@@ -3007,6 +3458,14 @@
         "runs": 1
       },
       {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.903,
+        "secondary": 0.1406,
+        "runs": 1
+      },
+      {
         "model": "Torchcast 31B",
         "setup": "1-pass zero-shot · 31B Gemma-4 BF16",
         "regime": "off-the-shelf",
@@ -3029,30 +3488,6 @@
         "score": 0.469,
         "secondary": 0.5579,
         "runs": 1
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.94,
-        "secondary": 0.0819,
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.927,
-        "secondary": 0.1081,
-        "runs": 1
-      },
-      {
-        "model": "Vela3.1-fast",
-        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
-        "regime": "off-the-shelf",
-        "score": 0.931,
-        "secondary": 0.1028,
-        "runs": 1
       }
     ]
   },
@@ -3071,6 +3506,14 @@
     "source": "Zils classifier comparison · full label budget",
     "rows": [
       {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0.0004,
+        "runs": 1
+      },
+      {
         "model": "Zils d3-mini",
         "setup": "Trained LoRA",
         "regime": "task-trained",
@@ -3084,6 +3527,38 @@
         "regime": "off-the-shelf",
         "score": 0.996,
         "secondary": 0.0047,
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.996,
+        "secondary": 0.0087,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.995,
+        "secondary": 0.0083,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.993,
+        "secondary": 0.0092,
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.992,
+        "secondary": 0.0107,
         "runs": 1
       },
       {
@@ -3143,35 +3618,19 @@
         "runs": 1
       },
       {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.969,
+        "secondary": 0.0474,
+        "runs": 1
+      },
+      {
         "model": "GLiNER2.5-Decide",
         "setup": "Zero-shot · 0.49B DeBERTa · softmax",
         "regime": "off-the-shelf",
         "score": 0.892,
         "secondary": 0.3226,
-        "runs": 1
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 1.0,
-        "secondary": 0.0004,
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.993,
-        "secondary": 0.0092,
-        "runs": 1
-      },
-      {
-        "model": "Vela3.1-fast",
-        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
-        "regime": "off-the-shelf",
-        "score": 0.995,
-        "secondary": 0.0083,
         "runs": 1
       }
     ]
@@ -3215,14 +3674,6 @@
         "runs": 3
       },
       {
-        "model": "d3-mini",
-        "setup": "Zero-shot base",
-        "regime": "off-the-shelf",
-        "score": 0.905,
-        "secondary": 0.1714,
-        "runs": 1
-      },
-      {
         "model": "Torchcast 4B",
         "setup": "1-pass zero-shot · 4B BF16",
         "regime": "off-the-shelf",
@@ -3231,11 +3682,11 @@
         "runs": 1
       },
       {
-        "model": "MOBIUS-1",
-        "setup": "1-pass zero-shot · 30B BF16",
+        "model": "d3-mini",
+        "setup": "Zero-shot base",
         "regime": "off-the-shelf",
-        "score": 0.897,
-        "secondary": 0.1803,
+        "score": 0.905,
+        "secondary": 0.1714,
         "runs": 1
       },
       {
@@ -3247,27 +3698,11 @@
         "runs": 1
       },
       {
-        "model": "TF-IDF + Logistic",
-        "setup": "Trained",
-        "regime": "task-trained",
-        "score": 0.836,
-        "secondary": 0.2075,
-        "runs": 1
-      },
-      {
-        "model": "GLiClass v4 Edge",
-        "setup": "Zero-shot · 0.4B DeBERTa · 2k ctx",
+        "model": "MOBIUS-1",
+        "setup": "1-pass zero-shot · 30B BF16",
         "regime": "off-the-shelf",
-        "score": 0.819,
-        "secondary": 0.2841,
-        "runs": 1
-      },
-      {
-        "model": "GLiNER2.5-Decide",
-        "setup": "Zero-shot · 0.49B DeBERTa · softmax",
-        "regime": "off-the-shelf",
-        "score": 0.595,
-        "secondary": 0.479,
+        "score": 0.897,
+        "secondary": 0.1803,
         "runs": 1
       },
       {
@@ -3293,6 +3728,54 @@
         "score": 0.862,
         "secondary": 0.1974,
         "runs": 1
+      },
+      {
+        "model": "TF-IDF + Logistic",
+        "setup": "Trained",
+        "regime": "task-trained",
+        "score": 0.836,
+        "secondary": 0.2075,
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.836,
+        "secondary": 0.27,
+        "runs": 1
+      },
+      {
+        "model": "GLiClass v4 Edge",
+        "setup": "Zero-shot · 0.4B DeBERTa · 2k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.819,
+        "secondary": 0.2841,
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.69,
+        "secondary": 0.4172,
+        "runs": 1
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.638,
+        "secondary": 0.5907,
+        "runs": 1
+      },
+      {
+        "model": "GLiNER2.5-Decide",
+        "setup": "Zero-shot · 0.49B DeBERTa · softmax",
+        "regime": "off-the-shelf",
+        "score": 0.595,
+        "secondary": 0.479,
+        "runs": 1
       }
     ]
   },
@@ -3311,22 +3794,6 @@
     "source": "Zils classifier comparison · full label budget",
     "rows": [
       {
-        "model": "Zils d3-mini",
-        "setup": "Trained LoRA",
-        "regime": "task-trained",
-        "score": 0.804,
-        "secondary": 0.3108,
-        "runs": 3
-      },
-      {
-        "model": "d3-mini",
-        "setup": "Zero-shot base",
-        "regime": "off-the-shelf",
-        "score": 0.804,
-        "secondary": 0.3334,
-        "runs": 1
-      },
-      {
         "model": "Claude Opus 5.5",
         "setup": "20 examples",
         "regime": "off-the-shelf",
@@ -3343,11 +3810,27 @@
         "runs": 1
       },
       {
-        "model": "Torchcast 31B",
-        "setup": "1-pass zero-shot · 31B Gemma-4 BF16",
+        "model": "Zils d3-mini",
+        "setup": "Trained LoRA",
+        "regime": "task-trained",
+        "score": 0.804,
+        "secondary": 0.3108,
+        "runs": 3
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
         "regime": "off-the-shelf",
         "score": 0.804,
-        "secondary": 0.3481,
+        "secondary": 0.3202,
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.804,
+        "secondary": 0.327,
         "runs": 1
       },
       {
@@ -3356,6 +3839,30 @@
         "regime": "off-the-shelf",
         "score": 0.804,
         "secondary": 0.3323,
+        "runs": 1
+      },
+      {
+        "model": "d3-mini",
+        "setup": "Zero-shot base",
+        "regime": "off-the-shelf",
+        "score": 0.804,
+        "secondary": 0.3334,
+        "runs": 1
+      },
+      {
+        "model": "Torchcast 31B",
+        "setup": "1-pass zero-shot · 31B Gemma-4 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.804,
+        "secondary": 0.3481,
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.804,
+        "secondary": 0.3918,
         "runs": 1
       },
       {
@@ -3399,11 +3906,11 @@
         "runs": 1
       },
       {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
         "regime": "off-the-shelf",
-        "score": 0.804,
-        "secondary": 0.3202,
+        "score": 0.225,
+        "secondary": 0.832,
         "runs": 1
       },
       {
@@ -3576,11 +4083,51 @@
         "runs": 1
       },
       {
+        "model": "pplx-decider-v1.3",
+        "setup": "Zero-shot 4 Noul · 27B · calibrated cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.855,
+        "secondary": 2,
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "Zero-shot 4 Noul · 27B · calibrated cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.83,
+        "secondary": 3,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "Zero-shot 4 Noul · 4B · calibrated cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.8225,
+        "secondary": 4,
+        "runs": 1
+      },
+      {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "Zero-shot 4 Noul · 8.5B · calibrated cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.81,
+        "secondary": 5,
+        "runs": 1
+      },
+      {
         "model": "d3-mini",
         "setup": "Zero-shot 4 Noul · calibrated cutoff",
         "regime": "off-the-shelf",
         "score": 0.7925,
         "secondary": 2,
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "Zero-shot 4 Noul · 4.5B · calibrated cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.7875,
+        "secondary": 4,
         "runs": 1
       },
       {
@@ -3608,14 +4155,6 @@
         "runs": 1
       },
       {
-        "model": "GLiClass v4 Edge",
-        "setup": "Zero-shot 4 Noul · 0.4B · calibrated cutoff",
-        "regime": "off-the-shelf",
-        "score": 0.3675,
-        "secondary": 27,
-        "runs": 1
-      },
-      {
         "model": "BM25",
         "setup": "Lexical · calibrated cutoff",
         "regime": "reference",
@@ -3624,27 +4163,19 @@
         "runs": 1
       },
       {
-        "model": "pplx-decider-v1.3",
-        "setup": "Zero-shot 4 Noul · 27B · calibrated cutoff",
-        "regime": "off-the-shelf",
-        "score": 0.855,
-        "secondary": 2,
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "Zero-shot 4 Noul · 4B · calibrated cutoff",
-        "regime": "off-the-shelf",
-        "score": 0.8225,
-        "secondary": 4,
-        "runs": 1
-      },
-      {
         "model": "Vela3.1-fast",
         "setup": "Zero-shot 4 Noul · 0.38B · calibrated cutoff",
         "regime": "off-the-shelf",
         "score": 0.3675,
         "secondary": 4,
+        "runs": 1
+      },
+      {
+        "model": "GLiClass v4 Edge",
+        "setup": "Zero-shot 4 Noul · 0.4B · calibrated cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.3675,
+        "secondary": 27,
         "runs": 1
       }
     ]
@@ -3675,6 +4206,16 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.973,
+        "secondary": 0.0541,
+        "latencyMs": 198,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "Torchcast 4B",
         "setup": "1-pass zero-shot · 4B BF16",
         "regime": "off-the-shelf",
@@ -3695,6 +4236,16 @@
         "latencyEnv": "B300 local"
       },
       {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.9189,
+        "secondary": 0.1254,
+        "latencyMs": 96,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "MOBIUS-1",
         "setup": "1-pass zero-shot · 30B BF16",
         "regime": "off-the-shelf",
@@ -3705,6 +4256,36 @@
         "latencyEnv": "H200 local"
       },
       {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.9189,
+        "secondary": 0.1329,
+        "latencyMs": 38,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.8378,
+        "secondary": 0.2464,
+        "latencyMs": 34,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8378,
+        "secondary": 0.2707,
+        "latencyMs": 48,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "GLiClass v4 Edge",
         "setup": "Zero-shot · 0.4B DeBERTa · 2k ctx",
         "regime": "off-the-shelf",
@@ -3713,6 +4294,16 @@
         "runs": 1,
         "latencyMs": 27,
         "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.6216,
+        "secondary": 0.4624,
+        "latencyMs": 15,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "GLiNER2.5-Decide",
@@ -3731,36 +4322,6 @@
         "score": 0.5,
         "secondary": 0.5,
         "latencyMs": null,
-        "runs": 1
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.9189,
-        "secondary": 0.1254,
-        "latencyMs": 96,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.8378,
-        "secondary": 0.2464,
-        "latencyMs": 34,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "Vela3.1-fast",
-        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
-        "regime": "off-the-shelf",
-        "score": 0.6216,
-        "secondary": 0.4624,
-        "latencyMs": 15,
-        "latencyEnv": "H200 local",
         "runs": 1
       }
     ]
@@ -3791,6 +4352,26 @@
         "latencyEnv": "B300 local"
       },
       {
+        "model": "Nemotron 3.5 Decision 8B",
+        "setup": "1-pass zero-shot · 8.5B Ministral-3 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8889,
+        "secondary": 0.1402,
+        "latencyMs": 67,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Mammoth-1 27B",
+        "setup": "1-pass zero-shot · 27B Qwen3.5 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8889,
+        "secondary": 0.1431,
+        "latencyMs": 200,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
         "model": "MOBIUS-1",
         "setup": "1-pass zero-shot · 30B BF16",
         "regime": "off-the-shelf",
@@ -3798,6 +4379,36 @@
         "secondary": 0.1513,
         "latencyMs": 140,
         "runs": 1,
+        "latencyEnv": "H200 local"
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.8333,
+        "secondary": 0.159,
+        "latencyMs": 34,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8333,
+        "secondary": 0.1628,
+        "latencyMs": 94,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Torchcast 4B",
+        "setup": "1-pass zero-shot · 4B BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8333,
+        "secondary": 0.1689,
+        "runs": 1,
+        "latencyMs": 11,
         "latencyEnv": "H200 local"
       },
       {
@@ -3811,14 +4422,24 @@
         "latencyEnv": "H200 local"
       },
       {
-        "model": "Torchcast 4B",
-        "setup": "1-pass zero-shot · 4B BF16",
+        "model": "SenseNova-Decision-4B",
+        "setup": "1-pass zero-shot · 4.5B Qwen3.5 BF16",
         "regime": "off-the-shelf",
         "score": 0.8333,
-        "secondary": 0.1689,
-        "runs": 1,
-        "latencyMs": 11,
-        "latencyEnv": "H200 local"
+        "secondary": 0.1951,
+        "latencyMs": 85,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot Choice · 0.38B UltraBERT",
+        "regime": "off-the-shelf",
+        "score": 0.7778,
+        "secondary": 0.1828,
+        "latencyMs": 15,
+        "latencyEnv": "H200 local",
+        "runs": 1
       },
       {
         "model": "GLiNER2.5-Decide",
@@ -3847,36 +4468,6 @@
         "score": 0.2472,
         "secondary": 0.8611,
         "latencyMs": null,
-        "runs": 1
-      },
-      {
-        "model": "pplx-decider-v1.3",
-        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
-        "regime": "off-the-shelf",
-        "score": 0.8333,
-        "secondary": 0.1628,
-        "latencyMs": 94,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "T-Decision-1 4B",
-        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
-        "regime": "off-the-shelf",
-        "score": 0.8333,
-        "secondary": 0.159,
-        "latencyMs": 34,
-        "latencyEnv": "H200 local",
-        "runs": 1
-      },
-      {
-        "model": "Vela3.1-fast",
-        "setup": "Zero-shot Choice · 0.38B UltraBERT",
-        "regime": "off-the-shelf",
-        "score": 0.7778,
-        "secondary": 0.1828,
-        "latencyMs": 15,
-        "latencyEnv": "H200 local",
         "runs": 1
       }
     ]
