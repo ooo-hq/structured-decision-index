@@ -24,7 +24,6 @@ export function BenchmarkFrame({
     { id: 'leaderboard', label: 'Leaderboard', href: '/', current: current === 'leaderboard' },
     { id: 'comparison', label: 'Comparisons', href: '/comparison', current: current === 'comparison' },
     { id: 'stress', label: 'Stress test', href: '/stress', current: current === 'stress' },
-    { id: 'supersession', label: 'Supersession', href: '/supersession', current: current === 'supersession' },
     { id: 'methods', label: 'Methodology', href: current === 'leaderboard' ? '#methods' : '/#methods' },
   ];
 
