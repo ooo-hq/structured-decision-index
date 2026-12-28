@@ -4,7 +4,7 @@ import { Results } from './results';
 import s from './benchmark.module.css';
 
 export const metadata: Metadata = {
-  title: 'Structured Decision Index · Zils',
+  title: 'Structured Decision Index',
   description: 'Compare model accuracy, probability quality and localization across structured decision tasks.',
   alternates: { canonical: 'https://benchmark.zils.ai' },
 };
@@ -34,7 +34,7 @@ function Surface() {
 
 export default function BenchmarkPage() {
   return (
-    <BenchmarkFrame download="/structured-decisions.json">
+    <BenchmarkFrame download="/structured-decisions.json" current="leaderboard">
       <section className={s.hero}>
         <div className={s.heroCopy}>
           <h1>Structured Decision Index</h1>
@@ -42,10 +42,9 @@ export default function BenchmarkPage() {
             Can fast, calibrated decision models handle agent control decisions out of the box—or after compiling from your labels? Compare measured runs on matched cases, one dataset at a time.
           </p>
           <div className={s.anchorBar}>
-            <a className={s.anchorLink} href="/comparison">Paired comparisons</a>
-            <a className={s.anchorLink} href="/stress">Stress test</a>
-            <a className={s.anchorLink} href="/supersession">Supersession playground</a>
-            <a className={s.anchorLink} href="#methods">Methodology</a>
+            <a className={s.anchorLink} href="https://github.com/ooo-hq/structured-decision-index/blob/main/docs/sealed-v1.md">Sealed Holdout v1</a>
+            <a className={s.anchorLink} href="https://github.com/ooo-hq/structured-decision-index/tree/main/harness">Eval harness (sdi-harness)</a>
+            <a className={s.anchorLink} href="https://github.com/ooo-hq/structured-decision-index/blob/main/CONTRIBUTING.md">Submit a model</a>
           </div>
         </div>
         <div className={s.heroVisual}>

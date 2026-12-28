@@ -36,7 +36,7 @@ function Table({ title, columns, rows }: {
 export default function Comparison() {
   const route = choice.fallback;
   return (
-    <BenchmarkFrame download="/paired-decisions.json">
+    <BenchmarkFrame download="/paired-decisions.json" current="comparison">
       <article className={s.report}>
         <a href="/"><ArrowLeft size={16} /> Structured Decision Index</a>
         <h1>Paired comparisons</h1>
