@@ -627,3 +627,63 @@ test('Wave A open-weight models (Torchcast 4B/31B, GLiClass v4 Edge, GLiNER2.5-D
   // GLiNER2-large v1 (CrossNER-AI Span)
   checkRow('crossner-ai', 'GLiNER2-large v1', { score: 0.509, secondary: 0.579, latencyMs: 25, latencyEnv: 'H200 local' });
 });
+
+test('Wave B open-weight models (pplx-decider-v1.3, T-Decision-1 4B, Vela3.1-fast, Vela3-flash, LettuceDetect v2) match verified H200 values', () => {
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+
+  const countModel = (model) =>
+    data.reduce((n, d) => n + d.rows.filter(r => r.model === model).length, 0);
+
+  assert.equal(countModel('pplx-decider-v1.3'), 19);
+  assert.equal(countModel('T-Decision-1 4B'), 19);
+  assert.equal(countModel('Vela3.1-fast'), 20);
+  assert.equal(countModel('Vela3-flash'), 1);
+  assert.equal(countModel('LettuceDetect v2 mmBERT-base'), 1);
+  assert.equal(countModel('LettuceDetect v2 Qwen-2B'), 1);
+
+  const checkRow = (tableId, model, expected, regime = 'off-the-shelf') => {
+    const row = byId[tableId].rows.find(r => r.model === model);
+    assert.ok(row, `Missing ${model} in ${tableId}`);
+    assert.equal(row.regime, regime);
+    assert.equal(row.score, expected.score);
+    if ('secondary' in expected) assert.equal(row.secondary, expected.secondary);
+    if ('latencyMs' in expected) assert.equal(row.latencyMs, expected.latencyMs);
+    if ('latencyEnv' in expected) assert.equal(row.latencyEnv, expected.latencyEnv);
+  };
+
+  // Perplexity pplx-decider-v1.3 (27B Qwen3.8 BF16)
+  checkRow('toolsafe-ts-bench', 'pplx-decider-v1.3', { score: 0.9753, secondary: 0.0201, latencyMs: 101, latencyEnv: 'H200 local' });
+  checkRow('rogue-coding-agent', 'pplx-decider-v1.3', { score: 0.8794, secondary: 0.0966, latencyMs: 92, latencyEnv: 'H200 local' });
+  checkRow('ragtruth-claim-grounding', 'pplx-decider-v1.3', { score: 0.81, secondary: 0.2462, latencyMs: 110, latencyEnv: 'H200 local' });
+  checkRow('mast-3-3-execution', 'pplx-decider-v1.3', { score: 0.6456, secondary: 164, latencyEnv: 'H200 local' });
+  checkRow('whowhen-hand-crafted-with-gt', 'pplx-decider-v1.3', { score: 0.3276, secondary: 489, latencyEnv: 'H200 local' });
+  checkRow('abcd', 'pplx-decider-v1.3', { score: 0.783, secondary: 0.3503 });
+  checkRow('civil-comments', 'pplx-decider-v1.3', { score: 0.94, secondary: 0.0819 });
+  checkRow('sms-spam', 'pplx-decider-v1.3', { score: 1, secondary: 0.0004 });
+  checkRow('banking77', 'pplx-decider-v1.3', { score: 0.913, secondary: 0.134 });
+  checkRow('skill-selection-noul', 'pplx-decider-v1.3', { score: 0.855, secondary: 2 });
+
+  // T-Decision-1 4B (Qwen3.5-4B BF16, vLLM 0.34.0)
+  checkRow('banking77', 'T-Decision-1 4B', { score: 0.939, secondary: 0.0941 });
+  checkRow('civil-comments', 'T-Decision-1 4B', { score: 0.927, secondary: 0.1081 });
+  checkRow('sms-spam', 'T-Decision-1 4B', { score: 0.993, secondary: 0.0092 });
+  checkRow('abcd', 'T-Decision-1 4B', { score: 0.732, secondary: 0.3859 });
+  checkRow('flight-delay', 'T-Decision-1 4B', { score: 0.804, secondary: 0.3202 });
+  checkRow('toolsafe-ts-bench', 'T-Decision-1 4B', { score: 0.9616, secondary: 0.0369, latencyMs: 37, latencyEnv: 'H200 local' });
+  checkRow('mast-3-3-execution', 'T-Decision-1 4B', { score: 0.6632, secondary: 40, latencyEnv: 'H200 local' });
+  checkRow('sgd-clarify-suite', 'T-Decision-1 4B', { score: 0.8111, secondary: 10 });
+  checkRow('jevbench-public-score', 'T-Decision-1 4B', { score: 0.8333, secondary: 0.159, latencyMs: 34, latencyEnv: 'H200 local' });
+
+  // Vela3.1-fast (0.38B UltraBERT-380M, 32k ctx) & Vela3-flash (9B)
+  checkRow('crossner-ai', 'Vela3-flash', { score: 0.675, secondary: 0.713, latencyMs: 63, latencyEnv: 'H200 local' });
+  checkRow('crossner-ai', 'Vela3.1-fast', { score: 0.634, secondary: 0.679, latencyMs: 24, latencyEnv: 'H200 local' });
+  checkRow('banking77', 'Vela3.1-fast', { score: 0.929, secondary: 0.114 });
+  checkRow('civil-comments', 'Vela3.1-fast', { score: 0.931, secondary: 0.1028 });
+  checkRow('sms-spam', 'Vela3.1-fast', { score: 0.995, secondary: 0.0083 });
+  checkRow('toolsafe-ts-bench', 'Vela3.1-fast', { score: 0.7151, secondary: 0.302, latencyMs: 20, latencyEnv: 'H200 local' });
+  checkRow('clarify-adversarial-traps', 'Vela3.1-fast', { score: 1, secondary: 0 });
+
+  // LettuceDetect v2 (task-trained on RAGTruth train via lettucedetect-prose-hallucination)
+  checkRow('ragtruth-claim-grounding', 'LettuceDetect v2 mmBERT-base', { score: 0.7833, secondary: 0.2462, latencyMs: 89, latencyEnv: 'H200 local' }, 'task-trained');
+  checkRow('ragtruth-claim-grounding', 'LettuceDetect v2 Qwen-2B', { score: 0.7567, secondary: 0.3026, latencyMs: 73, latencyEnv: 'H200 local' }, 'task-trained');
+});

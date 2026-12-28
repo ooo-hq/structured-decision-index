@@ -123,6 +123,36 @@
         "runs": 1,
         "latencyMs": 33,
         "latencyEnv": "H200 local"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.9753,
+        "secondary": 0.0201,
+        "latencyMs": 101,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.9616,
+        "secondary": 0.0369,
+        "latencyMs": 37,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.7151,
+        "secondary": 0.302,
+        "latencyMs": 20,
+        "latencyEnv": "H200 local",
+        "runs": 1
       }
     ]
   },
@@ -240,6 +270,36 @@
         "runs": 1,
         "latencyMs": 22,
         "latencyEnv": "H200 local"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8794,
+        "secondary": 0.0966,
+        "latencyMs": 92,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.844,
+        "secondary": 0.1178,
+        "latencyMs": 34,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.5887,
+        "secondary": 0.37,
+        "latencyMs": 15,
+        "latencyEnv": "H200 local",
+        "runs": 1
       }
     ]
   },
@@ -328,6 +388,33 @@
         "secondary": 196,
         "runs": 1,
         "latencyEnv": "H200 local"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.6456,
+        "secondary": 164,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.6632,
+        "secondary": 40,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.5123,
+        "secondary": 36,
+        "latencyEnv": "H200 local",
+        "runs": 1
       }
     ]
   },
@@ -343,7 +430,7 @@
     "secondary": "False positive rate",
     "latencyLabel": "Median ms",
     "description": "Audit whether every factual claim in an agent output is strictly supported by the provided source evidence (verified) or contains an unsupported detail or contradiction (unverified).",
-    "notes": "Stratified 300-case slice of the official human-labeled RAGTruth test split (100 QA, 100 Data2txt, 100 Summary preserving official class balance: 105 unverified / 195 verified; excludes the remaining 2,400 official test rows). Zero evidence overlap with the 1,620 balanced RAGTruth train rows used for the rank-16 d3-mini LoRA (1 shared generic QA refusal string across distinct passages). Full-BF16 H200 zero-shot Zils z3-weekly (2026-w51 Subnet 127 soup) led overall at 86.3% accuracy (F1 0.818, AUROC 0.9432, Brier 0.1023, 14.4% FPR, 70.5% caught at <=5% FPR; per-task QA 91.0% [0.958], Data2txt 88.0% [0.945], Summary 80.0% [0.874], 183 ms) and zero-shot d3-ultra base reached 83.0% (F1 0.788, AUROC 0.9195, Brier 0.1304, 21.0% FPR, 180 ms), both beating the 1,620-example task-trained d3-mini LoRA (82.3%, F1 0.769, AUROC 0.9095, 18.5% FPR, 205 ms), zero-shot d3-mini (80.7%, F1 0.726, AUROC 0.8706, 15.4% FPR, 82 ms), live hosted zero-shot TypeSafe Jev 1.16.0 (21 Dec 2026: 212/300 = 70.7%, F1 0.701, AUROC 0.9175, Brier 0.2407, 44.1% FPR at 0.50 cutoff, 257 ms), and live gpt-6.3-astra (55.7%, F1 0.612, 68.2% FPR over-flagging faithful answers, 5,049 ms). Hard OOD stress check on FaithBench (659 unambiguous Consistent/Unwanted cases; excludes 141 Questionable/Benign rows): 0.738 AUROC zero-shot z3-weekly (174 ms), 0.733 d3-ultra (173 ms), 0.707 d3-mini LoRA, 0.699 zero-shot d3-mini. Full-BF16 H200 vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 261/300 (87.0%, F1 0.833, AUROC 0.9540, Brier 0.0928, 15.9% FPR, 77.1% caught at <=5% FPR, 167 ms) with the exact matched 1-pass Choice prompt, and 269/300 (89.7%, F1 0.856, AUROC 0.9545, Brier 0.0775, 9.2% FPR, 80.0% caught at <=5% FPR, 410 ms) with its built-in 2nd-pass verify extension (context/answer roles without query). On FaithBench OOD (659 rows): 0.7369 AUROC core Choice (126 ms) vs. 0.6759 AUROC verify extension (198 ms). Wave A H200 zero-shot (27 Dec 2026): Torchcast 4B 82.0% (21.0% FPR, 28 ms), Torchcast 31B 81.7% (24.6% FPR, 123 ms), GLiClass v4 Edge 77.3% (0.880 AUROC, 28.7% FPR, 27 ms), GLiNER2.5-Decide 51.3% (512-pos encoder, 36 ms).",
+    "notes": "Stratified 300-case slice of the official human-labeled RAGTruth test split (100 QA, 100 Data2txt, 100 Summary preserving official class balance: 105 unverified / 195 verified; excludes the remaining 2,400 official test rows). Zero evidence overlap with the 1,620 balanced RAGTruth train rows used for the rank-16 d3-mini LoRA (1 shared generic QA refusal string across distinct passages). Full-BF16 H200 zero-shot Zils z3-weekly (2026-w51 Subnet 127 soup) led overall at 86.3% accuracy (F1 0.818, AUROC 0.9432, Brier 0.1023, 14.4% FPR, 70.5% caught at <=5% FPR; per-task QA 91.0% [0.958], Data2txt 88.0% [0.945], Summary 80.0% [0.874], 183 ms) and zero-shot d3-ultra base reached 83.0% (F1 0.788, AUROC 0.9195, Brier 0.1304, 21.0% FPR, 180 ms), both beating the 1,620-example task-trained d3-mini LoRA (82.3%, F1 0.769, AUROC 0.9095, 18.5% FPR, 205 ms), zero-shot d3-mini (80.7%, F1 0.726, AUROC 0.8706, 15.4% FPR, 82 ms), live hosted zero-shot TypeSafe Jev 1.16.0 (21 Dec 2026: 212/300 = 70.7%, F1 0.701, AUROC 0.9175, Brier 0.2407, 44.1% FPR at 0.50 cutoff, 257 ms), and live gpt-6.3-astra (55.7%, F1 0.612, 68.2% FPR over-flagging faithful answers, 5,049 ms). Hard OOD stress check on FaithBench (659 unambiguous Consistent/Unwanted cases; excludes 141 Questionable/Benign rows): 0.738 AUROC zero-shot z3-weekly (174 ms), 0.733 d3-ultra (173 ms), 0.707 d3-mini LoRA, 0.699 zero-shot d3-mini. Full-BF16 H200 vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 261/300 (87.0%, F1 0.833, AUROC 0.9540, Brier 0.0928, 15.9% FPR, 77.1% caught at <=5% FPR, 167 ms) with the exact matched 1-pass Choice prompt, and 269/300 (89.7%, F1 0.856, AUROC 0.9545, Brier 0.0775, 9.2% FPR, 80.0% caught at <=5% FPR, 410 ms) with its built-in 2nd-pass verify extension (context/answer roles without query). On FaithBench OOD (659 rows): 0.7369 AUROC core Choice (126 ms) vs. 0.6759 AUROC verify extension (198 ms). Wave A H200 zero-shot (27 Dec 2026): Torchcast 4B 82.0% (21.0% FPR, 28 ms), Torchcast 31B 81.7% (24.6% FPR, 123 ms), GLiClass v4 Edge 77.3% (0.880 AUROC, 28.7% FPR, 27 ms), GLiNER2.5-Decide 51.3% (512-pos encoder, 36 ms). Wave B H200: pplx-decider-v1.3, T-Decision-1 4B (vLLM), Vela3.1-fast (off-the-shelf); LettuceDetect v2 mmBERT-base and Qwen-2B (vLLM) are labeled Task-trained because their unified prose+code training set includes the RAGTruth train split.",
     "source": "RAGTruth (wandb/RAGTruth-processed) · Zils December 2026",
     "rows": [
       {
@@ -465,6 +552,56 @@
         "runs": 1,
         "latencyMs": 36,
         "latencyEnv": "H200 local"
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.81,
+        "secondary": 0.2462,
+        "latencyMs": 110,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.82,
+        "secondary": 0.2051,
+        "latencyMs": 38,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.7467,
+        "secondary": 0.1897,
+        "latencyMs": 25,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "LettuceDetect v2 mmBERT-base",
+        "setup": "Token span classifier · mmBERT-base",
+        "regime": "task-trained",
+        "score": 0.7833,
+        "secondary": 0.2462,
+        "latencyMs": 89,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "LettuceDetect v2 Qwen-2B",
+        "setup": "Generative span JSON · 2B BF16 · vLLM",
+        "regime": "task-trained",
+        "score": 0.7567,
+        "secondary": 0.3026,
+        "latencyMs": 73,
+        "latencyEnv": "H200 local",
+        "runs": 1
       }
     ]
   },
@@ -1088,6 +1225,30 @@
         "score": 0.6533,
         "secondary": 2,
         "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "Zero-shot · 27B Qwen3.8 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.7988,
+        "secondary": 9,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "Zero-shot · 4B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.8111,
+        "secondary": 10,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.7771,
+        "secondary": 14,
+        "runs": 1
       }
     ]
   },
@@ -1200,6 +1361,30 @@
         "score": 0.55,
         "secondary": 54,
         "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "Zero-shot · 27B Qwen3.8 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "Zero-shot · 4B BF16 · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.9833,
+        "secondary": 2,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 0.80 cutoff",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0,
+        "runs": 1
       }
     ]
   },
@@ -1294,6 +1479,33 @@
         "regime": "reference",
         "score": 0.0416,
         "secondary": null,
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.2069,
+        "secondary": 489,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.2759,
+        "secondary": 446,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.0345,
+        "secondary": 128,
+        "latencyEnv": "H200 local",
         "runs": 1
       }
     ]
@@ -1390,6 +1602,33 @@
         "score": 0.0416,
         "secondary": null,
         "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.3276,
+        "secondary": 489,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.2759,
+        "secondary": 474,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.0,
+        "secondary": 130,
+        "latencyEnv": "H200 local",
+        "runs": 1
       }
     ]
   },
@@ -1485,6 +1724,33 @@
         "score": 0.1197,
         "secondary": null,
         "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.4603,
+        "secondary": 160,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.381,
+        "secondary": 54,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.246,
+        "secondary": 36,
+        "latencyEnv": "H200 local",
+        "runs": 1
       }
     ]
   },
@@ -1579,6 +1845,33 @@
         "regime": "reference",
         "score": 0.1197,
         "secondary": null,
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.4286,
+        "secondary": 163,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.4127,
+        "secondary": 54,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.2778,
+        "secondary": 37,
+        "latencyEnv": "H200 local",
         "runs": 1
       }
     ]
@@ -1942,7 +2235,7 @@
     "metric": "Accuracy",
     "secondary": "Brier loss",
     "description": "Choose one of 77 banking intents for each customer message.",
-    "notes": "The full training split contains 3,000 examples. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 1,411/1,500 (94.1% accuracy, 0.1780 Brier loss, 237 ms med). Wave A H200 zero-shot (27 Dec 2026): GLiClass v4 Edge 89.1% (0.1702 Brier), Torchcast 31B 81.3% (0.2988), Torchcast 4B 76.3% (0.3442), GLiNER2.5-Decide 69.8% (0.4743).",
+    "notes": "The full training split contains 3,000 examples. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 1,411/1,500 (94.1% accuracy, 0.1780 Brier loss, 237 ms med). Wave A H200 zero-shot (27 Dec 2026): GLiClass v4 Edge 89.1% (0.1702 Brier), Torchcast 31B 81.3% (0.2988), Torchcast 4B 76.3% (0.3442), GLiNER2.5-Decide 69.8% (0.4743). Wave B H200 adds pplx-decider-v1.3 (tasksource overlap caveat applies), T-Decision-1 4B, and Vela3.1-fast.",
     "source": "Zils classifier comparison · full label budget",
     "rows": [
       {
@@ -2023,6 +2316,30 @@
         "regime": "off-the-shelf",
         "score": 0.698,
         "secondary": 0.4743,
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.913,
+        "secondary": 0.134,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.939,
+        "secondary": 0.0941,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.929,
+        "secondary": 0.114,
         "runs": 1
       }
     ]
@@ -2120,6 +2437,30 @@
         "score": 0.244,
         "secondary": 0.9353,
         "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.783,
+        "secondary": 0.3503,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.732,
+        "secondary": 0.3859,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.155,
+        "secondary": 1.1716,
+        "runs": 1
       }
     ]
   },
@@ -2134,7 +2475,7 @@
     "metric": "Accuracy",
     "secondary": "Brier loss",
     "description": "Identify comments with a toxicity label of at least 0.5.",
-    "notes": "The test cases come from the Civil Comments test split. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 1,360/1,500 (90.7% accuracy, 0.1325 Brier loss, 64 ms med). Wave A H200 zero-shot (27 Dec 2026): GLiClass v4 Edge 91.3% (0.1318 Brier), Torchcast 31B 81.5% (0.2714), Torchcast 4B 81.2% (0.2677), GLiNER2.5-Decide 46.9% (0.5579).",
+    "notes": "The test cases come from the Civil Comments test split. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 1,360/1,500 (90.7% accuracy, 0.1325 Brier loss, 64 ms med). Wave A H200 zero-shot (27 Dec 2026): GLiClass v4 Edge 91.3% (0.1318 Brier), Torchcast 31B 81.5% (0.2714), Torchcast 4B 81.2% (0.2677), GLiNER2.5-Decide 46.9% (0.5579). Wave B H200 adds pplx-decider-v1.3 (tasksource overlap caveat applies), T-Decision-1 4B, and Vela3.1-fast.",
     "source": "Zils classifier comparison · full label budget",
     "rows": [
       {
@@ -2216,6 +2557,30 @@
         "score": 0.469,
         "secondary": 0.5579,
         "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.94,
+        "secondary": 0.0819,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.927,
+        "secondary": 0.1081,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.931,
+        "secondary": 0.1028,
+        "runs": 1
       }
     ]
   },
@@ -2230,7 +2595,7 @@
     "metric": "Accuracy",
     "secondary": "Brier loss",
     "description": "Decide whether a message is spam.",
-    "notes": "Prior exposure to this widely used public dataset is possible. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 1,487/1,500 (99.1% accuracy, 0.0130 Brier loss, 66 ms med). Wave A H200 zero-shot (27 Dec 2026): Torchcast 31B 99.2% (0.0143 Brier), Torchcast 4B 97.5% (0.0364), GLiClass v4 Edge 97.4% (0.0427), GLiNER2.5-Decide 89.2% (0.3226).",
+    "notes": "Prior exposure to this widely used public dataset is possible. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 1,487/1,500 (99.1% accuracy, 0.0130 Brier loss, 66 ms med). Wave A H200 zero-shot (27 Dec 2026): Torchcast 31B 99.2% (0.0143 Brier), Torchcast 4B 97.5% (0.0364), GLiClass v4 Edge 97.4% (0.0427), GLiNER2.5-Decide 89.2% (0.3226). Wave B H200 adds pplx-decider-v1.3 (model card acknowledges tasksource, which overlaps public classification sets), T-Decision-1 4B, and Vela3.1-fast.",
     "source": "Zils classifier comparison · full label budget",
     "rows": [
       {
@@ -2311,6 +2676,30 @@
         "regime": "off-the-shelf",
         "score": 0.892,
         "secondary": 0.3226,
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 1.0,
+        "secondary": 0.0004,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.993,
+        "secondary": 0.0092,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.995,
+        "secondary": 0.0083,
         "runs": 1
       }
     ]
@@ -2408,6 +2797,30 @@
         "score": 0.595,
         "secondary": 0.479,
         "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.888,
+        "secondary": 0.163,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.879,
+        "secondary": 0.2102,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.862,
+        "secondary": 0.1974,
+        "runs": 1
       }
     ]
   },
@@ -2503,6 +2916,30 @@
         "regime": "off-the-shelf",
         "score": 0.621,
         "secondary": 0.4661,
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.398,
+        "secondary": 0.5537,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.804,
+        "secondary": 0.3202,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.216,
+        "secondary": 0.7555,
         "runs": 1
       }
     ]
@@ -2713,6 +3150,30 @@
         "score": 0.375,
         "secondary": 26,
         "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "Zero-shot 4 Noul · 27B · calibrated cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.855,
+        "secondary": 2,
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "Zero-shot 4 Noul · 4B · calibrated cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.8225,
+        "secondary": 4,
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot 4 Noul · 0.38B · calibrated cutoff",
+        "regime": "off-the-shelf",
+        "score": 0.3675,
+        "secondary": 4,
+        "runs": 1
       }
     ]
   },
@@ -2799,6 +3260,36 @@
         "secondary": 0.5,
         "latencyMs": null,
         "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.9189,
+        "secondary": 0.1254,
+        "latencyMs": 96,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.8378,
+        "secondary": 0.2464,
+        "latencyMs": 34,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 32k ctx",
+        "regime": "off-the-shelf",
+        "score": 0.6216,
+        "secondary": 0.4624,
+        "latencyMs": 15,
+        "latencyEnv": "H200 local",
+        "runs": 1
       }
     ]
   },
@@ -2814,7 +3305,7 @@
     "secondary": "Mean error (levels)",
     "latencyLabel": "Median ms",
     "description": "Estimate a level on an ordered scale and return a calibrated distribution over all levels.",
-    "notes": "Small pilot covering all 18 public Score items in JevBench (excludes the 139 Choice and 74 Noul public items, plus all judge and sealed splits not published in the repo). Accuracy counts top-probability level hits; Mean error (levels) is the mean absolute error of the expected level. Zils Chorus 1.0 ran in-process on a B300 without HTTP overhead (17/18 = 94.4%, MAE 0.1463 levels, 100 ms med). Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026, in-process without HTTP overhead) reached 16/18 (88.9%, MAE 0.1513 levels, 140 ms med). Wave A H200 zero-shot (27 Dec 2026): Torchcast 4B 15/18 (83.3%, 0.1689 MAE, 11 ms), Torchcast 31B 15/18 (83.3%, 0.1934 MAE, 38 ms), GLiNER2.5-Decide 14/18 (77.8%, 0.3113 MAE, 21 ms), GLiClass v4 Edge 13/18 (72.2%, 0.2170 MAE, 28 ms).",
+    "notes": "Small pilot covering all 18 public Score items in JevBench (excludes the 139 Choice and 74 Noul public items, plus all judge and sealed splits not published in the repo). Accuracy counts top-probability level hits; Mean error (levels) is the mean absolute error of the expected level. Zils Chorus 1.0 ran in-process on a B300 without HTTP overhead (17/18 = 94.4%, MAE 0.1463 levels, 100 ms med). Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026, in-process without HTTP overhead) reached 16/18 (88.9%, MAE 0.1513 levels, 140 ms med). Wave A H200 zero-shot (27 Dec 2026): Torchcast 4B 15/18 (83.3%, 0.1689 MAE, 11 ms), Torchcast 31B 15/18 (83.3%, 0.1934 MAE, 38 ms), GLiNER2.5-Decide 14/18 (77.8%, 0.3113 MAE, 21 ms), GLiClass v4 Edge 13/18 (72.2%, 0.2170 MAE, 28 ms). Wave B H200 adds pplx-decider-v1.3, T-Decision-1 4B, and Vela3.1-fast (scored via Choice over ordinal descriptions).",
     "source": "Zils Chorus 1.0 JevBench public archive (github.com/fstandhartinger/jevbench @ 609a664)",
     "rows": [
       {
@@ -2884,6 +3375,36 @@
         "score": 0.2472,
         "secondary": 0.8611,
         "latencyMs": null,
+        "runs": 1
+      },
+      {
+        "model": "pplx-decider-v1.3",
+        "setup": "1-pass zero-shot · 27B Qwen3.8 BF16",
+        "regime": "off-the-shelf",
+        "score": 0.8333,
+        "secondary": 0.1628,
+        "latencyMs": 94,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "T-Decision-1 4B",
+        "setup": "1-pass zero-shot · 4B BF16 · vLLM",
+        "regime": "off-the-shelf",
+        "score": 0.8333,
+        "secondary": 0.159,
+        "latencyMs": 34,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot Choice · 0.38B UltraBERT",
+        "regime": "off-the-shelf",
+        "score": 0.7778,
+        "secondary": 0.1828,
+        "latencyMs": 15,
+        "latencyEnv": "H200 local",
         "runs": 1
       }
     ]
@@ -2974,7 +3495,7 @@
     "secondary": "Character F1",
     "latencyLabel": "Median ms",
     "description": "Extract domain-specific named entities across 14 AI-domain types from 431 real Wikipedia sentences with exact character offsets.",
-    "notes": "All 431 official CrossNER-AI test sentences (1,809 expert-annotated spans across 14 entity types, 1 empty sentence, 0 excluded; official tokens joined with single spaces for exact offset alignment; standard expansion 'programlang' -> 'programming language' applied identically to all models). All four open-weight models ran zero-shot on the same NVIDIA H200 GPU with shipped default thresholds (27 Dec 2026): Vela3-mini (@4fc4768d, default cached self-definitions generated from label names via frozen d3-mini) led at 68.8% exact span F1 (70.4% P / 67.2% R, 74.0% char F1, 87 ms), ahead of MOBIUS-1 (@e8a96166, 30B BF16 built-in span ext: 59.6% exact F1, 52.4% P / 69.1% R, 63.6% char F1, 320 ms), Vela3-fast (@fa60e3aa, 0.4B encoder: 59.0% exact F1, 65.0% P / 54.1% R, 64.9% char F1, 23 ms — 14x faster than MOBIUS-1), and GLiNER2-base v1 (@f9634218, 0.2B @0.50: 48.9% exact F1, 41.8% P / 58.8% R, 55.5% char F1, 15 ms). Disclosure: CrossNER is a public 2021 Wikipedia benchmark; prior pretraining exposure in 2026 models cannot be excluded, and generic type names (e.g., person, organisation, location) occur in NER training mixtures. GLiNER2-large v1 (@d7aa8a28, 0.49B @0.50, H200 local, 27 Dec 2026) reached 50.9% exact span F1 (47.6% P / 54.8% R, 57.9% char F1, 25 ms).",
+    "notes": "All 431 official CrossNER-AI test sentences (1,809 expert-annotated spans across 14 entity types, 1 empty sentence, 0 excluded; official tokens joined with single spaces for exact offset alignment; standard expansion 'programlang' -> 'programming language' applied identically to all models). All four open-weight models ran zero-shot on the same NVIDIA H200 GPU with shipped default thresholds (27 Dec 2026): Vela3-mini (@4fc4768d, default cached self-definitions generated from label names via frozen d3-mini) led at 68.8% exact span F1 (70.4% P / 67.2% R, 74.0% char F1, 87 ms), ahead of MOBIUS-1 (@e8a96166, 30B BF16 built-in span ext: 59.6% exact F1, 52.4% P / 69.1% R, 63.6% char F1, 320 ms), Vela3-fast (@fa60e3aa, 0.4B encoder: 59.0% exact F1, 65.0% P / 54.1% R, 64.9% char F1, 23 ms — 14x faster than MOBIUS-1), and GLiNER2-base v1 (@f9634218, 0.2B @0.50: 48.9% exact F1, 41.8% P / 58.8% R, 55.5% char F1, 15 ms). Disclosure: CrossNER is a public 2021 Wikipedia benchmark; prior pretraining exposure in 2026 models cannot be excluded, and generic type names (e.g., person, organisation, location) occur in NER training mixtures. GLiNER2-large v1 (@d7aa8a28, 0.49B @0.50, H200 local, 27 Dec 2026) reached 50.9% exact span F1 (47.6% P / 54.8% R, 57.9% char F1, 25 ms). Wave B H200 adds Vela3-flash (9B, cached self-defs) and Vela3.1-fast (0.38B); pplx-decider-v1.3 Locate was skipped because its upstream locate-span/locate_config.json fails its own tokenizer.json checksum check at 1e8da838.",
     "source": "CrossNER-AI (Liu et al., AAAI 2021 · eesuhn/crossner-ai) · Zils December 2026 H200 study",
     "rows": [
       {
@@ -3026,6 +3547,26 @@
         "runs": 1,
         "latencyMs": 15,
         "latencyEnv": "H200 local"
+      },
+      {
+        "model": "Vela3-flash",
+        "setup": "Zero-shot · 9B · cached self-defs",
+        "regime": "off-the-shelf",
+        "score": 0.675,
+        "secondary": 0.713,
+        "latencyMs": 63,
+        "latencyEnv": "H200 local",
+        "runs": 1
+      },
+      {
+        "model": "Vela3.1-fast",
+        "setup": "Zero-shot · 0.38B UltraBERT · 3.1 span",
+        "regime": "off-the-shelf",
+        "score": 0.634,
+        "secondary": 0.679,
+        "latencyMs": 24,
+        "latencyEnv": "H200 local",
+        "runs": 1
       }
     ]
   },
