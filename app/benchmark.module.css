@@ -417,6 +417,7 @@
 .scope {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
@@ -424,6 +425,12 @@
   background: var(--zils-soft);
   border: 1px solid rgba(67, 56, 202, 0.25);
   padding: 3px 9px;
+}
+
+.scopeSealed {
+  color: #ffffff;
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 .ablationBadge {

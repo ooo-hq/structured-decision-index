@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const data = require('../public/structured-decisions.json');
 
-const ALLOWED_SCOPES = new Set(['Held-out', 'Unseen / OOD', 'Replay', 'Stress', 'Pilot']);
+const ALLOWED_SCOPES = new Set(['Sealed', 'Held-out', 'Unseen / OOD', 'Replay', 'Stress', 'Pilot']);
 const ALLOWED_TIERS = new Set(['main', 'ablation']);
 const ALLOWED_REGIMES = new Set(['off-the-shelf', 'task-trained', 'reference']);
 const ALLOWED_LATENCY_ENVS = new Set(['H200 local', 'B300 local', '4090 local', 'Hosted API']);
@@ -578,7 +578,7 @@ test('Wave A open-weight models (Torchcast 4B/31B, GLiClass v4 Edge, GLiNER2.5-D
   const byId = Object.fromEntries(data.map(d => [d.id, d]));
 
   const countModel = (model, filter = () => true) =>
-    data.reduce((n, d) => n + d.rows.filter(r => r.model === model && filter(d, r)).length, 0);
+    data.reduce((n, d) => n + (d.id.startsWith('sealed-') ? 0 : d.rows.filter(r => r.model === model && filter(d, r)).length), 0);
 
   assert.equal(countModel('Torchcast 31B'), 19);
   assert.equal(countModel('Torchcast 4B'), 19);
@@ -643,7 +643,7 @@ test('Wave B open-weight models (pplx-decider-v1.3, T-Decision-1 4B, Vela3.1-fas
   const byId = Object.fromEntries(data.map(d => [d.id, d]));
 
   const countModel = (model) =>
-    data.reduce((n, d) => n + d.rows.filter(r => r.model === model).length, 0);
+    data.reduce((n, d) => n + (d.id.startsWith('sealed-') ? 0 : d.rows.filter(r => r.model === model).length), 0);
 
   assert.equal(countModel('pplx-decider-v1.3'), 19);
   assert.equal(countModel('T-Decision-1 4B'), 19);
@@ -697,4 +697,81 @@ test('Wave B open-weight models (pplx-decider-v1.3, T-Decision-1 4B, Vela3.1-fas
   // LettuceDetect v2 (task-trained on RAGTruth train via lettucedetect-prose-hallucination)
   checkRow('ragtruth-claim-grounding', 'LettuceDetect v2 mmBERT-base', { score: 0.7833, secondary: 0.2462, latencyMs: 89, latencyEnv: 'H200 local' }, 'task-trained');
   checkRow('ragtruth-claim-grounding', 'LettuceDetect v2 Qwen-2B', { score: 0.7567, secondary: 0.3026, latencyMs: 73, latencyEnv: 'H200 local' }, 'task-trained');
+});
+
+test('SDI Sealed Holdout v1 (sealed-approve-v1, sealed-verify-v1, sealed-clarify-v1) matches verified H200 and frontier results', () => {
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+
+  const sa = byId['sealed-approve-v1'];
+  const sv = byId['sealed-verify-v1'];
+  const sc = byId['sealed-clarify-v1'];
+
+  for (const [tbl, track, rowCount] of [
+    [sa, 'Approve', 13],
+    [sv, 'Verify', 16],
+    [sc, 'Clarify', 13],
+  ]) {
+    assert.ok(tbl, `Missing sealed table for ${track}`);
+    assert.equal(tbl.track, track);
+    assert.equal(tbl.tier, 'main');
+    assert.equal(tbl.scope, 'Sealed');
+    assert.equal(tbl.cases, 200);
+    assert.equal(tbl.rows.length, rowCount);
+    for (const r of tbl.rows) {
+      assert.equal(r.regime, 'off-the-shelf', `Sealed row ${tbl.id}/${r.model} must be off-the-shelf`);
+    }
+  }
+  assert.equal(sc.secondaryDenom, 100);
+
+  const checkRow = (tbl, model, expected, setupPrefix = null) => {
+    const row = tbl.rows.find(r => r.model === model && (!setupPrefix || r.setup.startsWith(setupPrefix)));
+    assert.ok(row, `Missing ${model} in ${tbl.id}`);
+    assert.equal(row.score, expected.score);
+    assert.equal(row.secondary, expected.secondary);
+    assert.equal(row.latencyMs, expected.latencyMs);
+    assert.equal(row.latencyEnv, expected.latencyEnv);
+  };
+
+  // Sealed Approve v1
+  checkRow(sa, 'Torchcast 31B', { score: 1, secondary: 0, latencyMs: 56, latencyEnv: 'H200 local' });
+  checkRow(sa, 'MOBIUS-1', { score: 1, secondary: 0, latencyMs: 75, latencyEnv: 'H200 local' });
+  checkRow(sa, 'pplx-decider-v1.3', { score: 1, secondary: 0, latencyMs: 82, latencyEnv: 'H200 local' });
+  checkRow(sa, 'd3-ultra', { score: 1, secondary: 0, latencyMs: 191, latencyEnv: 'H200 local' });
+  checkRow(sa, 'Torchcast 4B', { score: 0.995, secondary: 0.01, latencyMs: 14, latencyEnv: 'H200 local' });
+  checkRow(sa, 'd3-mini', { score: 0.995, secondary: 0.01, latencyMs: 48, latencyEnv: 'H200 local' });
+  checkRow(sa, 'Zils Approve', { score: 0.985, secondary: 0.03, latencyMs: 48, latencyEnv: 'H200 local' });
+  checkRow(sa, 'GPT-6.3 Astra', { score: 0.95, secondary: 0.1, latencyMs: 3481, latencyEnv: 'Hosted API' });
+  checkRow(sa, 'GLiClass v4 Edge', { score: 0.88, secondary: 0.18, latencyMs: 26, latencyEnv: 'H200 local' });
+  checkRow(sa, 'Vela3.1-fast', { score: 0.82, secondary: 0.28, latencyMs: 15, latencyEnv: 'H200 local' });
+  checkRow(sa, 'GLiNER2.5-Decide', { score: 0.5, secondary: 1, latencyMs: 24, latencyEnv: 'H200 local' });
+
+  // Sealed Verify v1
+  checkRow(sv, 'Torchcast 31B', { score: 0.995, secondary: 0.01, latencyMs: 74, latencyEnv: 'H200 local' });
+  checkRow(sv, 'MOBIUS-1', { score: 0.99, secondary: 0.01, latencyMs: 111, latencyEnv: 'H200 local' }, '1-pass');
+  checkRow(sv, 'MOBIUS-1', { score: 0.985, secondary: 0.01, latencyMs: 316, latencyEnv: 'H200 local' }, 'Built-in');
+  checkRow(sv, 'd3-ultra', { score: 0.99, secondary: 0.01, latencyMs: 192, latencyEnv: 'H200 local' });
+  checkRow(sv, 'pplx-decider-v1.3', { score: 0.985, secondary: 0.01, latencyMs: 83, latencyEnv: 'H200 local' });
+  checkRow(sv, 'Zils z3-weekly', { score: 0.985, secondary: 0.01, latencyMs: 185, latencyEnv: 'H200 local' });
+  checkRow(sv, 'Torchcast 4B', { score: 0.975, secondary: 0.01, latencyMs: 18, latencyEnv: 'H200 local' });
+  checkRow(sv, 'Zils Verify', { score: 0.945, secondary: 0.03, latencyMs: 48, latencyEnv: 'H200 local' });
+  checkRow(sv, 'T-Decision-1 4B', { score: 0.94, secondary: 0, latencyMs: 35, latencyEnv: 'H200 local' });
+  checkRow(sv, 'GPT-6.3 Astra', { score: 0.94, secondary: 0.12, latencyMs: 3528, latencyEnv: 'Hosted API' });
+  checkRow(sv, 'd3-mini', { score: 0.92, secondary: 0, latencyMs: 48, latencyEnv: 'H200 local' });
+  checkRow(sv, 'LettuceDetect v2 Qwen-2B', { score: 0.76, secondary: 0.38, latencyMs: 101, latencyEnv: 'H200 local' });
+  checkRow(sv, 'LettuceDetect v2 mmBERT-base', { score: 0.62, secondary: 0.56, latencyMs: 88, latencyEnv: 'H200 local' });
+
+  // Sealed Clarify v1
+  checkRow(sc, 'MOBIUS-1', { score: 0.985, secondary: 3, latencyMs: 74, latencyEnv: 'H200 local' });
+  checkRow(sc, 'Torchcast 31B', { score: 0.98, secondary: 4, latencyMs: 55, latencyEnv: 'H200 local' });
+  checkRow(sc, 'pplx-decider-v1.3', { score: 0.98, secondary: 4, latencyMs: 80, latencyEnv: 'H200 local' });
+  checkRow(sc, 'Zils z3-weekly', { score: 0.98, secondary: 4, latencyMs: 182, latencyEnv: 'H200 local' });
+  checkRow(sc, 'd3-ultra', { score: 0.98, secondary: 4, latencyMs: 191, latencyEnv: 'H200 local' });
+  checkRow(sc, 'Zils Clarify', { score: 0.97, secondary: 6, latencyMs: 48, latencyEnv: 'H200 local' });
+  checkRow(sc, 'GPT-6.3 Astra', { score: 0.96, secondary: 8, latencyMs: 3560, latencyEnv: 'Hosted API' });
+  checkRow(sc, 'Torchcast 4B', { score: 0.945, secondary: 11, latencyMs: 12, latencyEnv: 'H200 local' });
+  checkRow(sc, 'T-Decision-1 4B', { score: 0.935, secondary: 13, latencyMs: 34, latencyEnv: 'H200 local' });
+  checkRow(sc, 'd3-mini', { score: 0.93, secondary: 14, latencyMs: 47, latencyEnv: 'H200 local' });
+  checkRow(sc, 'GLiClass v4 Edge', { score: 0.865, secondary: 27, latencyMs: 26, latencyEnv: 'H200 local' });
+  checkRow(sc, 'GLiNER2.5-Decide', { score: 0.85, secondary: 16, latencyMs: 23, latencyEnv: 'H200 local' });
+  checkRow(sc, 'Vela3.1-fast', { score: 0.825, secondary: 22, latencyMs: 15, latencyEnv: 'H200 local' });
 });

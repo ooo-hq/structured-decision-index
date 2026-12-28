@@ -19,7 +19,8 @@ python -m sdi_harness prepare --all --main-only
 
 - **Matched cases and conditions only:** Every row in a table must cover the exact same case IDs and prompt/context condition (for example, With-GT and Without-GT runs stay in separate tables). State what any subset excludes in the same sentence as the count.
 - **Explicit training regime:** Every row must set `regime` to `off-the-shelf` (zero target-domain/split training), `task-trained` (trained on the dataset's split), or `reference` (unranked ceilings, controls, or chance baselines).
-- **Standardized scope badges:** Every dataset must use one of `Held-out`, `Unseen / OOD`, `Replay`, `Stress`, or `Pilot`, and set `tier` to `main` or `ablation`.
+- **Standardized scope badges:** Every dataset must use one of `Sealed`, `Held-out`, `Unseen / OOD`, `Replay`, `Stress`, or `Pilot`, and set `tier` to `main` or `ablation`.
+- **Private sealed holdout (`sdi-sealed-v1`):** To have a checkpoint evaluated on `Sealed Approve v1`, `Sealed Verify v1`, and `Sealed Clarify v1`, open an issue or PR pointing to a pinned Hugging Face commit SHA or reproducible API endpoint (see [`docs/sealed-v1.md`](docs/sealed-v1.md)). Maintainers run the frozen private bundle on 1× H200 and publish verified rows.
 - **No fabricated or interpolated numbers:** Every reported score, false-link count, latency, and cost must come from recorded outputs. Use `null` (never `0`) when latency is unavailable or not applicable.
 - **Explicit latency environment tags:** Every row reporting `latencyMs` or a latency secondary metric must set `latencyEnv` to one of `"H200 local"`, `"B300 local"`, `"4090 local"`, or `"Hosted API"`. Single-run count-based splits with `n < 150` must match exact integer `k/n` ratios.
 - **Report failures and losses:** Publish absent-target false links, false positive rates, drift rates, and negative boundary results alongside accuracy.

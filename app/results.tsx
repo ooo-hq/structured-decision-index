@@ -15,6 +15,7 @@ import {
   GitCompareArrows,
   ListChecks,
   ListFilter,
+  Lock,
   Replace,
   Scan,
   ShieldAlert,
@@ -26,7 +27,7 @@ import {
 import rawData from '@/public/structured-decisions.json';
 import s from './benchmark.module.css';
 
-type ScopeBadge = 'Held-out' | 'Unseen / OOD' | 'Replay' | 'Stress' | 'Pilot';
+type ScopeBadge = 'Sealed' | 'Held-out' | 'Unseen / OOD' | 'Replay' | 'Stress' | 'Pilot';
 type RowRegime = 'off-the-shelf' | 'task-trained' | 'reference';
 type RegimeFilter = 'all' | 'off-the-shelf' | 'task-trained';
 type LatencyEnv = 'H200 local' | 'B300 local' | '4090 local' | 'Hosted API';
@@ -659,7 +660,10 @@ export function Results() {
               ) : (
                 <h2>{selected.name}</h2>
               )}
-              <span className={s.scope}>{selected.scope}</span>
+              <span className={selected.scope === 'Sealed' ? `${s.scope} ${s.scopeSealed}` : s.scope}>
+                {selected.scope === 'Sealed' && <Lock size={11} aria-hidden="true" />}
+                {selected.scope}
+              </span>
               {selected.tier === 'ablation' && <span className={s.ablationBadge}>Pilot / ablation</span>}
               {track.label === 'Supersession' && (
                 <a className={s.playgroundPill} href="/supersession">
