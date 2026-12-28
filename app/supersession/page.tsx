@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function SupersessionPage() {
   return (
-    <BenchmarkFrame download="/supersession-examples.json">
+    <BenchmarkFrame download="/supersession-examples.json" current="supersession">
       <div className={s.wrap}>
         <a className={s.back} href="/"><ArrowLeft size={15} aria-hidden="true" /> Structured Decision Index</a>
         <div className={s.head}>

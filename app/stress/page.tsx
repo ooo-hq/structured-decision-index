@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function StressPage() {
   return (
-    <BenchmarkFrame download="/decision-stress.json">
+    <BenchmarkFrame download="/decision-stress.json" current="stress">
       <section className={styles.intro}>
         <a href="/"><ArrowLeft size={15} aria-hidden="true" /> Structured Decision Index</a>
         <h1>Stress test</h1>
