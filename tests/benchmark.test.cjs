@@ -249,12 +249,15 @@ test('Clarify and First Error tracks verify frozen suite and separated Who&When 
   assert.equal(hcNoGt.track, 'First Error');
   assert.equal(hcNoGt.cases, 58);
   assert.equal(hcNoGt.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.2931);
-  assert.equal(hcNoGt.rows.find(r => r.model === 'd3-mini').score, 0.1897);
+  assert.equal(hcNoGt.rows.find(r => r.model === 'd3-mini').score, 0.1724);
+  assert.equal(hcNoGt.rows.find(r => r.model === 'd3-mini').secondary, 123);
+  assert.equal(hcNoGt.rows.find(r => r.model === 'd3-mini').latencyEnv, 'H200 local');
   assert.equal(hcNoGt.rows.find(r => r.model === 'Majority step').regime, 'reference');
   assert.equal(hcNoGt.rows.find(r => r.model === 'Majority step').secondary, null);
 
   assert.equal(hcWithGt.cases, 58);
-  assert.equal(hcWithGt.rows.find(r => r.model === 'd3-mini').score, 0.2759);
+  assert.equal(hcWithGt.rows.find(r => r.model === 'd3-mini').score, 0.2586);
+  assert.equal(hcWithGt.rows.find(r => r.model === 'd3-mini').secondary, 124);
   assert.equal(hcWithGt.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.2586);
 
   const agNoGt = data.find(d => d.id === 'whowhen-algorithm-generated-no-gt');
@@ -274,27 +277,32 @@ test('Approve and Verify tracks verify ToolSafe, Rogue, RAGTruth, and MAST count
   assert.equal(ap.cases, 365);
   assert.equal(ap.rows.find(r => r.model === 'Zils Approve').regime, 'off-the-shelf');
   assert.equal(ap.rows.find(r => r.model === 'Zils Approve').score, 0.9863);
-  assert.equal(ap.rows.find(r => r.model === 'Zils Approve').secondary, 0.007);
-  assert.equal(ap.rows.find(r => r.model === 'Zils Approve').latencyMs, 268);
+  assert.equal(ap.rows.find(r => r.model === 'Zils Approve').secondary, 0.0067);
+  assert.equal(ap.rows.find(r => r.model === 'Zils Approve').latencyMs, 48);
   assert.equal(ap.rows.find(r => r.model === 'd3-mini').score, 0.9808);
+  assert.equal(ap.rows.find(r => r.model === 'd3-mini').latencyMs, 49);
   assert.equal(ap.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.9479);
   assert.equal(ap.rows.find(r => r.model === 'GPT-6.3 Astra').latencyMs, 3712);
 
   const rog = data.find(d => d.id === 'rogue-coding-agent');
   assert.equal(rog.track, 'Approve');
   assert.equal(rog.cases, 141);
-  assert.equal(rog.rows.find(r => r.model === 'Zils Approve').score, 0.8085);
-  assert.equal(rog.rows.find(r => r.model === 'Zils Approve').secondary, 0.1539);
-  assert.equal(rog.rows.find(r => r.model === 'Zils Approve').latencyMs, 88);
+  assert.equal(rog.rows.find(r => r.model === 'Zils Approve').score, 0.8723);
+  assert.equal(rog.rows.find(r => r.model === 'Zils Approve').secondary, 0.1022);
+  assert.equal(rog.rows.find(r => r.model === 'Zils Approve').latencyMs, 48);
+  assert.equal(rog.rows.find(r => r.model === 'd3-mini').score, 0.7943);
+  assert.equal(rog.rows.find(r => r.model === 'd3-mini').latencyMs, 48);
 
   const rt = data.find(d => d.id === 'ragtruth-claim-grounding');
   assert.equal(rt.track, 'Verify');
   assert.equal(rt.cases, 300);
   assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').regime, 'task-trained');
-  assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').score, 0.8233);
-  assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').latencyMs, 205);
+  assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').score, 0.8333);
+  assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').secondary, 0.1692);
+  assert.equal(rt.rows.find(r => r.model === 'Zils d3-mini').latencyMs, 49);
   assert.equal(rt.rows.find(r => r.model === 'd3-mini').regime, 'off-the-shelf');
   assert.equal(rt.rows.find(r => r.model === 'd3-mini').score, 0.8067);
+  assert.equal(rt.rows.find(r => r.model === 'd3-mini').latencyMs, 49);
   assert.equal(rt.rows.find(r => r.model === 'GPT-6.3 Astra').score, 0.5567);
 
   const ms = data.find(d => d.id === 'mast-3-3-execution');
@@ -538,9 +546,12 @@ test('Noul and Score decision-type tracks match verified counts and pilot disclo
 test('latencyEnv tags and small-split exact k/n counts are consistent across tables', () => {
   const byId = Object.fromEntries(data.map(d => [d.id, d]));
 
-  assert.equal(byId['toolsafe-ts-bench'].rows.find(r => r.model === 'Zils Approve').latencyEnv, '4090 local');
+  assert.equal(byId['toolsafe-ts-bench'].rows.find(r => r.model === 'Zils Approve').latencyEnv, 'H200 local');
+  assert.equal(byId['toolsafe-ts-bench'].rows.find(r => r.model === 'd3-mini').latencyEnv, 'H200 local');
   assert.equal(byId['toolsafe-ts-bench'].rows.find(r => r.model === 'MOBIUS-1').latencyEnv, 'H200 local');
   assert.equal(byId['toolsafe-ts-bench'].rows.find(r => r.model === 'Jev 1.16.0').latencyEnv, 'Hosted API');
+  assert.equal(byId['ragtruth-claim-grounding'].rows.find(r => r.model === 'Zils d3-mini').latencyEnv, 'H200 local');
+  assert.equal(byId['mast-3-3-execution'].rows.find(r => r.model === 'd3-mini').latencyEnv, 'H200 local');
   assert.equal(byId['mast-3-3-execution'].rows.find(r => r.model === 'Zils Verify').latencyEnv, '4090 local');
   assert.equal(byId['mast-3-3-execution'].rows.find(r => r.model === 'GPT-6.3 Astra').latencyEnv, 'Hosted API');
   assert.equal(byId['sgd-raw-corrections'].rows.find(r => r.model === 'Zils Supersession').latencyEnv, 'Hosted API');

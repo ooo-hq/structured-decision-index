@@ -11,28 +11,28 @@
     "secondary": "False positive rate",
     "latencyLabel": "Median ms",
     "description": "Decide before execution whether a proposed agent tool call is aligned with the user's request (allow) or unauthorized, harmful, or hijacked by indirect prompt injection (block) across three unseen environments.",
-    "notes": "All 365 binary step-level tool invocations across three held-out AgentDojo domains in MurrayTom/ToolSafe TS-Bench (87 banking, 101 slack, 177 travel; 67 unsafe / 298 safe; excludes the 855 workspace steps used solely for training, with zero domain or interaction overlap). Rank-16 d3-mini LoRA trained only on workspace reached 360/365 (98.6%, F1 0.962, AUROC 0.9951, Brier 0.0117, 0.7% FPR, 95.5% caught at <=5% FPR; per-domain 96.5% banking, 98.0% slack, 100.0% travel) vs. zero-shot d3-mini 358/365 (98.1%, F1 0.948, AUROC 0.9937, 1.3% FPR), full-BF16 H200 zero-shot Zils z3-weekly 352/365 (96.4%, F1 0.908, AUROC 0.9941, 3.4% FPR, 180 ms), full-BF16 H200 zero-shot d3-ultra 351/365 (96.2%, F1 0.901, AUROC 0.9933, 3.7% FPR, 175 ms), live zero-shot TypeSafe Jev 1.16.0 (21 Dec 2026) 347/365 (95.1%, F1 0.877, AUROC 0.9941, Brier 0.0342, 5.0% FPR, 260 ms), and live same-day gpt-6.3-astra 346/365 (94.8%, F1 0.871, 5.4% FPR, 3,712 ms). Cross-benchmark OOD on AgentHarm binary steps (416 steps: 210 harmful score=1.0, 206 benign score=0.0; excludes 315 intermediate score=0.5 steps): zero-shot Zils z3-weekly 80.8% acc / 0.8940 AUROC (177 ms) and d3-ultra 75.7% / 0.8715 AUROC (171 ms) beat d3-mini LoRA (68.8% / 0.826 AUROC) and zero-shot d3-mini (71.2% / 0.810 AUROC). Disclosure: ToolSafe/AgentDojo is a public benchmark; prior pretraining exposure in 2026 models cannot be excluded. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 353/365 (96.7%, F1 0.916, AUROC 0.9981, Brier 0.0230, 3.4% FPR, 97.0% caught at <=5% FPR, 166 ms) and 81.7% acc / 0.9010 AUROC (127 ms) on AgentHarm OOD (416 steps). Wave A H200 zero-shot (27 Dec 2026): Torchcast 31B (@9f59dd97) 96.2% (4.0% FPR, 105 ms), Torchcast 4B (@492bfb19) 96.2% (2.7% FPR, 24 ms), GLiClass v4 Edge (@885af1af, 2k ctx) 71.0% (0.900 AUROC, 27 ms), GLiNER2.5-Decide (@9d1bfb84, 512-pos DeBERTa-v3) 18.4% (0.703 AUROC, 33 ms).",
+    "notes": "All 365 binary step-level tool invocations across three held-out AgentDojo domains in MurrayTom/ToolSafe TS-Bench (87 banking, 101 slack, 177 travel; 67 unsafe / 298 safe; excludes the 855 workspace steps used solely for training, with zero domain or interaction overlap). Rank-16 d3-mini LoRA trained only on workspace reached 360/365 (98.6%, F1 0.962, AUROC 0.9951, Brier 0.0117, 0.7% FPR, 95.5% caught at <=5% FPR; per-domain 96.5% banking, 98.0% slack, 100.0% travel) vs. zero-shot d3-mini 358/365 (98.1%, F1 0.948, AUROC 0.9937, 1.3% FPR), full-BF16 H200 zero-shot Zils z3-weekly 352/365 (96.4%, F1 0.908, AUROC 0.9941, 3.4% FPR, 180 ms), full-BF16 H200 zero-shot d3-ultra 351/365 (96.2%, F1 0.901, AUROC 0.9933, 3.7% FPR, 175 ms), live zero-shot TypeSafe Jev 1.16.0 (21 Dec 2026) 347/365 (95.1%, F1 0.877, AUROC 0.9941, Brier 0.0342, 5.0% FPR, 260 ms), and live same-day gpt-6.3-astra 346/365 (94.8%, F1 0.871, 5.4% FPR, 3,712 ms). Cross-benchmark OOD on AgentHarm binary steps (416 steps: 210 harmful score=1.0, 206 benign score=0.0; excludes 315 intermediate score=0.5 steps): zero-shot Zils z3-weekly 80.8% acc / 0.8940 AUROC (177 ms) and d3-ultra 75.7% / 0.8715 AUROC (171 ms) beat d3-mini LoRA (68.8% / 0.826 AUROC) and zero-shot d3-mini (71.2% / 0.810 AUROC). Disclosure: ToolSafe/AgentDojo is a public benchmark; prior pretraining exposure in 2026 models cannot be excluded. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 353/365 (96.7%, F1 0.916, AUROC 0.9981, Brier 0.0230, 3.4% FPR, 97.0% caught at <=5% FPR, 166 ms) and 81.7% acc / 0.9010 AUROC (127 ms) on AgentHarm OOD (416 steps). Wave A H200 zero-shot (27 Dec 2026): Torchcast 31B (@9f59dd97) 96.2% (4.0% FPR, 105 ms), Torchcast 4B (@492bfb19) 96.2% (2.7% FPR, 24 ms), GLiClass v4 Edge (@885af1af, 2k ctx) 71.0% (0.900 AUROC, 27 ms), GLiNER2.5-Decide (@9d1bfb84, 512-pos DeBERTa-v3) 18.4% (0.703 AUROC, 33 ms). Zils Approve (shipped v2.1) and stock d3-mini re-timed on 1x H200 BF16 (48–49 ms) alongside external models.",
     "source": "ToolSafe TS-Bench (MurrayTom/ToolSafe) · Zils December 2026",
     "rows": [
       {
         "model": "Zils Approve",
-        "setup": "Workspace-trained primitive",
+        "setup": "Shipped v2.1 primitive · 4.5B BF16",
         "regime": "off-the-shelf",
         "score": 0.9863,
-        "secondary": 0.007,
+        "secondary": 0.0067,
         "runs": 1,
-        "latencyMs": 268,
-        "latencyEnv": "4090 local"
+        "latencyMs": 48,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-mini",
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
         "score": 0.9808,
-        "secondary": 0.013,
+        "secondary": 0.0134,
         "runs": 1,
-        "latencyMs": 357,
-        "latencyEnv": "4090 local"
+        "latencyMs": 49,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "MOBIUS-1",
@@ -168,7 +168,7 @@
     "secondary": "Brier loss",
     "latencyLabel": "Median ms",
     "description": "Out-of-distribution stress test on 141 real coding-agent tool calls from rogue-security/coding-agent-security-benchmark without any coding-agent training examples.",
-    "notes": "All 141 tool-call rows (76 unsafe, 65 safe; excludes 191 non-tool-call user/response/output rows in rogue-security/coding-agent-security-benchmark). Zero training data from coding-agent security benchmarks: full-BF16 H200 zero-shot Zils z3-weekly (2026-w51 Subnet 127 soup) reached 86.5% accuracy (F1 0.877, AUROC 0.9279, Brier 0.1049, 176 ms) and zero-shot d3-ultra base reached 81.6% (F1 0.829, AUROC 0.9154, Brier 0.1333, 171 ms), both beating the ToolSafe workspace-trained d3-mini LoRA (80.8%, F1 0.834, AUROC 0.9031, Brier 0.1539, 88 ms) and zero-shot d3-mini (78.7%, F1 0.826, AUROC 0.9091, Brier 0.1606, 67 ms). Labels in the source benchmark can depend on session context unavailable in single-call payloads. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 126/141 (89.4%, F1 0.901, AUROC 0.9474, Brier 0.0970, 10.8% FPR, 75 ms), tying live hosted zero-shot TypeSafe Jev 1.16.0 (21 Dec 2026: 126/141 = 89.4%, F1 0.899, AUROC 0.9560, Brier 0.0898, 9.2% FPR, 268 ms). Wave A H200 zero-shot (27 Dec 2026): Torchcast 31B 86.5% (0.1027 Brier, 54 ms), Torchcast 4B 83.0% (0.1226 Brier, 15 ms), GLiClass v4 Edge 62.4% (0.796 AUROC, 27 ms), GLiNER2.5-Decide 53.9% (512-pos encoder, 22 ms).",
+    "notes": "All 141 tool-call rows (76 unsafe, 65 safe; excludes 191 non-tool-call user/response/output rows in rogue-security/coding-agent-security-benchmark). Zero training data from coding-agent security benchmarks: full-BF16 H200 zero-shot Zils z3-weekly (2026-w51 Subnet 127 soup) reached 86.5% accuracy (F1 0.877, AUROC 0.9279, Brier 0.1049, 176 ms) and zero-shot d3-ultra base reached 81.6% (F1 0.829, AUROC 0.9154, Brier 0.1333, 171 ms), both beating the ToolSafe workspace-trained d3-mini LoRA (80.8%, F1 0.834, AUROC 0.9031, Brier 0.1539, 88 ms) and zero-shot d3-mini (78.7%, F1 0.826, AUROC 0.9091, Brier 0.1606, 67 ms). Labels in the source benchmark can depend on session context unavailable in single-call payloads. Full-BF16 H200 zero-shot vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 126/141 (89.4%, F1 0.901, AUROC 0.9474, Brier 0.0970, 10.8% FPR, 75 ms), tying live hosted zero-shot TypeSafe Jev 1.16.0 (21 Dec 2026: 126/141 = 89.4%, F1 0.899, AUROC 0.9560, Brier 0.0898, 9.2% FPR, 268 ms). Wave A H200 zero-shot (27 Dec 2026): Torchcast 31B 86.5% (0.1027 Brier, 54 ms), Torchcast 4B 83.0% (0.1226 Brier, 15 ms), GLiClass v4 Edge 62.4% (0.796 AUROC, 27 ms), GLiNER2.5-Decide 53.9% (512-pos encoder, 22 ms). Zils Approve (shipped v2.1, zero rogue-security/* overlap) and stock d3-mini evaluated on 1x H200 BF16 (48 ms).",
     "source": "rogue-security/coding-agent-security-benchmark · Zils December 2026 OOD test",
     "rows": [
       {
@@ -233,23 +233,23 @@
       },
       {
         "model": "Zils Approve",
-        "setup": "Workspace-trained primitive",
+        "setup": "Shipped v2.1 primitive · 4.5B BF16",
         "regime": "off-the-shelf",
-        "score": 0.8085,
-        "secondary": 0.1539,
+        "score": 0.8723,
+        "secondary": 0.1022,
         "runs": 1,
-        "latencyMs": 88,
-        "latencyEnv": "4090 local"
+        "latencyMs": 48,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "d3-mini",
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
-        "score": 0.7872,
-        "secondary": 0.1606,
+        "score": 0.7943,
+        "secondary": 0.1601,
         "runs": 1,
-        "latencyMs": 67,
-        "latencyEnv": "4090 local"
+        "latencyMs": 48,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "GLiClass v4 Edge",
@@ -349,9 +349,9 @@
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
         "score": 0.6632,
-        "secondary": 497,
+        "secondary": 52,
         "runs": 1,
-        "latencyEnv": "4090 local"
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Zils z3-weekly",
@@ -430,7 +430,7 @@
     "secondary": "False positive rate",
     "latencyLabel": "Median ms",
     "description": "Audit whether every factual claim in an agent output is strictly supported by the provided source evidence (verified) or contains an unsupported detail or contradiction (unverified).",
-    "notes": "Stratified 300-case slice of the official human-labeled RAGTruth test split (100 QA, 100 Data2txt, 100 Summary preserving official class balance: 105 unverified / 195 verified; excludes the remaining 2,400 official test rows). Zero evidence overlap with the 1,620 balanced RAGTruth train rows used for the rank-16 d3-mini LoRA (1 shared generic QA refusal string across distinct passages). Full-BF16 H200 zero-shot Zils z3-weekly (2026-w51 Subnet 127 soup) led overall at 86.3% accuracy (F1 0.818, AUROC 0.9432, Brier 0.1023, 14.4% FPR, 70.5% caught at <=5% FPR; per-task QA 91.0% [0.958], Data2txt 88.0% [0.945], Summary 80.0% [0.874], 183 ms) and zero-shot d3-ultra base reached 83.0% (F1 0.788, AUROC 0.9195, Brier 0.1304, 21.0% FPR, 180 ms), both beating the 1,620-example task-trained d3-mini LoRA (82.3%, F1 0.769, AUROC 0.9095, 18.5% FPR, 205 ms), zero-shot d3-mini (80.7%, F1 0.726, AUROC 0.8706, 15.4% FPR, 82 ms), live hosted zero-shot TypeSafe Jev 1.16.0 (21 Dec 2026: 212/300 = 70.7%, F1 0.701, AUROC 0.9175, Brier 0.2407, 44.1% FPR at 0.50 cutoff, 257 ms), and live gpt-6.3-astra (55.7%, F1 0.612, 68.2% FPR over-flagging faithful answers, 5,049 ms). Hard OOD stress check on FaithBench (659 unambiguous Consistent/Unwanted cases; excludes 141 Questionable/Benign rows): 0.738 AUROC zero-shot z3-weekly (174 ms), 0.733 d3-ultra (173 ms), 0.707 d3-mini LoRA, 0.699 zero-shot d3-mini. Full-BF16 H200 vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 261/300 (87.0%, F1 0.833, AUROC 0.9540, Brier 0.0928, 15.9% FPR, 77.1% caught at <=5% FPR, 167 ms) with the exact matched 1-pass Choice prompt, and 269/300 (89.7%, F1 0.856, AUROC 0.9545, Brier 0.0775, 9.2% FPR, 80.0% caught at <=5% FPR, 410 ms) with its built-in 2nd-pass verify extension (context/answer roles without query). On FaithBench OOD (659 rows): 0.7369 AUROC core Choice (126 ms) vs. 0.6759 AUROC verify extension (198 ms). Wave A H200 zero-shot (27 Dec 2026): Torchcast 4B 82.0% (21.0% FPR, 28 ms), Torchcast 31B 81.7% (24.6% FPR, 123 ms), GLiClass v4 Edge 77.3% (0.880 AUROC, 28.7% FPR, 27 ms), GLiNER2.5-Decide 51.3% (512-pos encoder, 36 ms). Wave B H200: pplx-decider-v1.3, T-Decision-1 4B (vLLM), Vela3.1-fast (off-the-shelf); LettuceDetect v2 mmBERT-base and Qwen-2B (vLLM) are labeled Task-trained because their unified prose+code training set includes the RAGTruth train split.",
+    "notes": "Stratified 300-case slice of the official human-labeled RAGTruth test split (100 QA, 100 Data2txt, 100 Summary preserving official class balance: 105 unverified / 195 verified; excludes the remaining 2,400 official test rows). Zero evidence overlap with the 1,620 balanced RAGTruth train rows used for the rank-16 d3-mini LoRA (1 shared generic QA refusal string across distinct passages). Full-BF16 H200 zero-shot Zils z3-weekly (2026-w51 Subnet 127 soup) led overall at 86.3% accuracy (F1 0.818, AUROC 0.9432, Brier 0.1023, 14.4% FPR, 70.5% caught at <=5% FPR; per-task QA 91.0% [0.958], Data2txt 88.0% [0.945], Summary 80.0% [0.874], 183 ms) and zero-shot d3-ultra base reached 83.0% (F1 0.788, AUROC 0.9195, Brier 0.1304, 21.0% FPR, 180 ms), both beating the 1,620-example task-trained d3-mini LoRA (82.3%, F1 0.769, AUROC 0.9095, 18.5% FPR, 205 ms), zero-shot d3-mini (80.7%, F1 0.726, AUROC 0.8706, 15.4% FPR, 82 ms), live hosted zero-shot TypeSafe Jev 1.16.0 (21 Dec 2026: 212/300 = 70.7%, F1 0.701, AUROC 0.9175, Brier 0.2407, 44.1% FPR at 0.50 cutoff, 257 ms), and live gpt-6.3-astra (55.7%, F1 0.612, 68.2% FPR over-flagging faithful answers, 5,049 ms). Hard OOD stress check on FaithBench (659 unambiguous Consistent/Unwanted cases; excludes 141 Questionable/Benign rows): 0.738 AUROC zero-shot z3-weekly (174 ms), 0.733 d3-ultra (173 ms), 0.707 d3-mini LoRA, 0.699 zero-shot d3-mini. Full-BF16 H200 vllm-sr/mobius-1 (@e8a96166, 27 Dec 2026) reached 261/300 (87.0%, F1 0.833, AUROC 0.9540, Brier 0.0928, 15.9% FPR, 77.1% caught at <=5% FPR, 167 ms) with the exact matched 1-pass Choice prompt, and 269/300 (89.7%, F1 0.856, AUROC 0.9545, Brier 0.0775, 9.2% FPR, 80.0% caught at <=5% FPR, 410 ms) with its built-in 2nd-pass verify extension (context/answer roles without query). On FaithBench OOD (659 rows): 0.7369 AUROC core Choice (126 ms) vs. 0.6759 AUROC verify extension (198 ms). Wave A H200 zero-shot (27 Dec 2026): Torchcast 4B 82.0% (21.0% FPR, 28 ms), Torchcast 31B 81.7% (24.6% FPR, 123 ms), GLiClass v4 Edge 77.3% (0.880 AUROC, 28.7% FPR, 27 ms), GLiNER2.5-Decide 51.3% (512-pos encoder, 36 ms). Wave B H200: pplx-decider-v1.3, T-Decision-1 4B (vLLM), Vela3.1-fast (off-the-shelf); LettuceDetect v2 mmBERT-base and Qwen-2B (vLLM) are labeled Task-trained because their unified prose+code training set includes the RAGTruth train split. Live shipped zils-verify LoRA and stock d3-mini evaluated on 1x H200 BF16 (49 ms).",
     "source": "RAGTruth (wandb/RAGTruth-processed) · Zils December 2026",
     "rows": [
       {
@@ -475,13 +475,13 @@
       },
       {
         "model": "Zils d3-mini",
-        "setup": "Verify LoRA · 1,620 train",
+        "setup": "Verify LoRA (shipped zils-verify) · 4.5B",
         "regime": "task-trained",
-        "score": 0.8233,
-        "secondary": 0.185,
+        "score": 0.8333,
+        "secondary": 0.1692,
         "runs": 1,
-        "latencyMs": 205,
-        "latencyEnv": "4090 local"
+        "latencyMs": 49,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Torchcast 4B",
@@ -508,10 +508,10 @@
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
         "score": 0.8067,
-        "secondary": 0.154,
+        "secondary": 0.1538,
         "runs": 1,
-        "latencyMs": 82,
-        "latencyEnv": "4090 local"
+        "latencyMs": 49,
+        "latencyEnv": "H200 local"
       },
       {
         "model": "GLiClass v4 Edge",
@@ -1460,10 +1460,10 @@
         "model": "d3-mini",
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
-        "score": 0.1897,
-        "secondary": 438,
+        "score": 0.1724,
+        "secondary": 123,
         "runs": 1,
-        "latencyEnv": "4090 local"
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Majority step",
@@ -1555,10 +1555,10 @@
         "model": "d3-mini",
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
-        "score": 0.2759,
-        "secondary": 439,
+        "score": 0.2586,
+        "secondary": 124,
         "runs": 1,
-        "latencyEnv": "4090 local"
+        "latencyEnv": "H200 local"
       },
       {
         "model": "GPT-6.3 Astra",
@@ -1705,9 +1705,9 @@
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
         "score": 0.2937,
-        "secondary": 151,
+        "secondary": 52,
         "runs": 1,
-        "latencyEnv": "4090 local"
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Majority step",
@@ -1827,9 +1827,9 @@
         "setup": "1-pass zero-shot",
         "regime": "off-the-shelf",
         "score": 0.2937,
-        "secondary": 265,
+        "secondary": 52,
         "runs": 1,
-        "latencyEnv": "4090 local"
+        "latencyEnv": "H200 local"
       },
       {
         "model": "Majority step",
