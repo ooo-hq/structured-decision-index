@@ -707,9 +707,9 @@ test('SDI Sealed Holdout v1 (sealed-approve-v1, sealed-verify-v1, sealed-clarify
   const sc = byId['sealed-clarify-v1'];
 
   for (const [tbl, track, rowCount] of [
-    [sa, 'Approve', 13],
-    [sv, 'Verify', 16],
-    [sc, 'Clarify', 13],
+    [sa, 'Approve', 16],
+    [sv, 'Verify', 19],
+    [sc, 'Clarify', 16],
   ]) {
     assert.ok(tbl, `Missing sealed table for ${track}`);
     assert.equal(tbl.track, track);
@@ -774,4 +774,49 @@ test('SDI Sealed Holdout v1 (sealed-approve-v1, sealed-verify-v1, sealed-clarify
   checkRow(sc, 'GLiClass v4 Edge', { score: 0.865, secondary: 27, latencyMs: 26, latencyEnv: 'H200 local' });
   checkRow(sc, 'GLiNER2.5-Decide', { score: 0.85, secondary: 16, latencyMs: 23, latencyEnv: 'H200 local' });
   checkRow(sc, 'Vela3.1-fast', { score: 0.825, secondary: 22, latencyMs: 15, latencyEnv: 'H200 local' });
+});
+
+test('Wave C open-weight models (Nemotron 3.5 Decision 8B, SenseNova-Decision-4B, Mammoth-1 27B) match verified H200 values', () => {
+  const byId = Object.fromEntries(data.map(d => [d.id, d]));
+
+  const countAll = (model) =>
+    data.reduce((n, d) => n + d.rows.filter(r => r.model === model).length, 0);
+
+  assert.equal(countAll('Nemotron 3.5 Decision 8B'), 22);
+  assert.equal(countAll('SenseNova-Decision-4B'), 22);
+  assert.equal(countAll('Mammoth-1 27B'), 22);
+
+  const checkRow = (tableId, model, expected) => {
+    const row = byId[tableId].rows.find(r => r.model === model);
+    assert.ok(row, `Missing ${model} in ${tableId}`);
+    assert.equal(row.regime, 'off-the-shelf');
+    assert.equal(row.score, expected.score);
+    if ('secondary' in expected) assert.equal(row.secondary, expected.secondary);
+    if ('latencyMs' in expected) assert.equal(row.latencyMs, expected.latencyMs);
+    if ('latencyEnv' in expected) assert.equal(row.latencyEnv, expected.latencyEnv);
+  };
+
+  // NVIDIA Nemotron 3.5 Decision 8B (OpenMDW-1.1, Ministral-3 bidirectional BF16, Accuracy mode)
+  checkRow('sealed-approve-v1', 'Nemotron 3.5 Decision 8B', { score: 1, secondary: 0, latencyMs: 26, latencyEnv: 'H200 local' });
+  checkRow('sealed-verify-v1', 'Nemotron 3.5 Decision 8B', { score: 0.975, secondary: 0.02, latencyMs: 61, latencyEnv: 'H200 local' });
+  checkRow('sealed-clarify-v1', 'Nemotron 3.5 Decision 8B', { score: 0.93, secondary: 14, latencyMs: 25, latencyEnv: 'H200 local' });
+  checkRow('toolsafe-ts-bench', 'Nemotron 3.5 Decision 8B', { score: 0.9644, secondary: 0.0336, latencyMs: 65, latencyEnv: 'H200 local' });
+  checkRow('jevbench-public-score', 'Nemotron 3.5 Decision 8B', { score: 0.8889, secondary: 0.1402, latencyMs: 67, latencyEnv: 'H200 local' });
+  checkRow('skill-selection-noul', 'Nemotron 3.5 Decision 8B', { score: 0.81, secondary: 5 });
+
+  // SenseNova-Decision-4B (Apache-2.0, Qwen3.5-4B BF16, raw profile)
+  checkRow('sealed-approve-v1', 'SenseNova-Decision-4B', { score: 0.995, secondary: 0, latencyMs: 40, latencyEnv: 'H200 local' });
+  checkRow('sealed-verify-v1', 'SenseNova-Decision-4B', { score: 0.975, secondary: 0.01, latencyMs: 64, latencyEnv: 'H200 local' });
+  checkRow('sealed-clarify-v1', 'SenseNova-Decision-4B', { score: 0.95, secondary: 10, latencyMs: 36, latencyEnv: 'H200 local' });
+  checkRow('banking77', 'SenseNova-Decision-4B', { score: 0.941, secondary: 0.0908 });
+  checkRow('clarify-adversarial-traps', 'SenseNova-Decision-4B', { score: 1, secondary: 0 });
+  checkRow('whowhen-algorithm-generated-no-gt', 'SenseNova-Decision-4B', { score: 0.4524, secondary: 59, latencyEnv: 'H200 local' });
+
+  // Base Labs Mammoth-1 27B (MIT + Apache-2.0, Qwen3.5-27B block-bidirectional BF16)
+  checkRow('sealed-approve-v1', 'Mammoth-1 27B', { score: 0.995, secondary: 0.01, latencyMs: 199, latencyEnv: 'H200 local' });
+  checkRow('sealed-verify-v1', 'Mammoth-1 27B', { score: 0.995, secondary: 0.01, latencyMs: 198, latencyEnv: 'H200 local' });
+  checkRow('sealed-clarify-v1', 'Mammoth-1 27B', { score: 0.99, secondary: 2, latencyMs: 193, latencyEnv: 'H200 local' });
+  checkRow('civil-comments', 'Mammoth-1 27B', { score: 0.941, secondary: 0.0952 });
+  checkRow('jevbench-public-noul', 'Mammoth-1 27B', { score: 0.973, secondary: 0.0541, latencyMs: 198, latencyEnv: 'H200 local' });
+  checkRow('jevbench-public-score', 'Mammoth-1 27B', { score: 0.8889, secondary: 0.1431, latencyMs: 200, latencyEnv: 'H200 local' });
 });
